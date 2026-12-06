@@ -1,0 +1,133 @@
+# 讲解型题解编写指南
+
+这份文档说明怎么把一道题改写成"故事 + 动画"的讲解型题解。样板页面是
+[docs/zh/sliding-window/3.md](docs/zh/sliding-window/3.md)，新页面照着它写即可。
+
+> 流程：**先写中文版** → 确认无误后再翻译成英文版（翻译规则见
+> [.github/copilot-instructions.md](.github/copilot-instructions.md)）。
+
+## 1. 页面结构
+
+按下面的顺序组织，没有内容的小节可以省略：
+
+| 小节 | 写什么 |
+| --- | --- |
+| 题目描述 + 示例 | 保持原样 |
+| `## 🎬 故事：……` | 四格漫画 + "故事 ↔ 代码"对照表 |
+| `## 🤔 先想最笨的办法` | 暴力解法，以及它**慢在哪里**（浪费了什么重复工作） |
+| `## 💡 关键洞察` | 一个 `::: tip` 块，一句话说清核心思想；再解释为什么它是对的 |
+| `## ▶️ 一步一步看` | `<AlgoPlayer>` 分步播放器，预设里放一个容易写错的反例 |
+| `## 🧩 ……模板` | 这一类题通用的代码骨架 |
+| `## 💻 代码实现` | Python + JavaScript，注释用故事里的说法 |
+| `## ⚠️ 易错点` | 编号列表；进阶解法放进 `::: details` |
+| `## 复杂度分析` | 用故事解释为什么是这个复杂度 |
+| `## 🔗 同类题` | 表格：题目 + 这道题和本题的区别 |
+| `## 链接` | 力扣国际版、中文版 |
+
+## 2. 故事约定
+
+- **固定角色**：`小L`（蓝色）和 `小R`（橙色）。双指针、滑动窗口里，小L 对应 `left`，小R 对应 `right`。
+  其他专题需要新角色时，在 [Buddy.vue](docs/.vitepress/theme/components/Buddy.vue) 的 `COLORS` 里加。
+- **每个题型一个故事**，同题型的题复用同一个比喻，只换规则。
+  例如滑动窗口统一用"串手链"：字符串 = 一排珠子，窗口 = 手链。
+- 故事里的每个元素都要能对应到代码里的某个变量或操作，并在对照表里写出来。
+- 语气口语化、句子短；旁白讲"发生了什么 + 为什么"，不要复述代码。
+
+## 3. 组件用法
+
+组件都在 `docs/.vitepress/theme/components/`，已经全局注册，Markdown 里可以直接写。
+
+### 漫画：`<ComicStrip>` + `<ComicPanel>`
+
+```vue
+<ComicStrip>
+  <ComicPanel
+    no="1" title="撞车了"
+    :cells="['a','b','c','a']"
+    :window="[0, 2]"
+    :marks="{ 0: 'conflict', 3: 'conflict' }"
+    :pointers="[{ name: 'L', index: 0 }, { name: 'R', index: 3, mood: 'surprised' }]"
+    :lines="[
+      { who: 'R', text: '又来一颗 a！', mood: 'surprised' },
+      { who: 'L', text: '我从尾巴拆。' },
+      { who: 'N', text: '旁白用 N。' },
+    ]"
+    caption="底部的黄色小结"
+  />
+</ComicStrip>
+```
+
+- 属性值是 JS 表达式，**字符串内部只能用单引号**（外层是双引号）。
+- `marks` 可选值：`probe`（正在看）、`conflict`（冲突）、`drop`（被移出）、`add`（刚加入）。
+- `mood` 可选值：`calm`、`happy`、`surprised`。
+- 不想用数组画面时，可以在 `<ComicPanel>` 里放任意内容（默认插槽）。
+
+### 分步播放器：`<AlgoPlayer>`
+
+```vue
+<script setup>
+import { trace, code } from '../../.vitepress/theme/tracers/xxx.js'
+</script>
+
+<AlgoPlayer
+  :tracer="trace"
+  :code="code"
+  :fields="[
+    { key: 'nums', label: 'nums =', value: '1,1,0,1', type: 'nums' },
+    { key: 'k', label: 'k =', value: '2', type: 'int' },
+  ]"
+  :presets="[{ nums: '1,1,0,1', k: 1 }, { nums: '0,0,0', k: 0 }]"
+/>
+```
+
+- `fields` 描述输入框，`type` 可选 `string`（字符串）、`nums`（数字数组，任意分隔符）、`int`（整数）。
+- tracer 收到的是解析好的对象，例如 `{ nums: [1, 1, 0, 1], k: 2 }`。
+- `presets` 是预设例子，点一下就填进输入框并运行；建议放一个容易写错的反例。
+- 播放器的按钮文字会跟着站点语言自动切换，不需要手动翻译。
+
+## 4. 写 tracer
+
+tracer 放在 `docs/.vitepress/theme/tracers/`，文件名用力扣的函数名，例如 `lengthOfLongestSubstring.js`。
+它导出两样东西：
+
+- `code`：要展示的 Python 代码（字符串）。
+- `trace({ ...输入 })`：**按真实算法执行一遍**，每到一个值得讲的时刻就记录一步，返回步骤数组。
+
+公共工具在 [_kit.js](docs/.vitepress/theme/tracers/_kit.js)：`makeRecorder`（记录步骤）、`win`（窗口区间）、`only`（输入不合法时的提示）等。可以参考 `minSubArrayLen.js` 这类短小的 tracer 来写。
+
+每一步的结构：
+
+```js
+{
+  cells: ['a', 'b'],         // 数组 / 字符串的每一格
+  window: [l, r] | null,     // 当前窗口（闭区间）
+  marks: { 3: 'conflict' },  // 单个格子的状态：probe / conflict / drop / add / warn / ext
+  best: [l, r] | null,       // 目前最佳答案（绿色虚线）
+  pointers: [{ name: 'L', index: 0, mood: 'calm' }],
+  line: 7 | [8, 9],          // 高亮的代码行，从 1 开始，对应 code
+  speaker: 'L' | 'R' | null, // 谁在说话，null 表示旁白
+  mood: 'happy',             // 说话人的表情
+  say: '小L 拆下尾巴的「a」……',
+  vars: [{ name: 'seen', kind: 'set', value: ['a'] }, { name: 'cnt', kind: 'map', value: { a: 2 } }, { name: 'left', value: 0 }],
+}
+```
+
+注意：
+
+- **步数控制在 10～40 步**。合并没有信息量的步骤，比如"检查 + 通过"可以合成一步。
+- 改了 `code` 一定要同步检查 `line` 行号。
+- 处理空输入。
+
+## 5. 检查
+
+```bash
+npm run docs:dev
+```
+
+另外用 node 跑一遍 tracer，确认几组输入的最终答案正确（把 `xxx` 换成文件名，输入换成这题的字段）：
+
+```bash
+node -e "import('./docs/.vitepress/theme/tracers/xxx.js').then(({trace})=>{for(const s of ['abcabcbb','','dvdf']){const st=trace({s});console.log(s,st.length,st.at(-1).say)}})"
+```
+
+提交前跑一次 `npm run docs:build`，确认能构建成功。
