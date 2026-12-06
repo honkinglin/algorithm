@@ -3,6 +3,8 @@
 This repository is a VitePress site of algorithm study notes. Chinese pages live in `docs/zh/`
 and are the source of truth; English pages live in `docs/en/` with the same folder and file names.
 The authoring guide (page structure, components, tracer format) is in `CONTRIBUTING.md`.
+To turn Chinese pages into story-style explainers, follow `.github/prompts/story-explainer.prompt.md`
+and verify each problem with `node scripts/verify-explainer.mjs scripts/checks/<n>.mjs`.
 
 ## Translating a Chinese page to English
 

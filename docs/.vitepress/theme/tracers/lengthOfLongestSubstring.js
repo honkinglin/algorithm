@@ -104,7 +104,7 @@ export function trace({ s = "" } = {}) {
     line: 12, window: null,
     say: cells.length
       ? `走完了！两个人都没有回过头。最长的不重复手链是「${s.slice(best[0], best[1] + 1)}」（绿色虚线），答案 = ${maxLen}。`
-      : '桌上一颗珠子都没有，答案是 0。',
+      : '桌上一颗珠子都没有，答案 = 0。',
   })
   return steps
 }

@@ -120,14 +120,29 @@ tracer 放在 `docs/.vitepress/theme/tracers/`，文件名用力扣的函数名�
 
 ## 5. 检查
 
+每道题写一个检查文件 `scripts/checks/<题号>.mjs`（格式见 [209.mjs](scripts/checks/209.mjs)），然后运行：
+
+```bash
+node scripts/verify-explainer.mjs scripts/checks/<题号>.mjs
+```
+
+它会用随机输入对比暴力解，检查三样东西：tracer 动画的答案（读最后一步旁白里的 `答案 = X`）、页面上的 Python 代码、页面上的 JavaScript 代码；同时检查页面结构、代码行号和旁白里有没有 `undefined`。
+
+改了组件或公共代码后，可以一次跑全部：
+
+```bash
+node scripts/verify-explainer.mjs scripts/checks/[0-9]*.mjs
+```
+
+本地预览：
+
 ```bash
 npm run docs:dev
 ```
 
-另外用 node 跑一遍 tracer，确认几组输入的最终答案正确（把 `xxx` 换成文件名，输入换成这题的字段）：
-
-```bash
-node -e "import('./docs/.vitepress/theme/tracers/xxx.js').then(({trace})=>{for(const s of ['abcabcbb','','dvdf']){const st=trace({s});console.log(s,st.length,st.at(-1).say)}})"
-```
-
 提交前跑一次 `npm run docs:build`，确认能构建成功。
+
+## 6. 让 Copilot 批量生成
+
+Copilot Chat 里输入 `/story-explainer`，再写要处理的题目（例如"双指针专题的 11、15、42"）。
+完整要求在 [.github/prompts/story-explainer.prompt.md](.github/prompts/story-explainer.prompt.md)，它会按本指南写页面、写检查文件并跑校验。

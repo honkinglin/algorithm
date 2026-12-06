@@ -1,0 +1,141 @@
+// 校验一篇讲解型题解：tracer 动画、页面上的 Python 代码、页面上的 JavaScript 代码，
+// 都和暴力解法对比随机输入的答案。
+//
+// 用法：
+//   node scripts/verify-explainer.mjs scripts/checks/209.mjs
+//   node scripts/verify-explainer.mjs scripts/checks/*.mjs
+//
+// 每道题写一个检查文件 scripts/checks/<题号>.mjs，格式见 scripts/checks/209.mjs。
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { spawnSync } from 'node:child_process'
+import { pathToFileURL, fileURLToPath } from 'node:url'
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const TRACERS = path.join(ROOT, 'docs/.vitepress/theme/tracers')
+const REQUIRED = ['## 🎬', '## 🤔', '## 💡', '## ▶️', '## 💻', '## ⚠️', '## 复杂度分析', '## 🔗', '## 链接']
+
+const PY_HARNESS = `
+import json, sys, math, heapq, bisect, itertools, functools
+from collections import defaultdict, Counter, deque, OrderedDict
+from math import inf
+from typing import List, Optional, Dict, Tuple
+from functools import cache, lru_cache
+jobs = json.load(open(sys.argv[1]))
+ns = dict(globals())
+exec(jobs['code'], ns)
+fn = getattr(ns['Solution'](), jobs['fn'])
+for t in jobs['tests']:
+    got = fn(*t['args'])
+    if got != t['want']:
+        print(json.dumps({'args': t['args'], 'got': got, 'want': t['want']}, ensure_ascii=False))
+        sys.exit(1)
+print('ok')
+`
+
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
+
+function codeBlock(md, lang) {
+  const part = md.split('## 💻')[1]
+  if (!part) return null
+  const m = part.match(new RegExp('```' + lang + '\\n([\\s\\S]*?)```'))
+  return m ? m[1] : null
+}
+
+async function check(file) {
+  const spec = (await import(pathToFileURL(path.resolve(file)).href)).default
+  const errors = []
+  const warns = []
+  const runs = spec.runs ?? 300
+  const md = fs.readFileSync(path.join(ROOT, spec.page), 'utf8')
+
+  // 1. 页面结构
+  for (const h of REQUIRED) if (!md.includes(h)) errors.push(`页面缺少小节「${h}」`)
+  if (!md.includes(`tracers/${spec.tracer}.js`)) errors.push(`页面没有引入 tracers/${spec.tracer}.js`)
+  if (!md.includes('<ComicStrip>')) errors.push('页面没有漫画 <ComicStrip>')
+  if (!md.includes('<AlgoPlayer')) errors.push('页面没有播放器 <AlgoPlayer>')
+
+  const tests = Array.from({ length: runs }, () => {
+    const input = spec.gen()
+    return { input, args: spec.args.map((a) => input[a]), want: spec.brute(structuredClone(input)) }
+  })
+
+  // 2. tracer
+  const { trace, code } = await import(pathToFileURL(path.join(TRACERS, spec.tracer + '.js')).href)
+  const nLines = code.replace(/\n$/, '').split('\n').length
+  let maxSteps = 0
+  for (const t of tests) {
+    const steps = trace(structuredClone(t.input))
+    maxSteps = Math.max(maxSteps, steps.length)
+    const last = steps.at(-1)?.say ?? ''
+    const m = last.match(/答案 = ([^。，,\s]+)/)
+    const got = m ? m[1] : '(最后一步没有「答案 = X」)'
+    if (got !== String(t.want)) {
+      errors.push(`tracer 答案错误：输入 ${JSON.stringify(t.input)}，得到 ${got}，应为 ${t.want}`)
+      break
+    }
+    const bad = []
+    for (const [i, st] of steps.entries()) {
+      if (/undefined|NaN|null|\[object/.test(st.say)) bad.push(`第 ${i + 1} 步旁白有 undefined/NaN：${st.say}`)
+      for (const l of [].concat(st.line ?? [])) if (l < 1 || l > nLines) bad.push(`第 ${i + 1} 步高亮了不存在的代码行 ${l}`)
+      for (const p of st.pointers ?? []) if (p.index < 0 || p.index > st.cells.length) bad.push(`第 ${i + 1} 步指针越界 ${p.name}=${p.index}`)
+    }
+    if (bad.length) {
+      errors.push(`输入 ${JSON.stringify(t.input)}：${bad[0]}`)
+      break
+    }
+  }
+  if (maxSteps > 45) warns.push(`动画最多有 ${maxSteps} 步，建议控制在 40 步以内（合并没有信息量的步骤，或缩小随机输入）`)
+
+  // 3. 页面上的 JavaScript
+  const js = codeBlock(md, 'javascript')
+  if (!js) errors.push('「代码实现」里没有 javascript 代码块')
+  else {
+    try {
+      const fn = new Function(js + `\nreturn ${spec.jsFn ?? spec.fn};`)()
+      for (const t of tests) {
+        const got = fn(...structuredClone(t.args))
+        if (!same(got, t.want)) {
+          errors.push(`JS 代码答案错误：参数 ${JSON.stringify(t.args)}，得到 ${JSON.stringify(got)}，应为 ${JSON.stringify(t.want)}`)
+          break
+        }
+      }
+    } catch (e) {
+      errors.push(`JS 代码无法运行：${e.message}`)
+    }
+  }
+
+  // 4. 页面上的 Python
+  const py = codeBlock(md, 'python')
+  if (!py) errors.push('「代码实现」里没有 python 代码块')
+  else {
+    const tmp = path.join(os.tmpdir(), `verify-${process.pid}-${path.basename(file)}.json`)
+    fs.writeFileSync(tmp, JSON.stringify({ code: py, fn: spec.fn, tests: tests.map(({ args, want }) => ({ args, want })) }))
+    const r = spawnSync('python3', ['-c', PY_HARNESS, tmp], { encoding: 'utf8' })
+    fs.rmSync(tmp, { force: true })
+    if (r.status !== 0) errors.push(`Python 代码出错：${(r.stdout + r.stderr).trim().split('\n').slice(-3).join(' | ')}`)
+  }
+
+  return { errors, warns, maxSteps }
+}
+
+const files = process.argv.slice(2)
+if (!files.length) {
+  console.log('用法：node scripts/verify-explainer.mjs scripts/checks/<题号>.mjs ...')
+  process.exit(1)
+}
+let failed = 0
+for (const f of files) {
+  const { errors, warns, maxSteps } = await check(f)
+  const name = path.basename(f)
+  if (errors.length) {
+    failed++
+    console.log(`❌ ${name}`)
+    for (const e of errors) console.log(`   - ${e}`)
+  } else {
+    console.log(`✅ ${name}（动画最多 ${maxSteps} 步）`)
+  }
+  for (const w of warns) console.log(`   ⚠️ ${w}`)
+}
+process.exit(failed ? 1 : 0)
