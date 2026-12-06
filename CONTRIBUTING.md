@@ -144,5 +144,14 @@ npm run docs:dev
 
 ## 6. 让 Copilot 批量生成
 
-Copilot Chat 里输入 `/story-explainer`，再写要处理的题目（例如"双指针专题的 11、15、42"）。
+Copilot Chat 里输入 `/story-explainer`，再写要处理的题目（例如"双指针专题的 11、15、42"）；
+什么都不写，它会自己运行 `node scripts/list-pending.mjs --next` 挑下一批。
+
+查看进度：
+
+```bash
+node scripts/list-pending.mjs
+```
+
+做不了的题（例如现有组件画不出来）在页面第一行加 `<!-- explainer: skip 原因 -->`，之后就不会再被挑出来。
 完整要求在 [.github/prompts/story-explainer.prompt.md](.github/prompts/story-explainer.prompt.md)，它会按本指南写页面、写检查文件并跑校验。
