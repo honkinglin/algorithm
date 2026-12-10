@@ -28,6 +28,8 @@ exec(jobs['code'], ns)
 fn = getattr(ns['Solution'](), jobs['fn'])
 for t in jobs['tests']:
     got = fn(*t['args'])
+    if jobs.get('inplace') is not None:
+        got = t['args'][jobs['inplace']]
     want = t['want']
     if jobs.get('unordered'):
         got = sorted(got, key=json.dumps)
@@ -39,6 +41,7 @@ print('ok')
 `
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
+// 原地修改、函数没有返回值的题：spec.inplace = 被修改的参数下标
 // 答案是数组、且题目不要求顺序时，spec.unordered = true：先排序再比较
 const canon = (spec, v) => (spec.unordered && Array.isArray(v) ? [...v].sort((x, y) => (JSON.stringify(x) < JSON.stringify(y) ? -1 : 1)) : v)
 const fmt = (spec, v) => (v !== null && typeof v === 'object' ? JSON.stringify(canon(spec, v)) : String(v))
@@ -105,7 +108,9 @@ async function check(file) {
     try {
       const fn = new Function(js + `\nreturn ${spec.jsFn ?? spec.fn};`)()
       for (const t of tests) {
-        const got = fn(...structuredClone(t.args))
+        const callArgs = structuredClone(t.args)
+        let got = fn(...callArgs)
+        if (spec.inplace !== undefined) got = callArgs[spec.inplace] // 原地修改的题：比较被修改后的参数
         if (!same(canon(spec, got), canon(spec, t.want))) {
           errors.push(`JS 代码答案错误：参数 ${JSON.stringify(t.args)}，得到 ${JSON.stringify(got)}，应为 ${JSON.stringify(t.want)}`)
           break
@@ -121,7 +126,7 @@ async function check(file) {
   if (!py) errors.push('「代码实现」里没有 python 代码块')
   else {
     const tmp = path.join(os.tmpdir(), `verify-${process.pid}-${path.basename(file)}.json`)
-    fs.writeFileSync(tmp, JSON.stringify({ code: py, fn: spec.fn, unordered: !!spec.unordered, tests: tests.map(({ args, want }) => ({ args, want })) }))
+    fs.writeFileSync(tmp, JSON.stringify({ code: py, fn: spec.fn, unordered: !!spec.unordered, inplace: spec.inplace ?? null, tests: tests.map(({ args, want }) => ({ args, want })) }))
     const r = spawnSync('python3', ['-c', PY_HARNESS, tmp], { encoding: 'utf8' })
     fs.rmSync(tmp, { force: true })
     if (r.status !== 0) errors.push(`Python 代码出错：${(r.stdout + r.stderr).trim().split('\n').slice(-3).join(' | ')}`)
