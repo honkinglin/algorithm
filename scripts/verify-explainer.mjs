@@ -25,9 +25,14 @@ from functools import cache, lru_cache
 jobs = json.load(open(sys.argv[1]))
 ns = dict(globals())
 exec(jobs['code'], ns)
-fn = getattr(ns['Solution'](), jobs['fn'])
+cls = jobs.get('cls')
+fn = None if cls else getattr(ns['Solution'](), jobs['fn'])
 for t in jobs['tests']:
-    got = fn(*t['args'])
+    if cls:
+        obj = ns[cls['name']](*t['args'][:cls['init']])
+        got = [getattr(obj, cls['method'])(*q) for q in t['args'][cls['init']]]
+    else:
+        got = fn(*t['args'])
     if jobs.get('inplace') is not None:
         got = t['args'][jobs['inplace']]
     want = t['want']
@@ -42,6 +47,7 @@ print('ok')
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 // 原地修改、函数没有返回值的题：spec.inplace = 被修改的参数下标
+// 设计类的题（如 NumArray）：spec.cls = { name, init: 构造参数个数, method }，之后一个参数是查询列表；JS 侧用 jsFn 写一个包装函数
 // 答案是数组、且题目不要求顺序时，spec.unordered = true：先排序再比较
 const canon = (spec, v) => (spec.unordered && Array.isArray(v) ? [...v].sort((x, y) => (JSON.stringify(x) < JSON.stringify(y) ? -1 : 1)) : v)
 const fmt = (spec, v) => (v !== null && typeof v === 'object' ? JSON.stringify(canon(spec, v)) : String(v))
@@ -126,7 +132,7 @@ async function check(file) {
   if (!py) errors.push('「代码实现」里没有 python 代码块')
   else {
     const tmp = path.join(os.tmpdir(), `verify-${process.pid}-${path.basename(file)}.json`)
-    fs.writeFileSync(tmp, JSON.stringify({ code: py, fn: spec.fn, unordered: !!spec.unordered, inplace: spec.inplace ?? null, tests: tests.map(({ args, want }) => ({ args, want })) }))
+    fs.writeFileSync(tmp, JSON.stringify({ code: py, fn: spec.fn, unordered: !!spec.unordered, inplace: spec.inplace ?? null, cls: spec.cls ?? null, tests: tests.map(({ args, want }) => ({ args, want })) }))
     const r = spawnSync('python3', ['-c', PY_HARNESS, tmp], { encoding: 'utf8' })
     fs.rmSync(tmp, { force: true })
     if (r.status !== 0) errors.push(`Python 代码出错：${(r.stdout + r.stderr).trim().split('\n').slice(-3).join(' | ')}`)
