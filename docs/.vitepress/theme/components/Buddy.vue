@@ -10,7 +10,8 @@ const props = defineProps({
   size: { type: Number, default: 40 },
 })
 
-const COLORS = { L: '#3b82f6', R: '#f97316', N: '#8b5cf6' }
+// L 小L · R 小R · K 固定的队长 · M 第二位队长
+const COLORS = { L: '#3b82f6', R: '#f97316', K: '#22c55e', M: '#14b8a6', N: '#8b5cf6' }
 const color = computed(() => COLORS[props.who] || COLORS.N)
 </script>
 

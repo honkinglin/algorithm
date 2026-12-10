@@ -67,6 +67,8 @@ defineProps({
 }
 .wL .bubble { border-color: #3b82f6; border-top-left-radius: 2px; }
 .wR .bubble { border-color: #f97316; border-top-right-radius: 2px; }
+.wK .bubble { border-color: #22c55e; border-top-left-radius: 2px; }
+.wM .bubble { border-color: #14b8a6; border-top-left-radius: 2px; }
 .wN .bubble { max-width: 100%; font-style: italic; color: var(--vp-c-text-2); border-style: dashed; }
 .caption {
   margin-top: auto; font-size: 12.5px; line-height: 1.5; color: var(--vp-c-text-2);

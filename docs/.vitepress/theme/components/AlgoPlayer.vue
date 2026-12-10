@@ -251,6 +251,8 @@ function onKey(e) {
 .say p { margin: 0; font-size: 14.5px; line-height: 1.6; }
 .sL { border-left-color: #3b82f6; }
 .sR { border-left-color: #f97316; }
+.sK { border-left-color: #22c55e; }
+.sM { border-left-color: #14b8a6; }
 .narrator { font-size: 22px; width: 30px; text-align: center; }
 
 .panes { display: flex; flex-direction: column; gap: 10px; }

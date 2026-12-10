@@ -135,4 +135,6 @@ const placed = computed(() => {
 .arrow { font-size: 10px; line-height: 1; margin-bottom: 1px; }
 .cL { color: #3b82f6; }
 .cR { color: #f97316; }
+.cK { color: #22c55e; }
+.cM { color: #14b8a6; }
 </style>

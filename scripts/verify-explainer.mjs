@@ -28,13 +28,20 @@ exec(jobs['code'], ns)
 fn = getattr(ns['Solution'](), jobs['fn'])
 for t in jobs['tests']:
     got = fn(*t['args'])
-    if got != t['want']:
+    want = t['want']
+    if jobs.get('unordered'):
+        got = sorted(got, key=json.dumps)
+        want = sorted(want, key=json.dumps)
+    if got != want:
         print(json.dumps({'args': t['args'], 'got': got, 'want': t['want']}, ensure_ascii=False))
         sys.exit(1)
 print('ok')
 `
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
+// 答案是数组、且题目不要求顺序时，spec.unordered = true：先排序再比较
+const canon = (spec, v) => (spec.unordered && Array.isArray(v) ? [...v].sort((x, y) => (JSON.stringify(x) < JSON.stringify(y) ? -1 : 1)) : v)
+const fmt = (spec, v) => (v !== null && typeof v === 'object' ? JSON.stringify(canon(spec, v)) : String(v))
 
 function codeBlock(md, lang) {
   const part = md.split('## 💻')[1]
@@ -69,9 +76,12 @@ async function check(file) {
     const steps = trace(structuredClone(t.input))
     maxSteps = Math.max(maxSteps, steps.length)
     const last = steps.at(-1)?.say ?? ''
-    const m = last.match(/答案 = ([^。，,\s]+)/)
-    const got = m ? m[1] : '(最后一步没有「答案 = X」)'
-    if (got !== String(t.want)) {
+    const m = last.match(/答案 = (.+?)。?$/)
+    let got = m ? m[1] : '(最后一步没有「答案 = X」，且要以它结尾)'
+    if (got.startsWith('[')) {
+      try { got = fmt(spec, JSON.parse(got)) } catch {}
+    }
+    if (got !== fmt(spec, t.want)) {
       errors.push(`tracer 答案错误：输入 ${JSON.stringify(t.input)}，得到 ${got}，应为 ${t.want}`)
       break
     }
@@ -96,7 +106,7 @@ async function check(file) {
       const fn = new Function(js + `\nreturn ${spec.jsFn ?? spec.fn};`)()
       for (const t of tests) {
         const got = fn(...structuredClone(t.args))
-        if (!same(got, t.want)) {
+        if (!same(canon(spec, got), canon(spec, t.want))) {
           errors.push(`JS 代码答案错误：参数 ${JSON.stringify(t.args)}，得到 ${JSON.stringify(got)}，应为 ${JSON.stringify(t.want)}`)
           break
         }
@@ -111,7 +121,7 @@ async function check(file) {
   if (!py) errors.push('「代码实现」里没有 python 代码块')
   else {
     const tmp = path.join(os.tmpdir(), `verify-${process.pid}-${path.basename(file)}.json`)
-    fs.writeFileSync(tmp, JSON.stringify({ code: py, fn: spec.fn, tests: tests.map(({ args, want }) => ({ args, want })) }))
+    fs.writeFileSync(tmp, JSON.stringify({ code: py, fn: spec.fn, unordered: !!spec.unordered, tests: tests.map(({ args, want }) => ({ args, want })) }))
     const r = spawnSync('python3', ['-c', PY_HARNESS, tmp], { encoding: 'utf8' })
     fs.rmSync(tmp, { force: true })
     if (r.status !== 0) errors.push(`Python 代码出错：${(r.stdout + r.stderr).trim().split('\n').slice(-3).join(' | ')}`)
