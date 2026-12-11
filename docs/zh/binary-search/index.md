@@ -153,3 +153,7 @@
 * [Leetcode 1626 – Best Team With No Conflicts](https://leetcode.com/problems/best-team-with-no-conflicts/)
 
 就像你维护一个“能插入的最优位置数组”，二分帮你快速插入
+
+## 已经改成讲解版的题目
+
+有漫画和分步动画：[704. 二分查找](./704.md)（二分入门，推荐从这里开始）、[35. 搜索插入位置](./35.md)、[34. 在排序数组中查找元素的第一个和最后一个位置](./34.md)、[374. 猜数字大小](./374.md)。

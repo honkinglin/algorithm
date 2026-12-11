@@ -26,8 +26,12 @@ jobs = json.load(open(sys.argv[1]))
 ns = dict(globals())
 exec(jobs['code'], ns)
 cls = jobs.get('cls')
+def make_guess(pk):
+    return lambda num: (num < pk) - (num > pk)
 fn = None if cls else getattr(ns['Solution'](), jobs['fn'])
 for t in jobs['tests']:
+    if jobs.get('guess'):
+        ns['guess'] = make_guess(t['pick'])
     if cls:
         obj = ns[cls['name']](*t['args'][:cls['init']])
         got = [getattr(obj, cls['method'])(*q) for q in t['args'][cls['init']]]
@@ -48,6 +52,7 @@ print('ok')
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 // 原地修改、函数没有返回值的题：spec.inplace = 被修改的参数下标
 // 设计类的题（如 NumArray）：spec.cls = { name, init: 构造参数个数, method }，之后一个参数是查询列表；JS 侧用 jsFn 写一个包装函数
+// 题目给了 guess(num) 接口（如 374）：spec.guess = true，输入里要有 pick；校验器会替两种语言注入 guess
 // 答案是数组、且题目不要求顺序时，spec.unordered = true：先排序再比较
 const canon = (spec, v) => (spec.unordered && Array.isArray(v) ? [...v].sort((x, y) => (JSON.stringify(x) < JSON.stringify(y) ? -1 : 1)) : v)
 const fmt = (spec, v) => (v !== null && typeof v === 'object' ? JSON.stringify(canon(spec, v)) : String(v))
@@ -115,6 +120,7 @@ async function check(file) {
       const fn = new Function(js + `\nreturn ${spec.jsFn ?? spec.fn};`)()
       for (const t of tests) {
         const callArgs = structuredClone(t.args)
+        if (spec.guess) globalThis.guess = (num) => (num > t.input.pick ? -1 : num < t.input.pick ? 1 : 0)
         let got = fn(...callArgs)
         if (spec.inplace !== undefined) got = callArgs[spec.inplace] // 原地修改的题：比较被修改后的参数
         if (!same(canon(spec, got), canon(spec, t.want))) {
@@ -132,7 +138,7 @@ async function check(file) {
   if (!py) errors.push('「代码实现」里没有 python 代码块')
   else {
     const tmp = path.join(os.tmpdir(), `verify-${process.pid}-${path.basename(file)}.json`)
-    fs.writeFileSync(tmp, JSON.stringify({ code: py, fn: spec.fn, unordered: !!spec.unordered, inplace: spec.inplace ?? null, cls: spec.cls ?? null, tests: tests.map(({ args, want }) => ({ args, want })) }))
+    fs.writeFileSync(tmp, JSON.stringify({ code: py, fn: spec.fn, unordered: !!spec.unordered, inplace: spec.inplace ?? null, cls: spec.cls ?? null, guess: !!spec.guess, tests: tests.map(({ args, want, input }) => ({ args, want, pick: input.pick ?? null })) }))
     const r = spawnSync('python3', ['-c', PY_HARNESS, tmp], { encoding: 'utf8' })
     fs.rmSync(tmp, { force: true })
     if (r.status !== 0) errors.push(`Python 代码出错：${(r.stdout + r.stderr).trim().split('\n').slice(-3).join(' | ')}`)
