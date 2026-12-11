@@ -29,6 +29,7 @@ cls = jobs.get('cls')
 def make_guess(pk):
     return lambda num: (num < pk) - (num > pk)
 fn = None if cls else getattr(ns['Solution'](), jobs['fn'])
+out = []
 for t in jobs['tests']:
     if jobs.get('guess'):
         ns['guess'] = make_guess(t['pick'])
@@ -39,6 +40,9 @@ for t in jobs['tests']:
         got = fn(*t['args'])
     if jobs.get('inplace') is not None:
         got = t['args'][jobs['inplace']]
+    if jobs.get('collect'):
+        out.append(got)
+        continue
     want = t['want']
     if jobs.get('unordered'):
         got = sorted(got, key=json.dumps)
@@ -46,12 +50,13 @@ for t in jobs['tests']:
     if got != want:
         print(json.dumps({'args': t['args'], 'got': got, 'want': t['want']}, ensure_ascii=False))
         sys.exit(1)
-print('ok')
+print(json.dumps(out) if jobs.get('collect') else 'ok')
 `
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 // 原地修改、函数没有返回值的题：spec.inplace = 被修改的参数下标
 // 设计类的题（如 NumArray）：spec.cls = { name, init: 构造参数个数, method }，之后一个参数是查询列表；JS 侧用 jsFn 写一个包装函数
+// 答案不唯一（如 162 任意峰值）：spec.valid = (input, got) => boolean，不再和 brute 比较，而是检查答案合不合法
 // 题目给了 guess(num) 接口（如 374）：spec.guess = true，输入里要有 pick；校验器会替两种语言注入 guess
 // 答案是数组、且题目不要求顺序时，spec.unordered = true：先排序再比较
 const canon = (spec, v) => (spec.unordered && Array.isArray(v) ? [...v].sort((x, y) => (JSON.stringify(x) < JSON.stringify(y) ? -1 : 1)) : v)
@@ -95,7 +100,8 @@ async function check(file) {
     if (got.startsWith('[')) {
       try { got = fmt(spec, JSON.parse(got)) } catch {}
     }
-    if (got !== fmt(spec, t.want)) {
+    const okAns = spec.valid ? spec.valid(t.input, Number.isNaN(Number(got)) ? got : Number(got)) : got === fmt(spec, t.want)
+    if (!okAns) {
       errors.push(`tracer 答案错误：输入 ${JSON.stringify(t.input)}，得到 ${got}，应为 ${t.want}`)
       break
     }
@@ -123,7 +129,7 @@ async function check(file) {
         if (spec.guess) globalThis.guess = (num) => (num > t.input.pick ? -1 : num < t.input.pick ? 1 : 0)
         let got = fn(...callArgs)
         if (spec.inplace !== undefined) got = callArgs[spec.inplace] // 原地修改的题：比较被修改后的参数
-        if (!same(canon(spec, got), canon(spec, t.want))) {
+        if (spec.valid ? !spec.valid(t.input, got) : !same(canon(spec, got), canon(spec, t.want))) {
           errors.push(`JS 代码答案错误：参数 ${JSON.stringify(t.args)}，得到 ${JSON.stringify(got)}，应为 ${JSON.stringify(t.want)}`)
           break
         }
@@ -138,10 +144,15 @@ async function check(file) {
   if (!py) errors.push('「代码实现」里没有 python 代码块')
   else {
     const tmp = path.join(os.tmpdir(), `verify-${process.pid}-${path.basename(file)}.json`)
-    fs.writeFileSync(tmp, JSON.stringify({ code: py, fn: spec.fn, unordered: !!spec.unordered, inplace: spec.inplace ?? null, cls: spec.cls ?? null, guess: !!spec.guess, tests: tests.map(({ args, want, input }) => ({ args, want, pick: input.pick ?? null })) }))
+    fs.writeFileSync(tmp, JSON.stringify({ code: py, fn: spec.fn, unordered: !!spec.unordered, inplace: spec.inplace ?? null, cls: spec.cls ?? null, guess: !!spec.guess, collect: !!spec.valid, tests: tests.map(({ args, want, input }) => ({ args, want, pick: input.pick ?? null })) }))
     const r = spawnSync('python3', ['-c', PY_HARNESS, tmp], { encoding: 'utf8' })
     fs.rmSync(tmp, { force: true })
     if (r.status !== 0) errors.push(`Python 代码出错：${(r.stdout + r.stderr).trim().split('\n').slice(-3).join(' | ')}`)
+    else if (spec.valid) {
+      const res = JSON.parse(r.stdout.trim().split('\n').pop())
+      const i = res.findIndex((g, k) => !spec.valid(tests[k].input, g))
+      if (i >= 0) errors.push(`Python 代码答案不合法：输入 ${JSON.stringify(tests[i].input)}，得到 ${JSON.stringify(res[i])}`)
+    }
   }
 
   return { errors, warns, maxSteps }

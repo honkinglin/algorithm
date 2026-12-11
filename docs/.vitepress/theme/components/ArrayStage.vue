@@ -22,11 +22,13 @@ const props = defineProps({
   compact: { type: Boolean, default: false },
 })
 
-const cell = computed(() => (props.compact ? 26 : 38))
-const gap = computed(() => (props.compact ? 4 : 6))
-const step = computed(() => cell.value + gap.value)
 // 指针可能走到最后一格的右边（窗口为空时），舞台要留出位置
 const span = computed(() => Math.max(props.cells.length, 1, ...props.pointers.map((p) => p.index + 1)))
+// 格子很多（如 875 的候选速度）时自动缩小，少横向滚动
+const small = computed(() => props.compact || span.value > 16)
+const cell = computed(() => (small.value ? 26 : 38))
+const gap = computed(() => (small.value ? 4 : 6))
+const step = computed(() => cell.value + gap.value)
 const width = computed(() => span.value * step.value - gap.value)
 
 const box = (range) =>
@@ -44,14 +46,14 @@ const placed = computed(() => {
   return props.pointers.map((p) => {
     const g = groups[p.index]
     const k = g.indexOf(p)
-    const shift = g.length > 1 ? (k - (g.length - 1) / 2) * (props.compact ? 18 : 24) : 0
+    const shift = g.length > 1 ? (k - (g.length - 1) / 2) * (small.value ? 18 : 24) : 0
     return { ...p, x: p.index * step.value + cell.value / 2 + shift }
   })
 })
 </script>
 
 <template>
-  <div class="stage" :class="{ compact }" :style="{ '--cell': cell + 'px', '--gap': gap + 'px' }">
+  <div class="stage" :class="{ compact: small }" :style="{ '--cell': cell + 'px', '--gap': gap + 'px' }">
     <div class="stage-inner" :style="{ width: width + 'px' }">
       <div v-if="windowBox" class="win" :style="windowBox" />
       <div v-if="bestBox" class="best" :style="bestBox" />
@@ -74,7 +76,7 @@ const placed = computed(() => {
           :style="{ transform: `translateX(${p.x}px)` }"
         >
           <span class="arrow" :class="'c' + p.name">▲</span>
-          <Buddy :who="p.name" :mood="p.mood || 'calm'" :size="compact ? 22 : 30" />
+          <Buddy :who="p.name" :mood="p.mood || 'calm'" :size="small ? 22 : 30" />
         </div>
       </div>
     </div>
