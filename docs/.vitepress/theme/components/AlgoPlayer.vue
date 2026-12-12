@@ -15,12 +15,14 @@
 //     say:     string                       → 这一步的旁白（故事口吻）
 //     speaker: 'L' | 'R' | null              → 谁在说话
 //     mood:    'calm' | 'happy' | 'surprised'
+//     stack:   { items, marks?, type?: 'stack' | 'queue', label? } → 栈 / 队列题：在数组舞台旁边多画一个容器（见 StackStage）
 //     vars:    [{ name, value, kind?: 'set' | 'map' }] → 变量面板
 //              set 的 value 是数组；map 的 value 是对象，显示成 a×2 b×1（不想显示的键请在 tracer 里删掉）
 //   }
 import { ref, computed, watch, onBeforeUnmount } from 'vue'
 import { useData } from 'vitepress'
 import ArrayStage from './ArrayStage.vue'
+import StackStage from './StackStage.vue'
 import Buddy from './Buddy.vue'
 
 const props = defineProps({
@@ -143,14 +145,22 @@ function onKey(e) {
       </span>
     </form>
 
-    <ArrayStage
-      v-if="cur"
-      :cells="cur.cells"
-      :window="cur.window"
-      :marks="cur.marks"
-      :best="cur.best"
-      :pointers="cur.pointers"
-    />
+    <div v-if="cur" class="stages" :class="{ withStack: cur.stack }">
+      <ArrayStage
+        :cells="cur.cells"
+        :window="cur.window"
+        :marks="cur.marks"
+        :best="cur.best"
+        :pointers="cur.pointers"
+      />
+      <StackStage
+        v-if="cur.stack"
+        :items="cur.stack.items"
+        :marks="cur.stack.marks"
+        :type="cur.stack.type"
+        :label="cur.stack.label"
+      />
+    </div>
 
     <div v-if="cur" class="say" :class="'s' + (cur.speaker || 'N')" aria-live="polite">
       <Buddy v-if="cur.speaker" :who="cur.speaker" :mood="cur.mood || 'calm'" :size="30" />
@@ -243,6 +253,9 @@ function onKey(e) {
 .btn.primary { background: var(--vp-button-brand-bg); border-color: var(--vp-button-brand-border); color: var(--vp-button-brand-text); }
 .btn.play { min-width: 74px; }
 
+.stages { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 8px 24px; }
+.stages > :first-child { min-width: 0; max-width: 100%; }
+.withStack > :first-child { flex: 1 1 260px; }
 .say {
   display: flex; align-items: center; gap: 10px; min-height: 58px;
   padding: 8px 12px; border-radius: 10px; background: var(--vp-c-bg);

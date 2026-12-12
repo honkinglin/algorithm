@@ -1,9 +1,11 @@
 <script setup>
 // 漫画中的一格。画面 = 舞台（珠子 + 角色）+ 对白 + 旁白。
 // lines: [{ who: 'L' | 'R' | 'N', text: '...', mood?: 'happy' }]
+// stack: { items, marks?, type?, label? } 栈 / 队列题：在珠子旁边画一个容器
 // 默认插槽可以放自定义画面，替代舞台。
 import Buddy from './Buddy.vue'
 import ArrayStage from './ArrayStage.vue'
+import StackStage from './StackStage.vue'
 
 defineProps({
   no: { type: [Number, String], default: '' },
@@ -13,6 +15,7 @@ defineProps({
   marks: { type: Object, default: () => ({}) },
   pointers: { type: Array, default: () => [] },
   lines: { type: Array, default: () => [] },
+  stack: { type: Object, default: null },
   caption: { type: String, default: '' },
 })
 </script>
@@ -30,14 +33,24 @@ defineProps({
       </div>
     </div>
     <slot>
-      <ArrayStage
-        v-if="cells"
-        compact
-        :cells="cells"
-        :window="window"
-        :marks="marks"
-        :pointers="pointers"
-      />
+      <div class="stages">
+        <ArrayStage
+          v-if="cells"
+          compact
+          :cells="cells"
+          :window="window"
+          :marks="marks"
+          :pointers="pointers"
+        />
+        <StackStage
+          v-if="stack"
+          compact
+          :items="stack.items"
+          :marks="stack.marks"
+          :type="stack.type"
+          :label="stack.label"
+        />
+      </div>
     </slot>
     <figcaption v-if="caption" class="caption">{{ caption }}</figcaption>
   </figure>
@@ -70,6 +83,8 @@ defineProps({
 .wK .bubble { border-color: #22c55e; border-top-left-radius: 2px; }
 .wM .bubble { border-color: #14b8a6; border-top-left-radius: 2px; }
 .wN .bubble { max-width: 100%; font-style: italic; color: var(--vp-c-text-2); border-style: dashed; }
+.stages { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 4px 12px; }
+.stages > :first-child { min-width: 0; max-width: 100%; }
 .caption {
   margin-top: auto; font-size: 12.5px; line-height: 1.5; color: var(--vp-c-text-2);
   background: #fef9c3; color: #713f12; padding: 4px 8px; border-radius: 3px;

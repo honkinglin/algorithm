@@ -61,6 +61,8 @@
 - `marks` 可选值：`probe`（正在看）、`conflict`（冲突）、`drop`（被移出）、`add`（刚加入）。
 - `mood` 可选值：`calm`、`happy`、`surprised`。
 - 不想用数组画面时，可以在 `<ComicPanel>` 里放任意内容（默认插槽）。
+- **栈 / 队列题**：加一个 `stack` 属性，在珠子旁边多画一个容器（见 `StackStage.vue`）：
+  `:stack="{ items: ['(', '['], marks: { 1: 'add' } }"`。`items[0]` 在栈底；队列题加 `type: 'queue'`（0 号在队首，左出右进）；`label` 可改容器名字。
 
 ### 分步播放器：`<AlgoPlayer>`
 
@@ -104,6 +106,7 @@ tracer 放在 `docs/.vitepress/theme/tracers/`，文件名用力扣的函数名�
   marks: { 3: 'conflict' },  // 单个格子的状态：probe / conflict / drop / add / warn / ext
   best: [l, r] | null,       // 目前最佳答案（绿色虚线）
   pointers: [{ name: 'L', index: 0, mood: 'calm' }],
+  stack: { items: ['(', '['], marks: { 1: 'add' }, type: 'stack' }, // 可选：栈 / 队列题，在数组旁边多画一个容器
   line: 7 | [8, 9],          // 高亮的代码行，从 1 开始，对应 code
   speaker: 'L' | 'R' | null, // 谁在说话，null 表示旁白
   mood: 'happy',             // 说话人的表情
