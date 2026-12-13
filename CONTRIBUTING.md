@@ -61,6 +61,8 @@
 - `marks` 可选值：`probe`（正在看）、`conflict`（冲突）、`drop`（被移出）、`add`（刚加入）。
 - `mood` 可选值：`calm`、`happy`、`surprised`。
 - 不想用数组画面时，可以在 `<ComicPanel>` 里放任意内容（默认插槽）。
+- **链表题**：用 `lists` 属性画节点和 `next` 箭头（见 `ListStage.vue`）：
+  `:lists="[{ nodes: ['1','2','3'], next: [null, 0, 1], pointers: [{ name: 'prev', index: 2 }], marks: {}, hot: [0] }]"`。`next` 不写就是 1→2→3→null；`null` 指向末尾的 null；`pointers` 的名字挂在节点上方；`hot` 让这些节点发出的箭头变橙色。tracer 的每一步写 `list: {...}`（不需要数组时 `cells: []`），公共函数在 `tracers/_list.js`。校验器的检查文件里写 `list: ['head']`（哪些参数是链表）和 `listOut: true`（返回值也是链表）。
 - **栈 / 队列题**：加一个 `stack` 属性，在珠子旁边多画一个容器（见 `StackStage.vue`）：
   `:stack="{ items: ['(', '['], marks: { 1: 'add' } }"`。`items[0]` 在栈底；队列题加 `type: 'queue'`（0 号在队首，左出右进）；`label` 可改容器名字。
 

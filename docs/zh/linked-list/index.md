@@ -196,3 +196,6 @@
 * [203. Remove Linked List Elements](https://leetcode.com/problems/remove-linked-list-elements/description/)
 * [82. Remove Duplicates from Sorted List II](https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/description/)
 
+## 已经改成讲解版的题目
+
+有漫画和分步动画（用方框画节点、箭头画 `next`，指针名挂在节点上方）：[206. 反转链表](./206.md)（链表入门，推荐从这里开始）、[83. 删除排序链表中的重复元素](./83.md)、[203. 移除链表元素](./203.md)、[2095. 删除链表的中间节点](./2095.md)、[1290. 二进制链表转整数](./1290.md)。

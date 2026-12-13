@@ -22,6 +22,21 @@ from collections import defaultdict, Counter, deque, OrderedDict
 from math import inf
 from typing import List, Optional, Dict, Tuple
 from functools import cache, lru_cache
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+def to_list(arr):
+    head = None
+    for v in reversed(arr):
+        head = ListNode(v, head)
+    return head
+def to_arr(node):
+    out = []
+    while node:
+        out.append(node.val)
+        node = node.next
+    return out
 jobs = json.load(open(sys.argv[1]))
 ns = dict(globals())
 exec(jobs['code'], ns)
@@ -37,7 +52,10 @@ for t in jobs['tests']:
         obj = ns[cls['name']](*t['args'][:cls['init']])
         got = [getattr(obj, cls['method'])(*q) for q in t['args'][cls['init']]]
     else:
-        got = fn(*t['args'])
+        args = [to_list(a) if i in jobs['listIdx'] else a for i, a in enumerate(t['args'])]
+        got = fn(*args)
+        if jobs['listOut']:
+            got = to_arr(got)
     if jobs.get('inplace') is not None:
         got = t['args'][jobs['inplace']]
     if jobs.get('collect'):
@@ -57,6 +75,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 // 原地修改、函数没有返回值的题：spec.inplace = 被修改的参数下标
 // 设计类的题（如 NumArray）：spec.cls = { name, init: 构造参数个数, method }，之后一个参数是查询列表；JS 侧用 jsFn 写一个包装函数
 // 答案不唯一（如 162 任意峰值）：spec.valid = (input, got) => boolean，不再和 brute 比较，而是检查答案合不合法
+// 链表题：spec.list = 哪些参数是链表（写参数名，数组形式的输入会被转成 ListNode），spec.listOut = true 表示返回值也是链表（会转回数组再比较）
 // 题目给了 guess(num) 接口（如 374）：spec.guess = true，输入里要有 pick；校验器会替两种语言注入 guess
 // 答案是数组、且题目不要求顺序时，spec.unordered = true：先排序再比较
 const canon = (spec, v) => (spec.unordered && Array.isArray(v) ? [...v].sort((x, y) => (JSON.stringify(x) < JSON.stringify(y) ? -1 : 1)) : v)
@@ -123,11 +142,17 @@ async function check(file) {
   if (!js) errors.push('「代码实现」里没有 javascript 代码块')
   else {
     try {
+      globalThis.ListNode ??= class ListNode { constructor(val = 0, next = null) { this.val = val; this.next = next } }
+      const toList = (a) => { let h = null; for (let i = a.length - 1; i >= 0; i--) h = new ListNode(a[i], h); return h }
+      const toArr = (n) => { const o = []; while (n) { o.push(n.val); n = n.next } return o }
+      const listIdx = (spec.list ?? []).map((k) => spec.args.indexOf(k))
       const fn = new Function(js + `\nreturn ${spec.jsFn ?? spec.fn};`)()
       for (const t of tests) {
         const callArgs = structuredClone(t.args)
+        for (const k of listIdx) callArgs[k] = toList(callArgs[k])
         if (spec.guess) globalThis.guess = (num) => (num > t.input.pick ? -1 : num < t.input.pick ? 1 : 0)
         let got = fn(...callArgs)
+        if (spec.listOut) got = toArr(got)
         if (spec.inplace !== undefined) got = callArgs[spec.inplace] // 原地修改的题：比较被修改后的参数
         if (spec.valid ? !spec.valid(t.input, got) : !same(canon(spec, got), canon(spec, t.want))) {
           errors.push(`JS 代码答案错误：参数 ${JSON.stringify(t.args)}，得到 ${JSON.stringify(got)}，应为 ${JSON.stringify(t.want)}`)
@@ -144,7 +169,7 @@ async function check(file) {
   if (!py) errors.push('「代码实现」里没有 python 代码块')
   else {
     const tmp = path.join(os.tmpdir(), `verify-${process.pid}-${path.basename(file)}.json`)
-    fs.writeFileSync(tmp, JSON.stringify({ code: py, fn: spec.fn, unordered: !!spec.unordered, inplace: spec.inplace ?? null, cls: spec.cls ?? null, guess: !!spec.guess, collect: !!spec.valid, tests: tests.map(({ args, want, input }) => ({ args, want, pick: input.pick ?? null })) }))
+    fs.writeFileSync(tmp, JSON.stringify({ code: py, fn: spec.fn, unordered: !!spec.unordered, inplace: spec.inplace ?? null, listIdx: (spec.list ?? []).map((k) => spec.args.indexOf(k)), listOut: !!spec.listOut, cls: spec.cls ?? null, guess: !!spec.guess, collect: !!spec.valid, tests: tests.map(({ args, want, input }) => ({ args, want, pick: input.pick ?? null })) }))
     const r = spawnSync('python3', ['-c', PY_HARNESS, tmp], { encoding: 'utf8' })
     fs.rmSync(tmp, { force: true })
     if (r.status !== 0) errors.push(`Python 代码出错：${(r.stdout + r.stderr).trim().split('\n').slice(-3).join(' | ')}`)
