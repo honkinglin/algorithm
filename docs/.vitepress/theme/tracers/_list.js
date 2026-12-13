@@ -21,3 +21,6 @@ export const walk = (vals, nx, start) => {
   }
   return out
 }
+// 指针指到 null 时，名牌画在末尾的 null 框上（下标 = 节点个数）
+export const at = (i, n) => (i === null || i === undefined ? n : i)
+export const nm = (nodes, i) => (i === null || i === undefined ? 'None' : nodes[i])
