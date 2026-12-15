@@ -32,3 +32,31 @@ export const randTree = (maxN, lo = 1, hi = 9) => {
   while (out.length && out[out.length - 1] === null) out.pop()
   return out
 }
+
+// 随机二叉搜索树（值互不相同），返回力扣的层序数组。n 是节点个数的上限，值取自 [lo, hi]
+export const randBST = (maxN, lo = 1, hi = 30) => {
+  const n = Math.min(rnd(maxN + 1), hi - lo + 1)
+  if (!n) return []
+  const pool = Array.from({ length: hi - lo + 1 }, (_, i) => lo + i)
+  const vals = []
+  while (vals.length < n) vals.push(pool.splice(rnd(pool.length), 1)[0])
+  const nodes = [{ v: vals[0], l: null, r: null }]
+  for (const v of vals.slice(1)) {
+    let cur = 0
+    for (;;) {
+      const side = v < nodes[cur].v ? 'l' : 'r'
+      if (nodes[cur][side] === null) { nodes.push({ v, l: null, r: null }); nodes[cur][side] = nodes.length - 1; break }
+      cur = nodes[cur][side]
+    }
+  }
+  const out = []
+  const q = [0]
+  while (q.length) {
+    const id = q.shift()
+    if (id === null) { out.push(null); continue }
+    out.push(nodes[id].v)
+    q.push(nodes[id].l, nodes[id].r)
+  }
+  while (out.length && out[out.length - 1] === null) out.pop()
+  return out
+}

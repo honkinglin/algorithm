@@ -92,7 +92,19 @@ for t in jobs['tests']:
         got = [getattr(obj, cls['method'])(*q) for q in t['args'][cls['init']]]
     else:
         args = [to_list(a) if i in jobs['listIdx'] else (to_tree(a) if i in jobs['treeIdx'] else a) for i, a in enumerate(t['args'])]
+        if jobs.get('nodeIdx'):
+            def find_node(n, v):
+                if n is None:
+                    return None
+                if n.val == v:
+                    return n
+                return find_node(n.left, v) or find_node(n.right, v)
+            root0 = args[jobs['treeIdx'][0]]
+            for i in jobs['nodeIdx']:
+                args[i] = find_node(root0, args[i])
         got = fn(*args)
+        if jobs.get('nodeOut'):
+            got = got.val
         if jobs['listOut']:
             got = to_arr(got)
         if jobs['treeOut']:
@@ -117,6 +129,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 // 设计类的题（如 NumArray）：spec.cls = { name, init: 构造参数个数, method }，之后一个参数是查询列表；JS 侧用 jsFn 写一个包装函数
 // 答案不唯一（如 162 任意峰值）：spec.valid = (input, got) => boolean，不再和 brute 比较，而是检查答案合不合法
 // 二叉树题：spec.tree = 哪些参数是二叉树（写成力扣的层序数组，null 表示没有，会被转成 TreeNode），spec.treeOut = true 表示返回值也是树
+// 二叉树题里参数是节点（如 235 的 p、q）：spec.nodeArgs = 参数名列表（给的是节点值，会在第一棵树里找到对应节点），spec.nodeOut = true 表示返回的是节点（比较它的 val）
 // 链表题：spec.list = 哪些参数是链表（写参数名，数组形式的输入会被转成 ListNode），spec.listOut = true 表示返回值也是链表（会转回数组再比较）
 // 题目给了 guess(num) 接口（如 374）：spec.guess = true，输入里要有 pick；校验器会替两种语言注入 guess
 // 答案是数组、且题目不要求顺序时，spec.unordered = true：先排序再比较
@@ -214,8 +227,14 @@ async function check(file) {
         const callArgs = structuredClone(t.args)
         for (const k of listIdx) callArgs[k] = toList(callArgs[k])
         for (const k of treeIdx) callArgs[k] = toTree(callArgs[k])
+        if (spec.nodeArgs) {
+          const findNode = (n, v) => (!n ? null : n.val === v ? n : findNode(n.left, v) ?? findNode(n.right, v))
+          const root0 = callArgs[treeIdx[0]]
+          for (const k of spec.nodeArgs.map((a) => spec.args.indexOf(a))) callArgs[k] = findNode(root0, callArgs[k])
+        }
         if (spec.guess) globalThis.guess = (num) => (num > t.input.pick ? -1 : num < t.input.pick ? 1 : 0)
         let got = fn(...callArgs)
+        if (spec.nodeOut) got = got.val
         if (spec.listOut) got = toArr(got)
         if (spec.treeOut) got = treeArr(got)
         if (spec.inplace !== undefined) got = listIdx.includes(spec.inplace) ? toArr(callArgs[spec.inplace]) : callArgs[spec.inplace] // 原地修改的题：比较被修改后的参数
@@ -234,7 +253,7 @@ async function check(file) {
   if (!py) errors.push('「代码实现」里没有 python 代码块')
   else {
     const tmp = path.join(os.tmpdir(), `verify-${process.pid}-${path.basename(file)}.json`)
-    fs.writeFileSync(tmp, JSON.stringify({ code: py, fn: spec.fn, unordered: !!spec.unordered, inplace: spec.inplace ?? null, listIdx: (spec.list ?? []).map((k) => spec.args.indexOf(k)), listOut: !!spec.listOut, treeIdx: (spec.tree ?? []).map((k) => spec.args.indexOf(k)), treeOut: !!spec.treeOut, cls: spec.cls ?? null, guess: !!spec.guess, collect: !!spec.valid, tests: tests.map(({ args, want, input }) => ({ args, want, pick: input.pick ?? null })) }))
+    fs.writeFileSync(tmp, JSON.stringify({ code: py, fn: spec.fn, unordered: !!spec.unordered, inplace: spec.inplace ?? null, listIdx: (spec.list ?? []).map((k) => spec.args.indexOf(k)), listOut: !!spec.listOut, treeIdx: (spec.tree ?? []).map((k) => spec.args.indexOf(k)), treeOut: !!spec.treeOut, nodeIdx: (spec.nodeArgs ?? []).map((k) => spec.args.indexOf(k)), nodeOut: !!spec.nodeOut, cls: spec.cls ?? null, guess: !!spec.guess, collect: !!spec.valid, tests: tests.map(({ args, want, input }) => ({ args, want, pick: input.pick ?? null })) }))
     const r = spawnSync('python3', ['-c', PY_HARNESS, tmp], { encoding: 'utf8' })
     fs.rmSync(tmp, { force: true })
     if (r.status !== 0) errors.push(`Python 代码出错：${(r.stdout + r.stderr).trim().split('\n').slice(-3).join(' | ')}`)
