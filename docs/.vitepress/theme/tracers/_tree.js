@@ -57,3 +57,8 @@ export function toLevel(t) {
   return out
 }
 export const fmtLevel = (t) => '[' + toLevel(t).map((v) => (v === null ? 'null' : v)).join(',') + ']'
+
+// 队列画面：items 是节点值，下标 0 是队首
+export const queueView = (items, label = '队列 queue') => ({ items: [...items], type: 'queue', label })
+// 嵌套数组写成力扣的样子：[[3],[9,20]]
+export const fmt2 = (a) => '[' + a.map((x) => '[' + x.join(',') + ']').join(',') + ']'
