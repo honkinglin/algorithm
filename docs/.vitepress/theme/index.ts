@@ -4,6 +4,7 @@ import Comment from './Comment.vue'
 import AlgoPlayer from './components/AlgoPlayer.vue'
 import ArrayStage from './components/ArrayStage.vue'
 import ListStage from './components/ListStage.vue'
+import TreeStage from './components/TreeStage.vue'
 import StackStage from './components/StackStage.vue'
 import Buddy from './components/Buddy.vue'
 import ComicStrip from './components/ComicStrip.vue'
@@ -23,6 +24,7 @@ export default {
     app.component('AlgoPlayer', AlgoPlayer)
     app.component('ArrayStage', ArrayStage)
     app.component('ListStage', ListStage)
+    app.component('TreeStage', TreeStage)
     app.component('StackStage', StackStage)
     app.component('Buddy', Buddy)
     app.component('ComicStrip', ComicStrip)

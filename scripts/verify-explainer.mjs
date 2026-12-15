@@ -37,6 +37,45 @@ def to_arr(node):
         out.append(node.val)
         node = node.next
     return out
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+def to_tree(arr):
+    if not arr or arr[0] is None:
+        return None
+    root = TreeNode(arr[0])
+    q = [root]
+    i = 1
+    while q and i < len(arr):
+        node = q.pop(0)
+        for side in ('left', 'right'):
+            if i >= len(arr):
+                break
+            v = arr[i]
+            i += 1
+            if v is not None:
+                child = TreeNode(v)
+                setattr(node, side, child)
+                q.append(child)
+    return root
+def tree_arr(root):
+    if not root:
+        return []
+    out = []
+    q = [root]
+    while q:
+        node = q.pop(0)
+        if node is None:
+            out.append(None)
+            continue
+        out.append(node.val)
+        q.append(node.left)
+        q.append(node.right)
+    while out and out[-1] is None:
+        out.pop()
+    return out
 jobs = json.load(open(sys.argv[1]))
 ns = dict(globals())
 exec(jobs['code'], ns)
@@ -52,10 +91,12 @@ for t in jobs['tests']:
         obj = ns[cls['name']](*t['args'][:cls['init']])
         got = [getattr(obj, cls['method'])(*q) for q in t['args'][cls['init']]]
     else:
-        args = [to_list(a) if i in jobs['listIdx'] else a for i, a in enumerate(t['args'])]
+        args = [to_list(a) if i in jobs['listIdx'] else (to_tree(a) if i in jobs['treeIdx'] else a) for i, a in enumerate(t['args'])]
         got = fn(*args)
         if jobs['listOut']:
             got = to_arr(got)
+        if jobs['treeOut']:
+            got = tree_arr(got)
     if jobs.get('inplace') is not None:
         got = to_arr(args[jobs['inplace']]) if jobs['inplace'] in jobs['listIdx'] else t['args'][jobs['inplace']]
     if jobs.get('collect'):
@@ -75,6 +116,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 // 原地修改、函数没有返回值的题：spec.inplace = 被修改的参数下标
 // 设计类的题（如 NumArray）：spec.cls = { name, init: 构造参数个数, method }，之后一个参数是查询列表；JS 侧用 jsFn 写一个包装函数
 // 答案不唯一（如 162 任意峰值）：spec.valid = (input, got) => boolean，不再和 brute 比较，而是检查答案合不合法
+// 二叉树题：spec.tree = 哪些参数是二叉树（写成力扣的层序数组，null 表示没有，会被转成 TreeNode），spec.treeOut = true 表示返回值也是树
 // 链表题：spec.list = 哪些参数是链表（写参数名，数组形式的输入会被转成 ListNode），spec.listOut = true 表示返回值也是链表（会转回数组再比较）
 // 题目给了 guess(num) 接口（如 374）：spec.guess = true，输入里要有 pick；校验器会替两种语言注入 guess
 // 答案是数组、且题目不要求顺序时，spec.unordered = true：先排序再比较
@@ -126,7 +168,7 @@ async function check(file) {
     }
     const bad = []
     for (const [i, st] of steps.entries()) {
-      if (/undefined|NaN|null|\[object/.test(st.say)) bad.push(`第 ${i + 1} 步旁白有 undefined/NaN：${st.say}`)
+      if (/undefined|NaN|null|\[object/.test(st.say.replace(/答案 = .*$/, ''))) bad.push(`第 ${i + 1} 步旁白有 undefined/NaN：${st.say}`)
       for (const l of [].concat(st.line ?? [])) if (l < 1 || l > nLines) bad.push(`第 ${i + 1} 步高亮了不存在的代码行 ${l}`)
       for (const p of st.pointers ?? []) if (p.index < 0 || p.index > st.cells.length) bad.push(`第 ${i + 1} 步指针越界 ${p.name}=${p.index}`)
     }
@@ -146,13 +188,36 @@ async function check(file) {
       const toList = (a) => { let h = null; for (let i = a.length - 1; i >= 0; i--) h = new ListNode(a[i], h); return h }
       const toArr = (n) => { const o = []; while (n) { o.push(n.val); n = n.next } return o }
       const listIdx = (spec.list ?? []).map((k) => spec.args.indexOf(k))
+      globalThis.TreeNode ??= class TreeNode { constructor(val = 0, left = null, right = null) { this.val = val; this.left = left; this.right = right } }
+      const toTree = (arr) => {
+        if (!arr.length || arr[0] === null) return null
+        const root = new TreeNode(arr[0]); const q = [root]; let i = 1
+        while (q.length && i < arr.length) {
+          const node = q.shift()
+          for (const side of ['left', 'right']) {
+            if (i >= arr.length) break
+            const v = arr[i++]
+            if (v !== null) { const c = new TreeNode(v); node[side] = c; q.push(c) }
+          }
+        }
+        return root
+      }
+      const treeArr = (root) => {
+        const out = []; const q = [root]
+        while (q.length) { const n = q.shift(); if (!n) { out.push(null); continue } out.push(n.val); q.push(n.left, n.right) }
+        while (out.length && out[out.length - 1] === null) out.pop()
+        return out
+      }
+      const treeIdx = (spec.tree ?? []).map((k) => spec.args.indexOf(k))
       const fn = new Function(js + `\nreturn ${spec.jsFn ?? spec.fn};`)()
       for (const t of tests) {
         const callArgs = structuredClone(t.args)
         for (const k of listIdx) callArgs[k] = toList(callArgs[k])
+        for (const k of treeIdx) callArgs[k] = toTree(callArgs[k])
         if (spec.guess) globalThis.guess = (num) => (num > t.input.pick ? -1 : num < t.input.pick ? 1 : 0)
         let got = fn(...callArgs)
         if (spec.listOut) got = toArr(got)
+        if (spec.treeOut) got = treeArr(got)
         if (spec.inplace !== undefined) got = listIdx.includes(spec.inplace) ? toArr(callArgs[spec.inplace]) : callArgs[spec.inplace] // 原地修改的题：比较被修改后的参数
         if (spec.valid ? !spec.valid(t.input, got) : !same(canon(spec, got), canon(spec, t.want))) {
           errors.push(`JS 代码答案错误：参数 ${JSON.stringify(t.args)}，得到 ${JSON.stringify(got)}，应为 ${JSON.stringify(t.want)}`)
@@ -169,7 +234,7 @@ async function check(file) {
   if (!py) errors.push('「代码实现」里没有 python 代码块')
   else {
     const tmp = path.join(os.tmpdir(), `verify-${process.pid}-${path.basename(file)}.json`)
-    fs.writeFileSync(tmp, JSON.stringify({ code: py, fn: spec.fn, unordered: !!spec.unordered, inplace: spec.inplace ?? null, listIdx: (spec.list ?? []).map((k) => spec.args.indexOf(k)), listOut: !!spec.listOut, cls: spec.cls ?? null, guess: !!spec.guess, collect: !!spec.valid, tests: tests.map(({ args, want, input }) => ({ args, want, pick: input.pick ?? null })) }))
+    fs.writeFileSync(tmp, JSON.stringify({ code: py, fn: spec.fn, unordered: !!spec.unordered, inplace: spec.inplace ?? null, listIdx: (spec.list ?? []).map((k) => spec.args.indexOf(k)), listOut: !!spec.listOut, treeIdx: (spec.tree ?? []).map((k) => spec.args.indexOf(k)), treeOut: !!spec.treeOut, cls: spec.cls ?? null, guess: !!spec.guess, collect: !!spec.valid, tests: tests.map(({ args, want, input }) => ({ args, want, pick: input.pick ?? null })) }))
     const r = spawnSync('python3', ['-c', PY_HARNESS, tmp], { encoding: 'utf8' })
     fs.rmSync(tmp, { force: true })
     if (r.status !== 0) errors.push(`Python 代码出错：${(r.stdout + r.stderr).trim().split('\n').slice(-3).join(' | ')}`)

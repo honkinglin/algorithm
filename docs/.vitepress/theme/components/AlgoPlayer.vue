@@ -16,6 +16,7 @@
 //     speaker: 'L' | 'R' | null              → 谁在说话
 //     mood:    'calm' | 'happy' | 'surprised'
 //     list / lists: 链表题：用 ListStage 画节点和 next 箭头（不需要数组时 cells 写 []），结构见 ListStage.vue
+//     tree / trees: 二叉树题：用 TreeStage 画树（不需要数组时 cells 写 []），结构见 TreeStage.vue
 //     stack:   { items, marks?, type?: 'stack' | 'queue', label? } → 栈 / 队列题：在数组舞台旁边多画一个容器（见 StackStage）
 //     vars:    [{ name, value, kind?: 'set' | 'map' }] → 变量面板
 //              set 的 value 是数组；map 的 value 是对象，显示成 a×2 b×1（不想显示的键请在 tracer 里删掉）
@@ -25,6 +26,7 @@ import { useData } from 'vitepress'
 import ArrayStage from './ArrayStage.vue'
 import StackStage from './StackStage.vue'
 import ListStage from './ListStage.vue'
+import TreeStage from './TreeStage.vue'
 import Buddy from './Buddy.vue'
 
 const props = defineProps({
@@ -83,6 +85,7 @@ const presetLabel = (p) =>
 const idx = ref(0)
 const cur = computed(() => steps.value[Math.min(idx.value, steps.value.length - 1)])
 const curLists = computed(() => cur.value?.lists ?? (cur.value?.list ? [cur.value.list] : null))
+const curTrees = computed(() => cur.value?.trees ?? (cur.value?.tree ? [cur.value.tree] : null))
 const codeLines = computed(() => props.code.replace(/\n$/, '').split('\n'))
 const activeLines = computed(() => new Set([].concat(cur.value?.line ?? [])))
 
@@ -150,8 +153,9 @@ function onKey(e) {
 
     <div v-if="cur" class="stages" :class="{ withStack: cur.stack }">
       <ListStage v-if="curLists" :lists="curLists" />
+      <TreeStage v-if="curTrees" :trees="curTrees" />
       <ArrayStage
-        v-if="cur.cells?.length || !curLists"
+        v-if="cur.cells?.length || !(curLists || curTrees)"
         :cells="cur.cells"
         :window="cur.window"
         :marks="cur.marks"

@@ -11,3 +11,24 @@ export const ranges = (n) => {
   return r
 }
 export const sum = (a) => a.reduce((x, y) => x + y, 0)
+// 随机二叉树，返回力扣的层序数组（缺的孩子是 null，末尾的 null 去掉）。n 是节点个数的上限
+export const randTree = (maxN, lo = 1, hi = 9) => {
+  const n = rnd(maxN + 1)
+  if (!n) return []
+  const nodes = [{ v: lo + rnd(hi - lo + 1), l: null, r: null }]
+  while (nodes.length < n) {
+    const p = nodes[rnd(nodes.length)]
+    const side = rnd(2) ? 'l' : 'r'
+    if (p[side] === null) { nodes.push({ v: lo + rnd(hi - lo + 1), l: null, r: null }); p[side] = nodes.length - 1 }
+  }
+  const out = []
+  const q = [0]
+  while (q.length) {
+    const id = q.shift()
+    if (id === null) { out.push(null); continue }
+    out.push(nodes[id].v)
+    q.push(nodes[id].l, nodes[id].r)
+  }
+  while (out.length && out[out.length - 1] === null) out.pop()
+  return out
+}

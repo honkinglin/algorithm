@@ -1,6 +1,7 @@
 <script setup>
 // 漫画中的一格。画面 = 舞台（珠子 + 角色）+ 对白 + 旁白。
 // lines: [{ who: 'L' | 'R' | 'N', text: '...', mood?: 'happy' }]
+// trees: 二叉树题：[{ nodes: [{ v: 1, l: 1, r: 2 }, ...], root: 0, marks, labels, notes, hot }]，见 TreeStage.vue
 // lists: 链表题：[{ nodes: ['1','2'], next, marks, pointers, hot }]，见 ListStage.vue
 // stack: { items, marks?, type?, label? } 栈 / 队列题：在珠子旁边画一个容器
 // 默认插槽可以放自定义画面，替代舞台。
@@ -8,6 +9,7 @@ import Buddy from './Buddy.vue'
 import ArrayStage from './ArrayStage.vue'
 import StackStage from './StackStage.vue'
 import ListStage from './ListStage.vue'
+import TreeStage from './TreeStage.vue'
 
 defineProps({
   no: { type: [Number, String], default: '' },
@@ -19,6 +21,7 @@ defineProps({
   lines: { type: Array, default: () => [] },
   stack: { type: Object, default: null },
   lists: { type: Array, default: null },
+  trees: { type: Array, default: null },
   caption: { type: String, default: '' },
 })
 </script>
@@ -38,6 +41,7 @@ defineProps({
     <slot>
       <div class="stages">
         <ListStage v-if="lists" compact :lists="lists" />
+        <TreeStage v-if="trees" compact :trees="trees" />
         <ArrayStage
           v-if="cells"
           compact

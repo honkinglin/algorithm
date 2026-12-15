@@ -310,3 +310,7 @@
 * [Leetcode 226 – Invert Binary Tree](https://leetcode.cn/problems/invert-binary-tree/)
 * [Leetcode 617 – Merge Trees](https://leetcode.cn/problems/merge-two-binary-trees/)
 * [Leetcode 654 – Maximum Binary Tree](https://leetcode.cn/problems/maximum-binary-tree/)
+
+## 已经改成讲解版的题目
+
+有漫画和分步动画（画出树的形状，旁边显示递归栈）：[104. 二叉树的最大深度](./104.md)（递归入门，推荐从这里开始）、[94. 二叉树的中序遍历](./94.md)、[226. 翻转二叉树](./226.md)、[100. 相同的树](./100.md)、[101. 对称二叉树](./101.md)。
