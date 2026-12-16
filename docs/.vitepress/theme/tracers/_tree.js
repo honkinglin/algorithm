@@ -62,3 +62,18 @@ export const fmtLevel = (t) => '[' + toLevel(t).map((v) => (v === null ? 'null' 
 export const queueView = (items, label = '队列 queue') => ({ items: [...items], type: 'queue', label })
 // 嵌套数组写成力扣的样子：[[3],[9,20]]
 export const fmt2 = (a) => '[' + a.map((x) => '[' + x.join(',') + ']').join(',') + ']'
+
+// 以 id 为根的子树，复制成一棵独立的树（节点下标重新编号），用来写「返回的子树」「森林里的每棵树」
+export function subtreeOf(t, id) {
+  const nodes = []
+  const walk = (i) => {
+    if (i === null) return null
+    const me = nodes.length
+    nodes.push({ v: t.nodes[i].v, l: null, r: null })
+    nodes[me].l = walk(t.nodes[i].l)
+    nodes[me].r = walk(t.nodes[i].r)
+    return me
+  }
+  const root = id === null ? null : walk(id)
+  return { nodes, root }
+}
