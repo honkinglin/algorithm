@@ -3,6 +3,7 @@
 // lines: [{ who: 'L' | 'R' | 'N', text: '...', mood?: 'happy' }]
 // trees: 二叉树题：[{ nodes: [{ v: 1, l: 1, r: 2 }, ...], root: 0, marks, labels, notes, hot }]，见 TreeStage.vue
 // lists: 链表题：[{ nodes: ['1','2'], next, marks, pointers, hot }]，见 ListStage.vue
+// table: 动态规划题：{ rows: [{ label?, cells, marks?, notes? }], cols? }，见 TableStage.vue
 // stack: { items, marks?, type?, label? } 栈 / 队列题：在珠子旁边画一个容器
 // 默认插槽可以放自定义画面，替代舞台。
 import Buddy from './Buddy.vue'
@@ -10,6 +11,7 @@ import ArrayStage from './ArrayStage.vue'
 import StackStage from './StackStage.vue'
 import ListStage from './ListStage.vue'
 import TreeStage from './TreeStage.vue'
+import TableStage from './TableStage.vue'
 
 defineProps({
   no: { type: [Number, String], default: '' },
@@ -22,6 +24,7 @@ defineProps({
   stack: { type: Object, default: null },
   lists: { type: Array, default: null },
   trees: { type: Array, default: null },
+  table: { type: Object, default: null },
   caption: { type: String, default: '' },
 })
 </script>
@@ -42,6 +45,7 @@ defineProps({
       <div class="stages">
         <ListStage v-if="lists" compact :lists="lists" />
         <TreeStage v-if="trees" compact :trees="trees" />
+        <TableStage v-if="table" compact :rows="table.rows" :cols="table.cols" />
         <ArrayStage
           v-if="cells"
           compact

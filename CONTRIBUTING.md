@@ -65,6 +65,8 @@
   `:trees="[{ nodes: [{ v: 3, l: 1, r: 2 }, { v: 9 }, { v: 20 }], root: 0, marks: { 1: 'add' }, labels: [{ name: 'node', id: 0 }], notes: { 1: '1' }, hot: [2] }]"`。`l` / `r` 是 `nodes` 里的下标（没有孩子就不写），`notes` 是节点右下角的小字（比如递归返回值）。tracer 里用 `tracers/_tree.js`：`parse(输入)` 解析力扣层序输入（播放器输入框是 `type: 'string'`，如 `3,9,20,null,null,15,7`），`view(tree, { marks, labels, notes, hot })` 生成画面，`callStack([...])` 生成递归栈（放进步骤的 `stack` 字段），`fmtLevel(tree)` 把树写回层序格式。校验器的检查文件里写 `tree: ['root']`（哪些参数是树）和 `treeOut: true`（返回值也是树），随机树用 `_gen.mjs` 的 `randTree`。
 - **链表题**：用 `lists` 属性画节点和 `next` 箭头（见 `ListStage.vue`）：
   `:lists="[{ nodes: ['1','2','3'], next: [null, 0, 1], pointers: [{ name: 'prev', index: 2 }], marks: {}, hot: [0] }]"`。`next` 不写就是 1→2→3→null；`null` 指向末尾的 null；`pointers` 的名字挂在节点上方；`hot` 让这些节点发出的箭头变橙色。tracer 的每一步写 `list: {...}`（不需要数组时 `cells: []`），公共函数在 `tracers/_list.js`。校验器的检查文件里写 `list: ['head']`（哪些参数是链表）和 `listOut: true`（返回值也是链表）。
+- **动态规划题**：用 `table` 属性画 dp 表（见 `TableStage.vue`）：
+  `:table="{ cols: [0, 1, 2], rows: [{ label: 'dp[i]', cells: [1, 2, ''], marks: { 1: 'warn', 2: 'probe' }, notes: { 1: '迈1步' } }] }"`。每一行是一排格子（一维 DP 写「输入一行 + dp 一行」，二维 DP 每行是网格的一行），`''` 表示还没算（淡淡的问号）；`marks`：`probe` 正在算的格子、`warn` 它依赖的格子（从哪来）、`add` 已确定 / 答案；`notes` 是格子下面的小字；`cols` 默认 0、1、2…，不要传 `false`。tracer 的每一步写 `table: { rows: [...] }`（不需要数组时 `cells: []`）。
 - **栈 / 队列题**：加一个 `stack` 属性，在珠子旁边多画一个容器（见 `StackStage.vue`）：
   `:stack="{ items: ['(', '['], marks: { 1: 'add' } }"`。`items[0]` 在栈底；队列题加 `type: 'queue'`（0 号在队首，左出右进）；`label` 可改容器名字。
 

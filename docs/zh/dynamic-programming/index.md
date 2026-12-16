@@ -232,3 +232,7 @@
 * [486 – 预测赢家](https://leetcode.com/problems/predict-the-winner/)
 * [877 – 石子游戏](https://leetcode.com/problems/stone-game/)
 * [1140 – 石子游戏 II](https://leetcode.com/problems/stone-game-ii/)
+
+## 已经改成讲解版的题目
+
+有漫画和分步动画（画出 dp 表，一格一格填，黄色格子是「从哪来」）：[70. 爬楼梯](./70.md)（动态规划入门，推荐从这里开始）、[746. 使用最小花费爬楼梯](./746.md)、[198. 打家劫舍](./198.md)、[53. 最大子数组和](./53.md)、[62. 不同路径](./62.md)（二维 dp 表）。
