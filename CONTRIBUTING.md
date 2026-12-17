@@ -67,6 +67,7 @@
   `:lists="[{ nodes: ['1','2','3'], next: [null, 0, 1], pointers: [{ name: 'prev', index: 2 }], marks: {}, hot: [0] }]"`。`next` 不写就是 1→2→3→null；`null` 指向末尾的 null；`pointers` 的名字挂在节点上方；`hot` 让这些节点发出的箭头变橙色。tracer 的每一步写 `list: {...}`（不需要数组时 `cells: []`），公共函数在 `tracers/_list.js`。校验器的检查文件里写 `list: ['head']`（哪些参数是链表）和 `listOut: true`（返回值也是链表）。
 - **动态规划题**：用 `table` 属性画 dp 表（见 `TableStage.vue`）：
   `:table="{ cols: [0, 1, 2], rows: [{ label: 'dp[i]', cells: [1, 2, ''], marks: { 1: 'warn', 2: 'probe' }, notes: { 1: '迈1步' } }] }"`。每一行是一排格子（一维 DP 写「输入一行 + dp 一行」，二维 DP 每行是网格的一行），`''` 表示还没算（淡淡的问号）；`marks`：`probe` 正在算的格子、`warn` 它依赖的格子（从哪来）、`add` 已确定 / 答案；`notes` 是格子下面的小字；`cols` 默认 0、1、2…，不要传 `false`。tracer 的每一步写 `table: { rows: [...] }`（不需要数组时 `cells: []`）。
+- **堆题**：不需要新组件，把堆同时画成数组和树：tracer 里用 `tracers/_heap.js` 的 `Heap({ before, show, note, word, emit })`（`before(x, y)` 表示 x 是否排在 y 上面，最小堆 `x < y`、最大堆 `x > y`）。`push / pop / replaceTop` 每做一步上浮或下沉就调用一次 `emit(旁白, marks)`，`h.view(marks)` 返回 `{ cells, marks, tree }`，直接展开进 `snap(...)`；`h.build(数组)` 一次性建堆（不汇报每一步）。堆的下标就是树节点的 id，所以数组和树的标记是同一份。
 - **栈 / 队列题**：加一个 `stack` 属性，在珠子旁边多画一个容器（见 `StackStage.vue`）：
   `:stack="{ items: ['(', '['], marks: { 1: 'add' } }"`。`items[0]` 在栈底；队列题加 `type: 'queue'`（0 号在队首，左出右进）；`label` 可改容器名字。
 
