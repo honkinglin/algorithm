@@ -89,7 +89,7 @@ for t in jobs['tests']:
         ns['guess'] = make_guess(t['pick'])
     if cls:
         obj = ns[cls['name']](*t['args'][:cls['init']])
-        got = [getattr(obj, cls['method'])(*q) for q in t['args'][cls['init']]]
+        got = [getattr(obj, q[0])(*q[1:]) for q in t['args'][cls['init']]] if cls.get('ops') else [getattr(obj, cls['method'])(*q) for q in t['args'][cls['init']]]
     else:
         args = [to_list(a) if i in jobs['listIdx'] else (to_tree(a) if i in jobs['treeIdx'] else a) for i, a in enumerate(t['args'])]
         if jobs.get('nodeIdx'):
@@ -129,6 +129,7 @@ print(json.dumps(out) if jobs.get('collect') else 'ok')
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 // 原地修改、函数没有返回值的题：spec.inplace = 被修改的参数下标
 // 设计类的题（如 NumArray）：spec.cls = { name, init: 构造参数个数, method }，之后一个参数是查询列表；JS 侧用 jsFn 写一个包装函数
+// 一个类有好几个方法（如 208 Trie）：spec.cls = { name, init: 0, ops: true }，查询列表里每项写成 ['方法名', 参数…]，没有返回值的方法答案是 null
 // 答案不唯一（如 162 任意峰值）：spec.valid = (input, got) => boolean，不再和 brute 比较，而是检查答案合不合法
 // 二叉树题：spec.tree = 哪些参数是二叉树（写成力扣的层序数组，null 表示没有，会被转成 TreeNode），spec.treeOut = true 表示返回值也是树
 // 二叉树题里参数是节点（如 235 的 p、q）：spec.nodeArgs = 参数名列表（给的是节点值，会在第一棵树里找到对应节点），spec.nodeOut = true 表示返回的是节点（比较它的 val）

@@ -6,6 +6,7 @@
 //     {
 //       label?:  树的名字，画在左上角，例如 'p'
 //       nodes:   [{ v: 值, l: 左孩子的下标 | null, r: 右孩子的下标 | null }]，下标指的是 nodes 数组里的位置
+//                多叉树（前缀树）：节点写 c: [孩子下标…] 代替 l / r，叶子按顺序排开，父亲在孩子们的正上方
 //       root:    根节点的下标（空树写 null）
 //       marks?:  { 下标: 'probe' | 'conflict' | 'drop' | 'add' | 'warn' | 'ext' }，含义同 ArrayStage
 //       labels?: [{ name: 'node', id: 3 }]，名牌挂在节点上方（同一个节点上的会叠起来）
@@ -39,6 +40,8 @@ const laid = computed(() =>
     const pos = {}
     let counter = 0
     let maxDepth = 0
+    const kidsOf = (n) => (n.c ? n.c : [n.l, n.r]).filter((k) => k !== null && k !== undefined)
+    const nary = t.nodes.some((n) => n.c)
     const walk = (id, depth) => {
       if (id === null || id === undefined) return
       const n = t.nodes[id]
@@ -47,7 +50,14 @@ const laid = computed(() =>
       maxDepth = Math.max(maxDepth, depth)
       walk(n.r, depth + 1)
     }
-    walk(t.root, 0)
+    const walkN = (id, depth) => {
+      const ks = kidsOf(t.nodes[id])
+      maxDepth = Math.max(maxDepth, depth)
+      if (!ks.length) { pos[id] = { x: counter++, d: depth }; return }
+      ks.forEach((k) => walkN(k, depth + 1))
+      pos[id] = { x: (pos[ks[0]].x + pos[ks[ks.length - 1]].x) / 2, d: depth }
+    }
+    if (t.root !== null && t.root !== undefined) (nary ? walkN : walk)(t.root, 0)
     const ids = Object.keys(pos).map(Number)
     const groups = {}
     for (const p of t.labels ?? []) if (pos[p.id]) (groups[p.id] ||= []).push(p)
@@ -57,8 +67,7 @@ const laid = computed(() =>
     const cy = (id) => top + pos[id].d * DY.value
     const edges = []
     for (const id of ids) {
-      for (const c of [t.nodes[id].l, t.nodes[id].r]) {
-        if (c === null || c === undefined) continue
+      for (const c of kidsOf(t.nodes[id])) {
         const dx = cx(c) - cx(id)
         const dy = cy(c) - cy(id)
         const len = Math.hypot(dx, dy)
@@ -77,7 +86,7 @@ const laid = computed(() =>
     return {
       label: t.label,
       empty: ids.length === 0,
-      width: PAD * 2 + Math.max(ids.length, 1) * DX.value + R.value,
+      width: PAD * 2 + Math.max(counter, 1) * DX.value + R.value,
       height: top + maxDepth * DY.value + R.value + 14,
       nodes: ids.map((id) => ({ id, x: cx(id), y: cy(id), v: t.nodes[id].v, mark: (t.marks ?? {})[id], note: (t.notes ?? {})[id] })),
       edges,
