@@ -230,3 +230,6 @@ if i > start and nums[i] == nums[i - 1]:
 * [Leetcode 1755 – 最接近目标值的子序列和](https://leetcode.com/problems/closest-subsequence-sum)
 * [Leetcode 494 – 目标和（也可用DP）](https://leetcode.com/problems/target-sum)
 
+## 已经改成讲解版的题目
+
+有漫画和分步动画（把递归画成一棵决策树：每个节点是一次选择，黄色是当前路径，绿色是记录了答案的节点，红色是被剪枝的分支）：[17. 电话号码的字母组合](./17.md)（回溯入门，推荐从这里开始）、[22. 括号生成](./22.md)、[46. 全排列](./46.md)、[77. 组合](./77.md)、[78. 子集](./78.md)、[131. 分割回文串](./131.md)、[216. 组合总和 III](./216.md)。

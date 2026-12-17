@@ -70,6 +70,7 @@
 - **堆题**：不需要新组件，把堆同时画成数组和树：tracer 里用 `tracers/_heap.js` 的 `Heap({ before, show, note, word, emit })`（`before(x, y)` 表示 x 是否排在 y 上面，最小堆 `x < y`、最大堆 `x > y`）。`push / pop / replaceTop` 每做一步上浮或下沉就调用一次 `emit(旁白, marks)`，`h.view(marks)` 返回 `{ cells, marks, tree }`，直接展开进 `snap(...)`；`h.build(数组)` 一次性建堆（不汇报每一步）。堆的下标就是树节点的 id，所以数组和树的标记是同一份。
 - **网格图 / 图搜索题**：网格直接用 `table`（每行是网格的一行，`marks` 区分当前格 / 路径 / 已访问），递归栈用步骤里的 `stack`（`tracers/_tree.js` 的 `callStack`）。岛屿类共用 `tracers/_grid.js`（`parseGrid` 解析 `110;010;001` 这样的输入，`floodIslands` 生成 DFS 淹岛的步骤）。
 - **前缀树 / 多叉树**：`TreeStage` 的节点可以写 `c: [孩子下标…]` 代替 `l` / `r`（叶子按顺序排开，父亲在孩子们的正上方），其余用法同二叉树。注意每一步要把 `c` 数组复制一份（`c: [...n.c]`），不然后面插入的孩子会出现在前面的步骤里。一个类有多个方法的题（如 208），校验器检查文件里写 `cls: { name, init: 0, ops: true }`，查询列表每项是 `['方法名', 参数…]`。
+- **回溯题**：把递归画成决策树，用 `tracers/_backtrack.js` 的 `makeSearch()`：`S.enter(标签)` 进入一个选择（返回「撤销了几步」的开场白），`S.record(答案文字)` 记录答案（节点变绿，答案进数组），`S.leave()` 退回，`S.leaf(标签, 'conflict', '剪')` 挂一个被剪枝的小节点，`S.view()` 返回 `{ cells, marks, tree }` 展开进 `snap(...)`。页面里的代码块用现成的，不要在 `## 💻` 里放多余的不可达代码，校验器只跑第一个 python / javascript 代码块。
 - **栈 / 队列题**：加一个 `stack` 属性，在珠子旁边多画一个容器（见 `StackStage.vue`）：
   `:stack="{ items: ['(', '['], marks: { 1: 'add' } }"`。`items[0]` 在栈底；队列题加 `type: 'queue'`（0 号在队首，左出右进）；`label` 可改容器名字。
 
