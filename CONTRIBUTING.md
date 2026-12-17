@@ -68,6 +68,7 @@
 - **动态规划题**：用 `table` 属性画 dp 表（见 `TableStage.vue`）：
   `:table="{ cols: [0, 1, 2], rows: [{ label: 'dp[i]', cells: [1, 2, ''], marks: { 1: 'warn', 2: 'probe' }, notes: { 1: '迈1步' } }] }"`。每一行是一排格子（一维 DP 写「输入一行 + dp 一行」，二维 DP 每行是网格的一行），`''` 表示还没算（淡淡的问号）；`marks`：`probe` 正在算的格子、`warn` 它依赖的格子（从哪来）、`add` 已确定 / 答案；`notes` 是格子下面的小字；`cols` 默认 0、1、2…，不要传 `false`。tracer 的每一步写 `table: { rows: [...] }`（不需要数组时 `cells: []`）。
 - **堆题**：不需要新组件，把堆同时画成数组和树：tracer 里用 `tracers/_heap.js` 的 `Heap({ before, show, note, word, emit })`（`before(x, y)` 表示 x 是否排在 y 上面，最小堆 `x < y`、最大堆 `x > y`）。`push / pop / replaceTop` 每做一步上浮或下沉就调用一次 `emit(旁白, marks)`，`h.view(marks)` 返回 `{ cells, marks, tree }`，直接展开进 `snap(...)`；`h.build(数组)` 一次性建堆（不汇报每一步）。堆的下标就是树节点的 id，所以数组和树的标记是同一份。
+- **网格图 / 图搜索题**：网格直接用 `table`（每行是网格的一行，`marks` 区分当前格 / 路径 / 已访问），递归栈用步骤里的 `stack`（`tracers/_tree.js` 的 `callStack`）。岛屿类共用 `tracers/_grid.js`（`parseGrid` 解析 `110;010;001` 这样的输入，`floodIslands` 生成 DFS 淹岛的步骤）。
 - **栈 / 队列题**：加一个 `stack` 属性，在珠子旁边多画一个容器（见 `StackStage.vue`）：
   `:stack="{ items: ['(', '['], marks: { 1: 'add' } }"`。`items[0]` 在栈底；队列题加 `type: 'queue'`（0 号在队首，左出右进）；`label` 可改容器名字。
 

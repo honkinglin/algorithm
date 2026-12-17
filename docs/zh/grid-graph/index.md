@@ -132,3 +132,7 @@
 * [Leetcode 694. 不同的岛屿数量](https://leetcode.com/problems/number-of-distinct-islands/)（DFS）
 * [Leetcode 1162. 地图分析](https://leetcode.com/problems/as-far-from-land-as-possible/)（多源BFS）
 * [Leetcode 1254. 统计封闭岛屿的数目](https://leetcode.com/problems/number-of-closed-islands/)（DFS）
+
+## 已经改成讲解版的题目
+
+有漫画和分步动画（网格画成表格，黄色是递归路上的格子，橙色是当前格子，旁边还有递归栈）：[200. 岛屿数量](./200.md)（DFS 入门，推荐从这里开始）、[695. 岛屿的最大面积](./695.md)、[207. 课程表](./207.md)（有向图 DFS 检测环）。
