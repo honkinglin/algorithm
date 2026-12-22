@@ -34,7 +34,7 @@ export function trace({ nums = [] } = {}) {
     const skip = f[i - 1]
     const take = f[i - 2] + nums[i]
     f[i] = Math.max(skip, take)
-    snap({ cells: [], table: T({ ...done, [i]: 'probe', [i - 1]: 'warn', [i - 2]: 'warn' }, { [i - 1]: '不偷我', [i - 2]: '偷我' }), vars: [{ name: 'i', value: i }], line: [9, 10], speaker: 'K', mood: 'happy', say: `到第 ${i} 间（金额 ${nums[i]}）：不偷它，最多还是 f[${i - 1}] = ${skip}；偷它，就不能偷前一间，是 f[${i - 2}] + ${nums[i]} = ${f[i - 2]} + ${nums[i]} = ${take}。取大的：f[${i}] = ${f[i]}。` })
+    snap({ cells: [], table: T({ ...done, [i]: 'probe', [i - 1]: 'warn', [i - 2]: 'warn' }, { [i]: 'probe' }, { [i - 1]: '不偷我', [i - 2]: '偷我' }), vars: [{ name: 'i', value: i }], line: [9, 10], speaker: 'K', mood: 'happy', say: `到第 ${i} 间（金额 ${nums[i]}）：不偷它，最多还是 f[${i - 1}] = ${skip}；偷它，就不能偷前一间，是 f[${i - 2}] + ${nums[i]} = ${f[i - 2]} + ${nums[i]} = ${take}。取大的：f[${i}] = ${f[i]}。` })
     done[i] = 'add'
   }
   snap({ cells: [], table: T({ ...done }, {}), vars: [], line: [11], speaker: 'K', mood: 'happy', say: `最后一间房处理完，f[${n - 1}] 就是答案。答案 = ${f[n - 1]}。` })

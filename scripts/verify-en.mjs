@@ -9,7 +9,7 @@ import { pathToFileURL, fileURLToPath } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const DOCS = path.join(ROOT, 'docs')
-const CJK = /[一-龥，。！？：；（）、「」『』《》·…]/
+const CJK = /[一-龥，。！？：；（）、「」『』《》…]/
 const want = process.argv.slice(2)
 
 const pages = []

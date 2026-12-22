@@ -26,7 +26,7 @@ export function trace({ cost = [] } = {}) {
     const a = dp[i - 1] + cost[i - 1]
     const b = dp[i - 2] + cost[i - 2]
     dp[i] = Math.min(a, b)
-    snap({ cells: [], table: T({ ...done, [i]: 'probe', [i - 1]: 'warn', [i - 2]: 'warn' }, { [i]: a <= b ? '← 上一阶' : '← 上两阶' }, { [i - 1]: 'warn', [i - 2]: 'warn' }), vars: [{ name: 'i', value: i }], line: [5, 6], speaker: 'K', mood: 'happy', say: `到第 ${i} 阶：从第 ${i - 1} 阶过来，要付第 ${i - 1} 阶的过路费：dp[${i - 1}] + cost[${i - 1}] = ${dp[i - 1]} + ${cost[i - 1]} = ${a}；从第 ${i - 2} 阶过来：dp[${i - 2}] + cost[${i - 2}] = ${dp[i - 2]} + ${cost[i - 2]} = ${b}。取小的：dp[${i}] = ${dp[i]}。` })
+    snap({ cells: [], table: T({ ...done, [i]: 'probe', [i - 1]: 'warn', [i - 2]: 'warn' }, { [i - 1]: 'warn', [i - 2]: 'warn' }, { [i]: a <= b ? '← 上一阶' : '← 上两阶' }), vars: [{ name: 'i', value: i }], line: [5, 6], speaker: 'K', mood: 'happy', say: `到第 ${i} 阶：从第 ${i - 1} 阶过来，要付第 ${i - 1} 阶的过路费：dp[${i - 1}] + cost[${i - 1}] = ${dp[i - 1]} + ${cost[i - 1]} = ${a}；从第 ${i - 2} 阶过来：dp[${i - 2}] + cost[${i - 2}] = ${dp[i - 2]} + ${cost[i - 2]} = ${b}。取小的：dp[${i}] = ${dp[i]}。` })
     done[i] = 'add'
   }
   snap({ cells: [], table: T({ ...done }, {}), vars: [], line: [7], speaker: 'K', mood: 'happy', say: `楼顶是第 ${n} 阶，dp[${n}] 就是答案。答案 = ${dp[n]}。` })
