@@ -31,7 +31,9 @@ const count = (s, re) => (s.match(re) || []).length
 // 另外 label 字段（表格行名、栈名）和表头 cols 的文字也只是显示文字，不参与比较（cols 只比个数）；树根的「根」对应 root
 // notes（节点 / 格子下面的小字）是显示文字，只比较有哪些位置有小字
 const noteKeys = (v) => (v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, x && typeof x === 'object' ? noteKeys(x) : true])) : v === undefined ? undefined : true)
-const strip = (steps) => JSON.stringify(steps.map(({ say, vars, ...rest }) => ({ ...rest, vars: (vars ?? []).map((v) => v.value) })), (k, v) => (k === 'label' ? undefined : k === 'notes' ? noteKeys(v) : k === 'cols' && Array.isArray(v) ? v.length : v === '根' ? 'root' : v))
+// 变量值里带中文的（如「余20×1」），英文版可以翻译，只比条数
+const mask = (z, v) => (CJK.test(JSON.stringify(z) ?? '') ? (Array.isArray(v) ? v.length : '*') : v)
+const strip = (steps, zh) => JSON.stringify(steps.map(({ say, vars, ...rest }, i) => ({ ...rest, vars: (vars ?? []).map((v, j) => mask(zh[i].vars?.[j]?.value, v.value)) })), (k, v) => (k === 'label' ? undefined : k === 'notes' ? noteKeys(v) : k === 'cols' && Array.isArray(v) ? v.length : v === '根' ? 'root' : v))
 const evalAttr = (s) => new Function(`return (${s})`)()
 function attr(txt, name) {
   const m = txt.match(new RegExp(`:${name}="([\\s\\S]*?)"\\n?\\s*(?:/>|:|>)`))
@@ -69,7 +71,7 @@ for (const { topic, n, zh } of pages) {
       for (const inp of inputs) {
         const a = Z.trace(structuredClone(inp)); const b = E.trace(structuredClone(inp))
         if (a.length !== b.length) { errs.push(`步数不同 ${JSON.stringify(inp).slice(0, 60)}：${a.length} vs ${b.length}`); break }
-        if (strip(a) !== strip(b)) { errs.push(`步骤数据不同 ${JSON.stringify(inp).slice(0, 60)}`); break }
+        if (strip(a, a) !== strip(b, a)) { errs.push(`步骤数据不同 ${JSON.stringify(inp).slice(0, 60)}`); break }
         const hit = b.find((s) => CJK.test(JSON.stringify(s)))
         if (hit) { errs.push('英文 tracer 步骤里还有汉字：' + JSON.stringify(hit).slice(0, 80)); break }
         const last = b[b.length - 1]

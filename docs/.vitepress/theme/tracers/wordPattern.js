@@ -1,6 +1,7 @@
 // Leetcode 290 · 单词规律
 import { only } from './_kit.js'
 import { bijection } from './_bijection.js'
+import { T } from './_lang.js'
 
 export const code = `class Solution:
     def wordPattern(self, pattern: str, s: str) -> bool:
@@ -24,11 +25,11 @@ export const code = `class Solution:
 export function trace({ pattern = '', s = '' } = {}) {
   const p = [...pattern]
   const w = s.split(' ')
-  if (!p.length) return only([], '请输入规律 pattern。')
+  if (!p.length) return only([], T('请输入规律 pattern。', 'Please enter a pattern.'))
   return bijection({
-    keys: p, vals: w, kName: '字母', vName: '单词',
+    keys: p, vals: w, kName: T('字母', 'letter'), vName: T('单词', 'word'),
     LN: { len: [4, 5], setup: [6, 7], c1: [8, 9, 10, 11, 12], c2: [8, 9, 10, 13, 14], upd: [8, 9, 10, 15, 16], ret: 17 },
-    ok: '字母和单词一一对应', cellOf: (k) => k,
+    ok: T('字母和单词一一对应', 'letters and words correspond one to one'), cellOf: (k) => k,
     extra: [{ name: 's', value: s }],
   })
 }
