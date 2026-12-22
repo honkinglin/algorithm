@@ -29,7 +29,9 @@ for (const topic of fs.readdirSync(path.join(DOCS, 'zh'))) {
 const count = (s, re) => (s.match(re) || []).length
 // 旁白 say 和变量名（vars[].name）允许翻译，其余数据必须一致
 // 另外 label 字段（表格行名、栈名）和表头 cols 的文字也只是显示文字，不参与比较（cols 只比个数）；树根的「根」对应 root
-const strip = (steps) => JSON.stringify(steps.map(({ say, vars, ...rest }) => ({ ...rest, vars: (vars ?? []).map((v) => v.value) })), (k, v) => (k === 'label' ? undefined : k === 'cols' && Array.isArray(v) ? v.length : v === '根' ? 'root' : v))
+// notes（节点 / 格子下面的小字）是显示文字，只比较有哪些位置有小字
+const noteKeys = (v) => (v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, x && typeof x === 'object' ? noteKeys(x) : true])) : v === undefined ? undefined : true)
+const strip = (steps) => JSON.stringify(steps.map(({ say, vars, ...rest }) => ({ ...rest, vars: (vars ?? []).map((v) => v.value) })), (k, v) => (k === 'label' ? undefined : k === 'notes' ? noteKeys(v) : k === 'cols' && Array.isArray(v) ? v.length : v === '根' ? 'root' : v))
 const evalAttr = (s) => new Function(`return (${s})`)()
 function attr(txt, name) {
   const m = txt.match(new RegExp(`:${name}="([\\s\\S]*?)"\\n?\\s*(?:/>|:|>)`))

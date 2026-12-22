@@ -26,6 +26,10 @@ When asked to translate `docs/zh/<topic>/<n>.md`, write `docs/en/<topic>/<n>.md`
    `code`, `line` numbers, or the algorithm logic.
    `vars[].name`, table `label`s and table `cols` are display text too, so translate them in the `.en.js`
    copy (e.g. `'n（还要种）'` → `'n (left to plant)'`); everything else in each step must stay identical.
+   **Exception, tracers built on a shared engine** (`_grid.js`, `_heap.js`, and every tracer that imports
+   them): do not copy. Write the narration once with `T(中文, English)` from `tracers/_lang.js`, then make
+   `xxx.en.js` a three-line wrapper (`export { code }`; `export const trace = withLang('en', zhTrace)`),
+   see `numIslands.en.js`. The Chinese output must stay unchanged.
    Check with `node scripts/verify-en.mjs <n>` (all Chinese pages with a player: no argument).
 5. Inside component props such as `:lines="[...]"` never use a straight double quote `"`; it ends the
    attribute and breaks the build. Use typographic quotes “ ” instead.
