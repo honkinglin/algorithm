@@ -37,6 +37,7 @@ export const en = {
           { text: '611. Valid Triangle Number', link: '/en/two-pointer/611.md' },
           { text: '658. Find K Closest Elements', link: '/en/two-pointer/658.md' },
           { text: '1471. The k Strongest Values in an Array', link: '/en/two-pointer/1471.md' },
+          { text: '1679. Max Number of K-Sum Pairs', link: '/en/two-pointer/1679.md' },
           { text: '1750. Minimum Length of String After Deleting Similar Ends', link: '/en/two-pointer/1750.md' },
         ]
       },
@@ -74,7 +75,6 @@ export const en = {
           { text: '1456. Maximum Number of Vowels in a Substring of Given Length', link: '/en/sliding-window/1456.md' },
           { text: '1493. Longest Subarray of 1\'s After Deleting One Element', link: '/en/sliding-window/1493.md' },
           { text: '1658. Minimum Operations to Reduce X to Zero', link: '/en/sliding-window/1658.md' },
-          { text: '1679. Max Number of K-Sum Pairs', link: '/en/sliding-window/1679.md' },
           { text: '2090. K Radius Subarray Averages', link: '/en/sliding-window/2090.md' },
           { text: '2379. Minimum Recolors to Get K Consecutive Black Blocks', link: '/en/sliding-window/2379.md' },
           { text: '2730. Find the Longest Semi-Repetitive Substring', link: '/en/sliding-window/2730.md' },

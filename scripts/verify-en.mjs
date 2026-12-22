@@ -1,0 +1,78 @@
+// 校验英文版是否和中文版同步。
+// 用法：node scripts/verify-en.mjs            （检查所有已有 AlgoPlayer 的中文页）
+//       node scripts/verify-en.mjs 1679 209   （只检查指定题号）
+// 检查：英文页存在；没有汉字；标题/组件数量一致；引用 .en.js；
+//       .en.js 和中文 tracer 的 code 相同，且在中文页的所有预设上，除 say/提示外的每一步都相同。
+import fs from 'node:fs'
+import path from 'node:path'
+import { pathToFileURL, fileURLToPath } from 'node:url'
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const DOCS = path.join(ROOT, 'docs')
+const CJK = /[一-龥，。！？：；（）、「」『』《》·…—]/
+const want = process.argv.slice(2)
+
+const pages = []
+for (const topic of fs.readdirSync(path.join(DOCS, 'zh'))) {
+  const dir = path.join(DOCS, 'zh', topic)
+  if (!fs.statSync(dir).isDirectory()) continue
+  for (const f of fs.readdirSync(dir)) {
+    if (!/^\d+\.md$/.test(f)) continue
+    const txt = fs.readFileSync(path.join(dir, f), 'utf8')
+    if (!txt.includes('<AlgoPlayer')) continue
+    const n = f.replace('.md', '')
+    if (want.length && !want.includes(n)) continue
+    pages.push({ topic, n, zh: txt })
+  }
+}
+
+const count = (s, re) => (s.match(re) || []).length
+const strip = (steps) => JSON.stringify(steps.map(({ say, ...rest }) => rest))
+const evalAttr = (s) => new Function(`return (${s})`)()
+function attr(txt, name) {
+  const m = txt.match(new RegExp(`:${name}="([\\s\\S]*?)"\\n?\\s*(?:/>|:|>)`))
+  return m ? m[1] : null
+}
+let bad = 0
+for (const { topic, n, zh } of pages) {
+  const errs = []
+  const enPath = path.join(DOCS, 'en', topic, `${n}.md`)
+  if (!fs.existsSync(enPath)) { console.log(`❌ ${topic}/${n}: 缺少英文页`); bad++; continue }
+  const en = fs.readFileSync(enPath, 'utf8')
+  const enNoTracer = en
+  if (CJK.test(en)) errs.push('英文页里还有汉字：' + en.split('\n').find((l) => CJK.test(l)).slice(0, 60))
+  for (const [name, re] of [['## 标题数', /^## /gm], ['ComicPanel', /<ComicPanel/g], ['AlgoPlayer', /<AlgoPlayer/g], ['代码块', /^```/gm], ['表格行', /^\|/gm]]) {
+    if (count(zh, re) !== count(en, re)) errs.push(`${name} 数量不同：zh ${count(zh, re)} / en ${count(en, re)}`)
+  }
+  const zi = zh.match(/import \{ trace, code \} from '(.+?)\/([^/']+)\.js'/)
+  const ei = en.match(/import \{ trace, code \} from '(.+?)\/([^/']+)\.js'/)
+  if (!zi || !ei) errs.push('找不到 tracer import')
+  else if (ei[2] !== zi[2] + '.en') errs.push(`英文页应该引用 ${zi[2]}.en.js，现在是 ${ei[2]}.js`)
+  else {
+    const zf = path.join(DOCS, 'zh', topic, zi[1] + '/' + zi[2] + '.js')
+    const ef = path.join(DOCS, 'zh', topic, ei[1] + '/' + ei[2] + '.js')
+    try {
+      if (!fs.existsSync(ef)) throw new Error('缺少 ' + ei[2] + '.js')
+      const Z = await import(pathToFileURL(zf).href)
+      const E = await import(pathToFileURL(ef).href)
+      if (Z.code !== E.code) errs.push('code 与中文 tracer 不同')
+      const fields = evalAttr(attr(zh, 'fields') ?? '[]')
+      const presets = evalAttr(attr(zh, 'presets') ?? '[]')
+      const defaults = Object.fromEntries(fields.map((f) => [f.key, f.value]))
+      const parse = (f, v) => (f.type === 'nums' ? String(v).split(',').filter((x) => x.trim() !== '').map(Number) : f.type === 'int' ? Number(v) : v)
+      const inputs = [defaults, ...presets.map((p) => ({ ...defaults, ...p }))].map((o) => Object.fromEntries(fields.map((f) => [f.key, Array.isArray(o[f.key]) ? o[f.key] : parse(f, o[f.key])])))
+      for (const inp of inputs) {
+        const a = Z.trace(structuredClone(inp)); const b = E.trace(structuredClone(inp))
+        if (a.length !== b.length) { errs.push(`步数不同 ${JSON.stringify(inp).slice(0, 60)}：${a.length} vs ${b.length}`); break }
+        if (strip(a) !== strip(b)) { errs.push(`步骤数据不同 ${JSON.stringify(inp).slice(0, 60)}`); break }
+        const hit = b.find((s) => CJK.test(JSON.stringify(s)))
+        if (hit) { errs.push('英文 tracer 步骤里还有汉字：' + JSON.stringify(hit).slice(0, 80)); break }
+        const last = b[b.length - 1]
+        if (/答案/.test(JSON.stringify(a[a.length - 1].say)) && !/Answer = /.test(last.say)) { errs.push('最后一步应包含 "Answer = X."'); break }
+      }
+    } catch (e) { errs.push('tracer 出错：' + e.message) }
+  }
+  if (errs.length) { bad++; console.log(`❌ ${topic}/${n}\n   - ${errs.join('\n   - ')}`) } else console.log(`✅ ${topic}/${n}`)
+}
+console.log(bad ? `\n${bad} 页有问题` : '\n全部通过')
+process.exit(bad ? 1 : 0)
