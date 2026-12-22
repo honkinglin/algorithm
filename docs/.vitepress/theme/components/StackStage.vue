@@ -8,6 +8,7 @@
 //   label    容器的名字，默认 栈 / 队列，可以改成 stack、结果栈 等
 //   compact  漫画里用的小号尺寸
 import { computed } from 'vue'
+import { useData } from 'vitepress'
 
 const props = defineProps({
   items: { type: Array, default: () => [] },
@@ -17,7 +18,10 @@ const props = defineProps({
   compact: { type: Boolean, default: false },
 })
 const isQueue = computed(() => props.type === 'queue')
-const name = computed(() => props.label || (isQueue.value ? '队列' : '栈'))
+// 界面文字随站点语言切换
+const { lang } = useData()
+const zh = computed(() => String(lang.value).startsWith('zh'))
+const name = computed(() => props.label || (isQueue.value ? (zh.value ? '队列' : 'Queue') : (zh.value ? '栈' : 'Stack')))
 // 栈从上往下画：先反转，栈顶在最上面
 const shown = computed(() => {
   const list = props.items.map((v, i) => ({ v, i, k: i + ':' + v }))
@@ -29,7 +33,7 @@ const shown = computed(() => {
   <div class="sk" :class="[isQueue ? 'queue' : 'stack', { compact }]">
     <div class="sk-name">{{ name }}</div>
     <div class="sk-box">
-      <span v-if="isQueue" class="end">队首</span>
+      <span v-if="isQueue" class="end">{{ zh ? '队首' : 'front' }}</span>
       <TransitionGroup name="sk" tag="div" class="sk-items">
         <div
           v-for="it in shown"
@@ -38,11 +42,11 @@ const shown = computed(() => {
           :class="[marks[it.i], { long: String(it.v).length >= 3 }]"
         >
           <span>{{ it.v }}</span>
-          <small v-if="!isQueue && it.i === items.length - 1" class="tag">← 栈顶</small>
+          <small v-if="!isQueue && it.i === items.length - 1" class="tag">{{ zh ? '← 栈顶' : '← top' }}</small>
         </div>
       </TransitionGroup>
-      <span v-if="!items.length" class="empty">（空）</span>
-      <span v-if="isQueue" class="end">队尾</span>
+      <span v-if="!items.length" class="empty">{{ zh ? '（空）' : '(empty)' }}</span>
+      <span v-if="isQueue" class="end">{{ zh ? '队尾' : 'back' }}</span>
     </div>
   </div>
 </template>

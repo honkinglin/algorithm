@@ -24,9 +24,14 @@ When asked to translate `docs/zh/<topic>/<n>.md`, write `docs/en/<topic>/<n>.md`
    `lengthOfLongestSubstring.en.js` that is a copy of the Chinese one with only the `say` strings
    (and comments) translated, then import the `.en.js` file in the English page. Do not change
    `code`, `line` numbers, or the algorithm logic.
-5. The player UI (buttons, tooltips) switches language automatically; do not edit
+   `vars[].name`, table `label`s and table `cols` are display text too, so translate them in the `.en.js`
+   copy (e.g. `'n（还要种）'` → `'n (left to plant)'`); everything else in each step must stay identical.
+   Check with `node scripts/verify-en.mjs <n>` (all Chinese pages with a player: no argument).
+5. Inside component props such as `:lines="[...]"` never use a straight double quote `"`; it ends the
+   attribute and breaks the build. Use typographic quotes “ ” instead.
+6. The player UI (buttons, tooltips) switches language automatically; do not edit
    `AlgoPlayer.vue` for translation.
-6. Use the English problem statement and examples from leetcode.com rather than translating the
+7. Use the English problem statement and examples from leetcode.com rather than translating the
    Chinese statement word for word.
 
 ## Glossary

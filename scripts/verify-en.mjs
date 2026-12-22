@@ -9,7 +9,7 @@ import { pathToFileURL, fileURLToPath } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const DOCS = path.join(ROOT, 'docs')
-const CJK = /[一-龥，。！？：；（）、「」『』《》·…—]/
+const CJK = /[一-龥，。！？：；（）、「」『』《》·…]/
 const want = process.argv.slice(2)
 
 const pages = []
@@ -27,7 +27,9 @@ for (const topic of fs.readdirSync(path.join(DOCS, 'zh'))) {
 }
 
 const count = (s, re) => (s.match(re) || []).length
-const strip = (steps) => JSON.stringify(steps.map(({ say, ...rest }) => rest))
+// 旁白 say 和变量名（vars[].name）允许翻译，其余数据必须一致
+// 另外 label 字段（表格行名、栈名）和表头 cols 的文字也只是显示文字，不参与比较（cols 只比个数）；树根的「根」对应 root
+const strip = (steps) => JSON.stringify(steps.map(({ say, vars, ...rest }) => ({ ...rest, vars: (vars ?? []).map((v) => v.value) })), (k, v) => (k === 'label' ? undefined : k === 'cols' && Array.isArray(v) ? v.length : v === '根' ? 'root' : v))
 const evalAttr = (s) => new Function(`return (${s})`)()
 function attr(txt, name) {
   const m = txt.match(new RegExp(`:${name}="([\\s\\S]*?)"\\n?\\s*(?:/>|:|>)`))
@@ -41,6 +43,7 @@ for (const { topic, n, zh } of pages) {
   const en = fs.readFileSync(enPath, 'utf8')
   const enNoTracer = en
   if (CJK.test(en)) errs.push('英文页里还有汉字：' + en.split('\n').find((l) => CJK.test(l)).slice(0, 60))
+  if (/^\s*\{ who:.*text: '[^']*"/m.test(en)) errs.push('组件属性里不能出现英文直引号 "（会截断属性），请用 “ ”')
   for (const [name, re] of [['## 标题数', /^## /gm], ['ComicPanel', /<ComicPanel/g], ['AlgoPlayer', /<AlgoPlayer/g], ['代码块', /^```/gm], ['表格行', /^\|/gm]]) {
     if (count(zh, re) !== count(en, re)) errs.push(`${name} 数量不同：zh ${count(zh, re)} / en ${count(en, re)}`)
   }

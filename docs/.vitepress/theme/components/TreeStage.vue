@@ -16,6 +16,10 @@
 //   compact  漫画里用的小号尺寸
 // 布局：横坐标按中序位置排（左 < 根 < 右，永远不会重叠），纵坐标按深度排。
 import { computed } from 'vue'
+import { useData } from 'vitepress'
+
+const { lang } = useData()
+const isZh = computed(() => String(lang.value).startsWith('zh'))
 
 const props = defineProps({
   trees: { type: Array, default: () => [] },
@@ -101,7 +105,7 @@ const laid = computed(() =>
     <div v-for="(t, ti) in laid" :key="ti" class="ts-one">
       <svg :width="t.width" :height="t.height" :viewBox="`0 0 ${t.width} ${t.height}`" role="img">
         <text v-if="t.label" x="2" y="11" class="tname">{{ t.label }}</text>
-        <text v-if="t.empty" :x="t.width / 2" :y="t.height / 2" class="empty">（空树）</text>
+        <text v-if="t.empty" :x="t.width / 2" :y="t.height / 2" class="empty">{{ isZh ? '（空树）' : '(empty tree)' }}</text>
         <line v-for="e in t.edges" :key="e.key" :x1="e.x1" :y1="e.y1" :x2="e.x2" :y2="e.y2" class="edge" :class="{ hot: e.hot }" />
         <g v-for="n in t.nodes" :key="n.id" class="node" :class="n.mark">
           <circle :cx="n.x" :cy="n.y" :r="R" />
