@@ -65,7 +65,7 @@ Start with [3. Longest Substring Without Repeating Characters](./3.md), which ha
 | Asked for | When L removes | Where to update the answer | Problems |
 | --- | --- | --- | --- |
 | **Longest** | while the bracelet is **invalid** | after the `while` | [3](./3.md), [3090](./3090.md), [1004](./1004.md), [1493](./1493.md), [2730](./2730.md), [1208](./1208.md), [1658](./1658.md) |
-| **Shortest** | while the bracelet is **valid** | inside the `while` (before removing) | [209](./209.md), [1234](./1234.md) |
+| **Shortest** | while the bracelet is **valid** | inside the `while` (before removing) | [209](./209.md), [1234](./1234.md), [76](./76.md) |
 | **Count** (shorter is more valid) | while invalid | after the `while`, `ans += right - left + 1` | [713](./713.md) |
 | **Count** (longer is more valid) | while valid | inside the `while`, `ans += n - right` | [1358](./1358.md) |
 

@@ -102,6 +102,14 @@ for t in jobs['tests']:
             root0 = args[jobs['treeIdx'][0]]
             for i in jobs['nodeIdx']:
                 args[i] = find_node(root0, args[i])
+        if jobs.get('cycle'):
+            head, pos = args
+            if head and pos >= 0:
+                nodes = [head]
+                while nodes[-1].next:
+                    nodes.append(nodes[-1].next)
+                nodes[-1].next = nodes[pos]
+            args = [head]
         got = fn(*args)
         if jobs.get('nodeOut'):
             got = got.val
@@ -134,6 +142,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 // 二叉树题：spec.tree = 哪些参数是二叉树（写成力扣的层序数组，null 表示没有，会被转成 TreeNode），spec.treeOut = true 表示返回值也是树
 // 二叉树题里参数是节点（如 235 的 p、q）：spec.nodeArgs = 参数名列表（给的是节点值，会在第一棵树里找到对应节点），spec.nodeOut = true 表示返回的是节点（比较它的 val）
 // 返回值是「一片森林」（树的列表，如 1110）：spec.forestOut = true，每棵树转成层序数组；顺序不重要时再加 unordered
+// 环形链表题（如 141）：spec.cycle = true，参数是 (head, pos)，会把尾节点接回下标 pos 的节点，只把 head 传给函数
 // 链表题：spec.list = 哪些参数是链表（写参数名，数组形式的输入会被转成 ListNode），spec.listOut = true 表示返回值也是链表（会转回数组再比较）
 // 题目给了 guess(num) 接口（如 374）：spec.guess = true，输入里要有 pick；校验器会替两种语言注入 guess
 // 答案是数组、且题目不要求顺序时，spec.unordered = true：先排序再比较
@@ -237,6 +246,15 @@ async function check(file) {
           for (const k of spec.nodeArgs.map((a) => spec.args.indexOf(a))) callArgs[k] = findNode(root0, callArgs[k])
         }
         if (spec.guess) globalThis.guess = (num) => (num > t.input.pick ? -1 : num < t.input.pick ? 1 : 0)
+        if (spec.cycle) {
+          const [head, pos] = callArgs
+          if (head && pos >= 0) {
+            const nodes = [head]
+            while (nodes.at(-1).next) nodes.push(nodes.at(-1).next)
+            nodes.at(-1).next = nodes[pos]
+          }
+          callArgs.length = 1
+        }
         let got = fn(...callArgs)
         if (spec.nodeOut) got = got.val
         if (spec.listOut) got = toArr(got)
@@ -258,7 +276,7 @@ async function check(file) {
   if (!py) errors.push('「代码实现」里没有 python 代码块')
   else {
     const tmp = path.join(os.tmpdir(), `verify-${process.pid}-${path.basename(file)}.json`)
-    fs.writeFileSync(tmp, JSON.stringify({ code: py, fn: spec.fn, unordered: !!spec.unordered, inplace: spec.inplace ?? null, listIdx: (spec.list ?? []).map((k) => spec.args.indexOf(k)), listOut: !!spec.listOut, treeIdx: (spec.tree ?? []).map((k) => spec.args.indexOf(k)), treeOut: !!spec.treeOut, forestOut: !!spec.forestOut, nodeIdx: (spec.nodeArgs ?? []).map((k) => spec.args.indexOf(k)), nodeOut: !!spec.nodeOut, cls: spec.cls ?? null, guess: !!spec.guess, collect: !!spec.valid, tests: tests.map(({ args, want, input }) => ({ args, want, pick: input.pick ?? null })) }))
+    fs.writeFileSync(tmp, JSON.stringify({ code: py, fn: spec.fn, unordered: !!spec.unordered, inplace: spec.inplace ?? null, listIdx: (spec.list ?? []).map((k) => spec.args.indexOf(k)), listOut: !!spec.listOut, treeIdx: (spec.tree ?? []).map((k) => spec.args.indexOf(k)), treeOut: !!spec.treeOut, forestOut: !!spec.forestOut, nodeIdx: (spec.nodeArgs ?? []).map((k) => spec.args.indexOf(k)), nodeOut: !!spec.nodeOut, cls: spec.cls ?? null, cycle: !!spec.cycle, guess: !!spec.guess, collect: !!spec.valid, tests: tests.map(({ args, want, input }) => ({ args, want, pick: input.pick ?? null })) }))
     const r = spawnSync('python3', ['-c', PY_HARNESS, tmp], { encoding: 'utf8' })
     fs.rmSync(tmp, { force: true })
     if (r.status !== 0) errors.push(`Python 代码出错：${(r.stdout + r.stderr).trim().split('\n').slice(-3).join(' | ')}`)

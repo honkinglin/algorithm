@@ -45,6 +45,7 @@ export const en = {
         text: 'Hash Table',
         collapsed: true,
         items: [
+          { text: '1. Two Sum', link: '/en/hash-table/1.md' },
           { text: '49. Group Anagrams', link: '/en/hash-table/49.md' },
           { text: '205. Isomorphic Strings', link: '/en/hash-table/205.md' },
           { text: '290. Word Pattern', link: '/en/hash-table/290.md' },
@@ -62,6 +63,7 @@ export const en = {
         items: [
           { text: 'What is Sliding Window?', link: '/en/sliding-window/index.md' },
           { text: '3. Longest Substring Without Repeating Characters', link: '/en/sliding-window/3.md' },
+          { text: '76. Minimum Window Substring', link: '/en/sliding-window/76.md' },
           { text: '209. Minimum Size Subarray Sum', link: '/en/sliding-window/209.md' },
           { text: '567. Permutation in String', link: '/en/sliding-window/567.md' },
           { text: '643. Maximum Average Subarray I', link: '/en/sliding-window/643.md' },
@@ -170,9 +172,11 @@ export const en = {
         items: [
           { text: 'What is a Linked List?', link: '/en/linked-list/index.md' },
           { text: '2. Add Two Numbers', link: '/en/linked-list/2.md' },
+          { text: '21. Merge Two Sorted Lists', link: '/en/linked-list/21.md' },
           { text: '82. Remove Duplicates from Sorted List II', link: '/en/linked-list/82.md' },
           { text: '83. Remove Duplicates from Sorted List', link: '/en/linked-list/83.md' },
           { text: '92. Reverse Linked List II', link: '/en/linked-list/92.md' },
+          { text: '141. Linked List Cycle', link: '/en/linked-list/141.md' },
           { text: '143. Reorder List', link: '/en/linked-list/143.md' },
           { text: '146. LRU Cache', link: '/en/linked-list/146.md' },
           { text: '147. Insertion Sort List', link: '/en/linked-list/147.md' },
@@ -242,6 +246,7 @@ export const en = {
           { text: 'What is Backtracking?', link: '/en/backtrack/index.md' },
           { text: '17. Letter Combinations of a Phone Number', link: '/en/backtrack/17.md' },
           { text: '22. Generate Parentheses', link: '/en/backtrack/22.md' },
+          { text: '39. Combination Sum', link: '/en/backtrack/39.md' },
           { text: '46. Permutations', link: '/en/backtrack/46.md' },
           { text: '77. Combinations', link: '/en/backtrack/77.md' },
           { text: '78. Subsets', link: '/en/backtrack/78.md' },
@@ -259,6 +264,7 @@ export const en = {
           { text: '70. Climbing Stairs', link: '/en/dynamic-programming/70.md' },
           { text: '139. Word Break', link: '/en/dynamic-programming/139.md' },
           { text: '198. House Robber', link: '/en/dynamic-programming/198.md' },
+          { text: '300. Longest Increasing Subsequence', link: '/en/dynamic-programming/300.md' },
           { text: '322. Coin Change', link: '/en/dynamic-programming/322.md' },
           { text: '377. Combination Sum IV', link: '/en/dynamic-programming/377.md' },
           { text: '494. Target Sum', link: '/en/dynamic-programming/494.md' },
@@ -269,6 +275,8 @@ export const en = {
         text: 'Array',
         collapsed: true,
         items: [
+          { text: '56. Merge Intervals', link: '/en/array/56.md' },
+          { text: '121. Best Time to Buy and Sell Stock', link: '/en/array/121.md' },
           { text: '334. Increasing Triplet Subsequence', link: '/en/array/334.md' },
           { text: '605. Can Place Flowers', link: '/en/array/605.md' },
         ]

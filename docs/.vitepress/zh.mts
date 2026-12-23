@@ -45,6 +45,7 @@ export const zh = {
         text: '哈希表',
         collapsed: true,
         items: [
+          { text: '1.两数之和', link: '/hash-table/1.md' },
           { text: '49.字母异位词分组', link: '/hash-table/49.md' },
           { text: '205.同构字符串', link: '/hash-table/205.md' },
           { text: '290.单词规律', link: '/hash-table/290.md' },
@@ -62,6 +63,7 @@ export const zh = {
         items: [
           { text: '什么是滑动窗口？', link: '/sliding-window/index.md' },
           { text: '3.无重复字符的最长子串', link: '/sliding-window/3.md' },
+          { text: '76.最小覆盖子串', link: '/sliding-window/76.md' },
           { text: '209.长度最小的子数组', link: '/sliding-window/209.md' },
           { text: '567.字符串的排列', link: '/sliding-window/567.md' },
           { text: '643.子数组最大平均数', link: '/sliding-window/643.md' },
@@ -170,9 +172,11 @@ export const zh = {
         items: [
           { text: '什么是链表？', link: '/linked-list/index.md' },
           { text: '2.两数相加', link: '/linked-list/2.md' },
+          { text: '21.合并两个有序链表', link: '/linked-list/21.md' },
           { text: '82.删除排序链表中的重复元素 II', link: '/linked-list/82.md' },
           { text: '83.删除排序链表中的重复元素', link: '/linked-list/83.md' },
           { text: '92.反转链表 II', link: '/linked-list/92.md' },
+          { text: '141.环形链表', link: '/linked-list/141.md' },
           { text: '143.重排链表', link: '/linked-list/143.md' },
           { text: '146.LRU 缓存', link: '/linked-list/146.md' },
           { text: '147.对链表进行插入排序', link: '/linked-list/147.md' },
@@ -242,6 +246,7 @@ export const zh = {
           { text: '什么是回溯？', link: '/backtrack/index.md' },
           { text: '17.电话号码的字母组合', link: '/backtrack/17.md' },
           { text: '22.括号生成', link: '/backtrack/22.md' },
+          { text: '39.组合总和', link: '/backtrack/39.md' },
           { text: '46.全排列', link: '/backtrack/46.md' },
           { text: '77.组合', link: '/backtrack/77.md' },
           { text: '78.子集', link: '/backtrack/78.md' },
@@ -259,6 +264,7 @@ export const zh = {
           { text: '70.爬楼梯', link: '/dynamic-programming/70.md' },
           { text: '139.单词拆分', link: '/dynamic-programming/139.md' },
           { text: '198.打家劫舍', link: '/dynamic-programming/198.md' },
+          { text: '300.最长递增子序列', link: '/dynamic-programming/300.md' },
           { text: '322.零钱兑换', link: '/dynamic-programming/322.md' },
           { text: '377.组合总和 Ⅳ', link: '/dynamic-programming/377.md' },
           { text: '494.目标和', link: '/dynamic-programming/494.md' },
@@ -269,6 +275,8 @@ export const zh = {
         text: '数组',
         collapsed: true,
         items: [
+          { text: '56.合并区间', link: '/array/56.md' },
+          { text: '121.买卖股票的最佳时机', link: '/array/121.md' },
           { text: '334.递增的三元子序列', link: '/array/334.md' },
           { text: '605.种花问题', link: '/array/605.md' },
         ]
