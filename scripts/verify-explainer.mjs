@@ -112,7 +112,7 @@ for t in jobs['tests']:
             args = [head]
         got = fn(*args)
         if jobs.get('nodeOut'):
-            got = got.val
+            got = None if got is None else got.val
         if jobs['listOut']:
             got = to_arr(got)
         if jobs['treeOut']:
@@ -256,7 +256,7 @@ async function check(file) {
           callArgs.length = 1
         }
         let got = fn(...callArgs)
-        if (spec.nodeOut) got = got.val
+        if (spec.nodeOut) got = got === null ? null : got.val
         if (spec.listOut) got = toArr(got)
         if (spec.treeOut) got = treeArr(got)
         if (spec.forestOut) got = got.map(treeArr)
