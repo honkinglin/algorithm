@@ -7,6 +7,63 @@ Sometimes they advance to the right together, sometimes one starts from the left
 
 Based on the **direction of the pointers, the data structure, and the problem goal**, the usage of two pointers can be divided into the following typical types:
 
+## 🎬 Story: L and R go for a walk
+
+This topic is told with two little people: **L (blue) and R (orange) are each a pointer**, walking along a row of cells. Three common games:
+
+<ComicStrip>
+  <ComicPanel
+    title="① Walk from both ends to the middle"
+    :cells="['1','8','6','2','5','4','8']"
+    :window="[1, 5]"
+    :marks="{ 0: 'drop', 6: 'drop' }"
+    :pointers="[{ name: 'L', index: 1 }, { name: 'R', index: 5 }]"
+    :lines="[
+      { who: 'L', text: 'I start at the far left and walk right.' },
+      { who: 'R', text: 'I start at the far right and walk left until we meet.' },
+    ]"
+    caption="Opposite: each step eliminates one element at one end → O(n). E.g. containing water, two sum, palindromes"
+  />
+  <ComicPanel
+    title="② Fix a captain, then squeeze"
+    :cells="['-4','-1','-1','0','1','2']"
+    :window="[2, 5]"
+    :marks="{ 0: 'drop', 1: 'add' }"
+    :pointers="[{ name: 'K', index: 1 }, { name: 'L', index: 2 }, { name: 'R', index: 5 }]"
+    :lines="[
+      { who: 'K', text: 'I stand still first (the captain). Only a sorted array can be squeezed.' },
+      { who: 'L', text: 'The other two do the walk from both ends above.' },
+    ]"
+    caption="Sort + fix a few + squeeze → O(n²), O(n³). E.g. three sum, four sum"
+  />
+  <ComicPanel
+    title="③ One scouts, one collects"
+    :cells="['0','1','3','2','3','0','4','2']"
+    :window="[0, 2]"
+    :marks="{ 2: 'add' }"
+    :pointers="[{ name: 'L', index: 3 }, { name: 'R', index: 4 }]"
+    :lines="[
+      { who: 'R', text: 'I scout ahead and hand you the good elements.' },
+      { who: 'L', text: 'I guard the next free slot; on receiving one I step forward.' },
+    ]"
+    caption="Same direction (in place): the write pointer never passes the read pointer → O(n). E.g. remove element, move zeroes"
+  />
+</ComicStrip>
+
+**Problems with illustrated explainers (comics and step-by-step animations):**
+
+| Game | Problems |
+| --- | --- |
+| ① Opposite | [11. Container With Most Water](./11.md) |
+| ② Sort + fixed captain + squeeze | [15. 3Sum](./15.md), [16. 3Sum Closest](./16.md), [18. 4Sum](./18.md), [611. Valid Triangle Number](./611.md) |
+| ③ In-place modification | [27. Remove Element](./27.md), [283. Move Zeroes](./283.md) |
+| ① Opposite (eliminate one end each step) | [42. Trapping Rain Water](./42.md), [125. Valid Palindrome](./125.md), [167. Two Sum II - Input Array Is Sorted](./167.md), [1679. Max Number of K-Sum Pairs](./1679.md), [344. Reverse String](./344.md), [658. Find K Closest Elements](./658.md), [1471. The k Strongest Values in an Array](./1471.md), [1750. Minimum Length of String After Deleting Similar Ends](./1750.md) |
+| Fast and slow (same direction, different speed) | [202. Happy Number](./202.md) |
+| Same direction + a notebook (hash map) | [219. Contains Duplicate II](./219.md) |
+| Same direction (each string walks on its own) | [392. Is Subsequence](./392.md) |
+
+Start with [11. Container With Most Water](./11.md), which has a full four-panel comic.
+
 ## 1. Opposite Direction (Inward)
 
 **Characteristics:**

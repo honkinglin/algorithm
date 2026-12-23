@@ -215,3 +215,7 @@ Based on **processing objectives, algorithm complexity, and application scenario
 📌 **Summary in one sentence**:
 
 > String algorithms are the Swiss Army knife for dealing with text data. From basic search and matching to complex pattern recognition, every technique offers an optimal path for solving specific types of text processing problems. Whether it's the core of a search engine, the frontend of a compiler, or sequence analysis in bioinformatics, string algorithms are an indispensable cornerstone.
+
+## Problems with illustrated explainers
+
+With a comic strip and step-by-step animation: [8. String to Integer (atoi)](./8.md) (a small state machine read from left to right).

@@ -82,3 +82,7 @@ If there is, it means the segment in between is exactly 1000.
 
 **Corresponding Problems:**
 - [Leetcode 560 – Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/description/)
+
+## Problems with illustrated explainers
+
+With comic strips and step-by-step animations: [303. Range Sum Query - Immutable](./303.md) (the intro to prefix sums, start here), [238. Product of Array Except Self](./238.md), [560. Subarray Sum Equals K](./560.md), [724. Find Pivot Index](./724.md), [1732. Find the Highest Altitude](./1732.md), [2559. Count Vowel Strings in Ranges](./2559.md), [930. Binary Subarrays With Sum](./930.md), [974. Subarray Sums Divisible by K](./974.md), [1524. Number of Sub-arrays With Odd Sum](./1524.md), [2055. Plates Between Candles](./2055.md).

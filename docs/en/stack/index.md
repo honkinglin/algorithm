@@ -167,3 +167,7 @@ You design a "bowl tower system", when a bowl stack is full, change to the next 
 📌 **One-Sentence Summary**:
 
 > The stack is a powerful tool for processing "ordered undos", "nested structures", "sequential matching", "expression evaluations", etc. Each category of problems corresponds to different stack usage techniques.
+
+## Problems with illustrated explainers
+
+With comic strips and step-by-step animations (an extra stack container is drawn on the right): [20. Valid Parentheses](./20.md) (the intro to stacks, start here), [71. Simplify Path](./71.md), [844. Backspace String Compare](./844.md), [1047. Remove All Adjacent Duplicates In String](./1047.md), [1441. Build an Array With Stack Operations](./1441.md), [2390. Removing Stars From a String](./2390.md), [150. Evaluate Reverse Polish Notation](./150.md), [227. Basic Calculator II](./227.md), [394. Decode String](./394.md), [735. Asteroid Collision](./735.md), [739. Daily Temperatures](./739.md) (the intro to monotonic stacks), [921. Minimum Add to Make Parentheses Valid](./921.md), [1006. Clumsy Factorial](./1006.md), [2696. Minimum String Length After Removing Substrings](./2696.md).

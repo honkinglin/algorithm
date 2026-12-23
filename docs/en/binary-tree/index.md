@@ -88,7 +88,7 @@ You check a fruit tree (tree) and find some branches (subtrees) bear no fruit (u
 
 **Characteristics:**
 
-The function needs to both pass parameters down (递) and return values from subproblems back up (归) for calculation.
+The function needs to both pass parameters down (the descent) and return values from subproblems back up (the return) for calculation.
 
 **Applicable Scenarios:**
 
@@ -310,3 +310,7 @@ You swap the left and right rooms of a house (invert), merge two houses (merge),
 * [Leetcode 226 – Invert Binary Tree](https://leetcode.com/problems/invert-binary-tree/)
 * [Leetcode 617 – Merge Two Binary Trees](https://leetcode.com/problems/merge-two-binary-trees/)
 * [Leetcode 654 – Maximum Binary Tree](https://leetcode.com/problems/maximum-binary-tree/)
+
+## Problems with illustrated explainers
+
+With comic strips and step-by-step animations (the tree is drawn, with the call stack beside it): [104. Maximum Depth of Binary Tree](./104.md) (the intro to recursion, start here), [94. Binary Tree Inorder Traversal](./94.md), [226. Invert Binary Tree](./226.md), [100. Same Tree](./100.md), [101. Symmetric Tree](./101.md), [102. Binary Tree Level Order Traversal](./102.md) (BFS + queue), [103. Binary Tree Zigzag Level Order Traversal](./103.md), [111. Minimum Depth of Binary Tree](./111.md), [112. Path Sum](./112.md), [113. Path Sum II](./113.md) (path + backtracking), [144. Binary Tree Preorder Traversal](./144.md), [145. Binary Tree Postorder Traversal](./145.md), [199. Binary Tree Right Side View](./199.md), [257. Binary Tree Paths](./257.md), [404. Sum of Left Leaves](./404.md), [110. Balanced Binary Tree](./110.md), [129. Sum Root to Leaf Numbers](./129.md), [222. Count Complete Tree Nodes](./222.md), [1448. Count Good Nodes in Binary Tree](./1448.md), [1457. Pseudo-Palindromic Paths in a Binary Tree](./1457.md), [98. Validate Binary Search Tree](./98.md), [108. Convert Sorted Array to Binary Search Tree](./108.md), [235. Lowest Common Ancestor of a Binary Search Tree](./235.md), [450. Delete Node in a BST](./450.md), [700. Search in a Binary Search Tree](./700.md), [236. Lowest Common Ancestor of a Binary Tree](./236.md), [437. Path Sum III](./437.md) (prefix sum + backtracking), [530. Minimum Absolute Difference in BST](./530.md), [538. Convert BST to Greater Tree](./538.md), [671. Second Minimum Node In a Binary Tree](./671.md), [814. Binary Tree Pruning](./814.md), [872. Leaf-Similar Trees](./872.md), [965. Univalued Binary Tree](./965.md), [1325. Delete Leaves With a Given Value](./1325.md), [1379. Find a Corresponding Node of a Binary Tree in a Clone of That Tree](./1379.md), [865. Smallest Subtree with all the Deepest Nodes](./865.md), [951. Flip Equivalent Binary Trees](./951.md), [988. Smallest String Starting From Leaf](./988.md), [1110. Delete Nodes And Return Forest](./1110.md), [1161. Maximum Level Sum of a Binary Tree](./1161.md), [1315. Sum of Nodes with Even-Valued Grandparent](./1315.md).

@@ -174,3 +174,7 @@ You use a system to record the enqueue time, whether they have priority, whether
 📌 **One-Sentence Summary**:
 
 > The queue excels at handling "advancing in order" problems, from event streams to graph search, from sliding windows to state transitions. As long as you need to "queue up", it is your best helper.
+
+## Problems with illustrated explainers
+
+With comic strips and step-by-step animations (a horizontal line is drawn on the right, the front of the queue on the left): [933. Number of Recent Calls](./933.md) (the intro to queues, start here), [950. Reveal Cards In Increasing Order](./950.md).

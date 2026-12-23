@@ -224,3 +224,7 @@ You can understand it as: **"Recursion with memory"** — recording each result 
 * [486 – Predict the Winner](https://leetcode.com/problems/predict-the-winner/)
 * [877 – Stone Game](https://leetcode.com/problems/stone-game/)
 * [1140 – Stone Game II](https://leetcode.com/problems/stone-game-ii/)
+
+## Problems with illustrated explainers
+
+With comic strips and step-by-step animations (the dp table is filled cell by cell, yellow cells show where a value comes from): [70. Climbing Stairs](./70.md) (the intro to dynamic programming, start here), [746. Min Cost Climbing Stairs](./746.md), [198. House Robber](./198.md), [53. Maximum Subarray](./53.md), [62. Unique Paths](./62.md) (a 2D dp table), [139. Word Break](./139.md), [322. Coin Change](./322.md), [377. Combination Sum IV](./377.md), [494. Target Sum](./494.md) (a 2D knapsack table).

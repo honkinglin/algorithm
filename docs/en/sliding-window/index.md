@@ -24,27 +24,78 @@ When you scroll through a feed on your phone:
 
 Just as the window always views exactly 3 posts at a time—sliding one out and sliding one in—the window size remains constant.
 
+**Problems with illustrated explainers (comics and step-by-step animations):** [643. Maximum Average Subarray I](./643.md), [1343. Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold](./1343.md), [1423. Maximum Points You Can Obtain from Cards](./1423.md), [567. Permutation in String](./567.md), [1456. Maximum Number of Vowels in a Substring of Given Length](./1456.md), [2090. K Radius Subarray Averages](./2090.md), [2379. Minimum Recolors to Get K Consecutive Black Blocks](./2379.md), [2841. Maximum Sum of Almost Unique Subarray](./2841.md). Start with [643](./643.md).
+
 ## 2. Variable-size Sliding Window
+
 **Characteristics:**
 - The window size is not fixed; it expands or shrinks dynamically based on conditions.
-- Often used to handle problems involving finding the shortest/longest subarray or substring that meets certain criteria.
+- Often used to find the longest / shortest subarray meeting a condition, or to count the subarrays that meet it.
 
-**Applicable Scenarios:**
-- The shortest substring containing all required characters.
-- The longest substring without repeating characters.
+**Example: two little people threading a bracelet**
 
-**Example: Phone Login Detection—Finding the longest continuous period without duplicate device logins**
+All problems of this kind are told with the same story: the string or array is a row of beads, and the window is a bracelet.
 
-You are a platform security officer who wants to find a user's most "stable" login period—a period where no two duplicate devices were used to log in.
+<ComicStrip>
+  <ComicPanel
+    title="R picks up ahead, L minds the tail"
+    :cells="['a','b','c','a','b','c','b','b']"
+    :window="[1, 3]"
+    :marks="{ 0: 'drop' }"
+    :pointers="[{ name: 'L', index: 1 }, { name: 'R', index: 3, mood: 'happy' }]"
+    :lines="[
+      { who: 'R', text: 'I pick up beads ahead, the bracelet grows.', mood: 'happy' },
+      { who: 'L', text: 'When it breaks the rule, I take beads off the tail and it shrinks.' },
+    ]"
+    caption="Both only move forward → each bead is threaded at most once and removed at most once, O(n)"
+  />
+</ComicStrip>
 
-- Every time a user logs in, we record the device ID.
-- As soon as a device is repeated, the "safe interval" ends, and we need to shrink the window.
-- Then you continue checking forward until you find the longest period of non-repeating device logins.
+| Story | Code |
+| --- | --- |
+| R picks up one bead ahead | `right += 1` |
+| L takes one off the tail | `left += 1` |
+| The bracelet | the window `[left, right]` |
+| The bracelet's rule | differs per problem: no repeats, total within budget, all three colors present ... |
 
-**Corresponding Problem:**  
-- [Leetcode 3 – Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/)
+Start with [3. Longest Substring Without Repeating Characters](./3.md), which has a full four-panel comic and a step-by-step animation.
 
-It's like looking for the longest "clean login record" window without duplicate device numbers.
+**Three kinds, by what is asked:**
+
+| Asked for | When L removes | Where to update the answer | Problems |
+| --- | --- | --- | --- |
+| **Longest** | while the bracelet is **invalid** | after the `while` | [3](./3.md), [3090](./3090.md), [1004](./1004.md), [1493](./1493.md), [2730](./2730.md), [1208](./1208.md), [1658](./1658.md) |
+| **Shortest** | while the bracelet is **valid** | inside the `while` (before removing) | [209](./209.md), [1234](./1234.md) |
+| **Count** (shorter is more valid) | while invalid | after the `while`, `ans += right - left + 1` | [713](./713.md) |
+| **Count** (longer is more valid) | while valid | inside the `while`, `ans += n - right` | [1358](./1358.md) |
+
+**Template for the longest:**
+
+```python
+left = 0
+for right in range(len(nums)):
+    thread nums[right] onto the bracelet
+    while the bracelet is invalid:
+        take nums[left] off
+        left += 1
+    ans = max(ans, right - left + 1)
+```
+
+**Template for the shortest:**
+
+```python
+left = 0
+for right in range(len(nums)):
+    thread nums[right] onto the bracelet
+    while the bracelet is valid:
+        ans = min(ans, right - left + 1)
+        take nums[left] off
+        left += 1
+```
+
+::: warning When does a variable window work?
+It needs **monotonicity**: a longer bracelet only gets more invalid (or more valid), and a shorter one the opposite. For example, with all positive numbers, adding makes it heavier and removing makes it lighter. With negative numbers, sum problems usually need prefix sums + a hash map instead.
+:::
 
 ## 3. Two-end or Deque-based Sliding Window
 **Characteristics:**

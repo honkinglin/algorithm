@@ -152,3 +152,7 @@ In these kinds of problems, the `check` function relies on additional logic (lik
 * [Leetcode 1626 – Best Team With No Conflicts](https://leetcode.com/problems/best-team-with-no-conflicts/)
 
 Just like maintaining an "array of optimally insertable positions", where binary search helps you insert numbers rapidly.
+
+## Problems with illustrated explainers
+
+With comic strips and step-by-step animations: [704. Binary Search](./704.md) (the intro to binary search, start here), [35. Search Insert Position](./35.md), [34. Find First and Last Position of Element in Sorted Array](./34.md), [374. Guess Number Higher or Lower](./374.md), [744. Find Smallest Letter Greater Than Target](./744.md), [162. Find Peak Element](./162.md), [275. H-Index II](./275.md), [875. Koko Eating Bananas](./875.md) (the intro to binary search on the answer), [1011. Capacity To Ship Packages Within D Days](./1011.md), [1283. Find the Smallest Divisor Given a Threshold](./1283.md), [1760. Minimum Limit of Balls in a Bag](./1760.md), [2187. Minimum Time to Complete Trips](./2187.md), [2226. Maximum Candies Allocated to K Children](./2226.md), [2594. Minimum Time to Repair Cars](./2594.md), [1385. Find the Distance Value Between Two Arrays](./1385.md), [2300. Successful Pairs of Spells and Potions](./2300.md), [2389. Longest Subsequence With Limited Sum](./2389.md), [2529. Maximum Count of Positive Integer and Negative Integer](./2529.md), [658. Find K Closest Elements](./658.md) (binary search for the window start).

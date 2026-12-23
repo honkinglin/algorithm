@@ -132,3 +132,7 @@ You enter a 3D maze where you can not only move left and right but also climb up
 * [LeetCode 694. Number of Distinct Islands](https://leetcode.com/problems/number-of-distinct-islands/) (DFS)
 * [LeetCode 1162. As Far from Land as Possible](https://leetcode.com/problems/as-far-from-land-as-possible/) (Multi-source BFS)
 * [LeetCode 1254. Number of Closed Islands](https://leetcode.com/problems/number-of-closed-islands/) (DFS)
+
+## Problems with illustrated explainers
+
+With comic strips and step-by-step animations (the grid is drawn as a table: yellow cells are on the recursion path, orange is the current cell, with the call stack beside it): [200. Number of Islands](./200.md) (the intro to DFS, start here), [695. Max Area of Island](./695.md), [207. Course Schedule](./207.md) (cycle detection with DFS on a directed graph).
