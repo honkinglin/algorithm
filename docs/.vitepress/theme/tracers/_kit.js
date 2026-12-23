@@ -1,4 +1,5 @@
 // tracer 共用的小工具
+import { T } from './_lang.js'
 
 // 记录器：snap() 每调用一次就记一步。left / right 会变成小L / 小R 的站位。
 export function makeRecorder(cells) {
@@ -32,4 +33,6 @@ export const arr = (a) => `[${a.join(',')}]`
 
 // 刷新纪录 / 没刷新时的统一说法
 export const recordText = (len, rec, best) =>
-  rec ? `长度 ${len}，刷新纪录 🎉` : `长度 ${len}，没超过纪录 ${best}。`
+  rec
+    ? T(`长度 ${len}，刷新纪录 🎉`, `Length ${len}, a new record 🎉`)
+    : T(`长度 ${len}，没超过纪录 ${best}。`, `Length ${len}, not above the record ${best}.`)

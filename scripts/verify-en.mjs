@@ -33,7 +33,9 @@ const count = (s, re) => (s.match(re) || []).length
 const noteKeys = (v) => (v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, x && typeof x === 'object' ? noteKeys(x) : true])) : v === undefined ? undefined : true)
 // 变量值里带中文的（如「余20×1」），英文版可以翻译，只比条数
 const mask = (z, v) => (CJK.test(JSON.stringify(z) ?? '') ? (Array.isArray(v) ? v.length : '*') : v)
-const strip = (steps, zh) => JSON.stringify(steps.map(({ say, vars, ...rest }, i) => ({ ...rest, vars: (vars ?? []).map((v, j) => mask(zh[i].vars?.[j]?.value, v.value)) })), (k, v) => (k === 'label' ? undefined : k === 'notes' ? noteKeys(v) : k === 'cols' && Array.isArray(v) ? v.length : v === '根' ? 'root' : v))
+// 中文版里带汉字的字符串（栈元素、节点上的小牌子等）是显示文字，英文版可以翻译，只要求该位置仍是字符串
+const align = (z, v) => (typeof v === 'string' && typeof z === 'string' && CJK.test(z) ? '*' : v && typeof v === 'object' ? (Array.isArray(v) ? v.map((x, i) => align(z?.[i], x)) : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, align(z?.[k], x)]))) : v)
+const strip = (steps, zh) => JSON.stringify(steps.map(({ say, vars, ...rest }, i) => ({ ...align(zh[i], rest), vars: (vars ?? []).map((v, j) => mask(zh[i].vars?.[j]?.value, v.value)) })), (k, v) => (k === 'label' ? undefined : k === 'notes' ? noteKeys(v) : k === 'cols' && Array.isArray(v) ? v.length : v === '根' ? 'root' : v))
 const evalAttr = (s) => new Function(`return (${s})`)()
 function attr(txt, name) {
   const m = txt.match(new RegExp(`:${name}="([\\s\\S]*?)"\\n?\\s*(?:/>|:|>)`))
