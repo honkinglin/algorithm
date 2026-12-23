@@ -32,6 +32,7 @@ export const en = {
           { text: '202. Happy Number', link: '/en/two-pointer/202.md' },
           { text: '219. Contains Duplicate II', link: '/en/two-pointer/219.md' },
           { text: '283. Move Zeroes', link: '/en/two-pointer/283.md' },
+          { text: '287. Find the Duplicate Number', link: '/en/two-pointer/287.md' },
           { text: '344. Reverse String', link: '/en/two-pointer/344.md' },
           { text: '392. Is Subsequence', link: '/en/two-pointer/392.md' },
           { text: '611. Valid Triangle Number', link: '/en/two-pointer/611.md' },
@@ -67,6 +68,7 @@ export const en = {
           { text: '76. Minimum Window Substring', link: '/en/sliding-window/76.md' },
           { text: '209. Minimum Size Subarray Sum', link: '/en/sliding-window/209.md' },
           { text: '239. Sliding Window Maximum', link: '/en/sliding-window/239.md' },
+          { text: '438. Find All Anagrams in a String', link: '/en/sliding-window/438.md' },
           { text: '567. Permutation in String', link: '/en/sliding-window/567.md' },
           { text: '643. Maximum Average Subarray I', link: '/en/sliding-window/643.md' },
           { text: '713. Subarray Product Less Than K', link: '/en/sliding-window/713.md' },
@@ -180,6 +182,7 @@ export const en = {
           { text: '2. Add Two Numbers', link: '/en/linked-list/2.md' },
           { text: '19. Remove Nth Node From End of List', link: '/en/linked-list/19.md' },
           { text: '21. Merge Two Sorted Lists', link: '/en/linked-list/21.md' },
+          { text: '24. Swap Nodes in Pairs', link: '/en/linked-list/24.md' },
           { text: '82. Remove Duplicates from Sorted List II', link: '/en/linked-list/82.md' },
           { text: '83. Remove Duplicates from Sorted List', link: '/en/linked-list/83.md' },
           { text: '92. Reverse Linked List II', link: '/en/linked-list/92.md' },
@@ -271,6 +274,7 @@ export const en = {
           { text: 'What is Dynamic Programming?', link: '/en/dynamic-programming/index.md' },
           { text: '53. Maximum Subarray', link: '/en/dynamic-programming/53.md' },
           { text: '62. Unique Paths', link: '/en/dynamic-programming/62.md' },
+          { text: '64. Minimum Path Sum', link: '/en/dynamic-programming/64.md' },
           { text: '70. Climbing Stairs', link: '/en/dynamic-programming/70.md' },
           { text: '72. Edit Distance', link: '/en/dynamic-programming/72.md' },
           { text: '139. Word Break', link: '/en/dynamic-programming/139.md' },
@@ -278,6 +282,7 @@ export const en = {
           { text: '300. Longest Increasing Subsequence', link: '/en/dynamic-programming/300.md' },
           { text: '322. Coin Change', link: '/en/dynamic-programming/322.md' },
           { text: '377. Combination Sum IV', link: '/en/dynamic-programming/377.md' },
+          { text: '416. Partition Equal Subset Sum', link: '/en/dynamic-programming/416.md' },
           { text: '494. Target Sum', link: '/en/dynamic-programming/494.md' },
           { text: '746. Min Cost Climbing Stairs', link: '/en/dynamic-programming/746.md' },
         ]
@@ -289,6 +294,7 @@ export const en = {
           { text: '55. Jump Game', link: '/en/array/55.md' },
           { text: '56. Merge Intervals', link: '/en/array/56.md' },
           { text: '121. Best Time to Buy and Sell Stock', link: '/en/array/121.md' },
+          { text: '169. Majority Element', link: '/en/array/169.md' },
           { text: '334. Increasing Triplet Subsequence', link: '/en/array/334.md' },
           { text: '605. Can Place Flowers', link: '/en/array/605.md' },
         ]
@@ -302,6 +308,7 @@ export const en = {
           { text: '8. String to Integer (atoi)', link: '/en/string/8.md' },
           { text: '345. Reverse Vowels of a String', link: '/en/string/345.md' },
           { text: '443. String Compression', link: '/en/string/443.md' },
+          { text: '763. Partition Labels', link: '/en/string/763.md' },
         ]
       },
       {
@@ -339,6 +346,7 @@ export const en = {
         collapsed: true,
         items: [
           { text: '48. Rotate Image', link: '/en/matrix/48.md' },
+          { text: '54. Spiral Matrix', link: '/en/matrix/54.md' },
           { text: '73. Set Matrix Zeroes', link: '/en/matrix/73.md' },
         ]
       },

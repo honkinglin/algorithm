@@ -218,4 +218,4 @@ Based on **processing objectives, algorithm complexity, and application scenario
 
 ## Problems with illustrated explainers
 
-With a comic strip and step-by-step animation: [5. Longest Palindromic Substring](./5.md) (expand around center), [8. String to Integer (atoi)](./8.md) (a small state machine read from left to right).
+With a comic strip and step-by-step animation: [5. Longest Palindromic Substring](./5.md) (expand around center), [8. String to Integer (atoi)](./8.md) (a small state machine read from left to right), [763. Partition Labels](./763.md) (greedy).

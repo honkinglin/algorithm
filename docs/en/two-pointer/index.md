@@ -58,7 +58,7 @@ This topic is told with two little people: **L (blue) and R (orange) are each a 
 | ② Sort + fixed captain + squeeze | [15. 3Sum](./15.md), [16. 3Sum Closest](./16.md), [18. 4Sum](./18.md), [611. Valid Triangle Number](./611.md) |
 | ③ In-place modification | [27. Remove Element](./27.md), [283. Move Zeroes](./283.md) |
 | ① Opposite (eliminate one end each step) | [42. Trapping Rain Water](./42.md), [125. Valid Palindrome](./125.md), [167. Two Sum II - Input Array Is Sorted](./167.md), [1679. Max Number of K-Sum Pairs](./1679.md), [344. Reverse String](./344.md), [658. Find K Closest Elements](./658.md), [1471. The k Strongest Values in an Array](./1471.md), [1750. Minimum Length of String After Deleting Similar Ends](./1750.md) |
-| Fast and slow (same direction, different speed) | [202. Happy Number](./202.md) |
+| Fast and slow (same direction, different speed) | [202. Happy Number](./202.md), [287. Find the Duplicate Number](./287.md) |
 | Same direction + a notebook (hash map) | [219. Contains Duplicate II](./219.md) |
 | Same direction (each string walks on its own) | [392. Is Subsequence](./392.md) |
 

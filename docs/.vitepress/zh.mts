@@ -32,6 +32,7 @@ export const zh = {
           { text: '202.快乐数', link: '/two-pointer/202.md' },
           { text: '219.存在重复元素 II', link: '/two-pointer/219.md' },
           { text: '283.移动零', link: '/two-pointer/283.md' },
+          { text: '287.寻找重复数', link: '/two-pointer/287.md' },
           { text: '344.反转字符串', link: '/two-pointer/344.md' },
           { text: '392.判断子序列', link: '/two-pointer/392.md' },
           { text: '611.有效三角形的个数', link: '/two-pointer/611.md' },
@@ -67,6 +68,7 @@ export const zh = {
           { text: '76.最小覆盖子串', link: '/sliding-window/76.md' },
           { text: '209.长度最小的子数组', link: '/sliding-window/209.md' },
           { text: '239.滑动窗口最大值', link: '/sliding-window/239.md' },
+          { text: '438.找到字符串中所有字母异位词', link: '/sliding-window/438.md' },
           { text: '567.字符串的排列', link: '/sliding-window/567.md' },
           { text: '643.子数组最大平均数', link: '/sliding-window/643.md' },
           { text: '713.乘积小于 K 的子数组', link: '/sliding-window/713.md' },
@@ -180,6 +182,7 @@ export const zh = {
           { text: '2.两数相加', link: '/linked-list/2.md' },
           { text: '19.删除链表的倒数第 N 个结点', link: '/linked-list/19.md' },
           { text: '21.合并两个有序链表', link: '/linked-list/21.md' },
+          { text: '24.两两交换链表中的节点', link: '/linked-list/24.md' },
           { text: '82.删除排序链表中的重复元素 II', link: '/linked-list/82.md' },
           { text: '83.删除排序链表中的重复元素', link: '/linked-list/83.md' },
           { text: '92.反转链表 II', link: '/linked-list/92.md' },
@@ -271,6 +274,7 @@ export const zh = {
           { text: '什么是动态规划？', link: '/dynamic-programming/index.md' },
           { text: '53.最大子数组和', link: '/dynamic-programming/53.md' },
           { text: '62.不同路径', link: '/dynamic-programming/62.md' },
+          { text: '64.最小路径和', link: '/dynamic-programming/64.md' },
           { text: '70.爬楼梯', link: '/dynamic-programming/70.md' },
           { text: '72.编辑距离', link: '/dynamic-programming/72.md' },
           { text: '139.单词拆分', link: '/dynamic-programming/139.md' },
@@ -278,6 +282,7 @@ export const zh = {
           { text: '300.最长递增子序列', link: '/dynamic-programming/300.md' },
           { text: '322.零钱兑换', link: '/dynamic-programming/322.md' },
           { text: '377.组合总和 Ⅳ', link: '/dynamic-programming/377.md' },
+          { text: '416.分割等和子集', link: '/dynamic-programming/416.md' },
           { text: '494.目标和', link: '/dynamic-programming/494.md' },
           { text: '746.使用最小花费爬楼梯', link: '/dynamic-programming/746.md' },
         ]
@@ -289,6 +294,7 @@ export const zh = {
           { text: '55.跳跃游戏', link: '/array/55.md' },
           { text: '56.合并区间', link: '/array/56.md' },
           { text: '121.买卖股票的最佳时机', link: '/array/121.md' },
+          { text: '169.多数元素', link: '/array/169.md' },
           { text: '334.递增的三元子序列', link: '/array/334.md' },
           { text: '605.种花问题', link: '/array/605.md' },
         ]
@@ -302,6 +308,7 @@ export const zh = {
           { text: '8.字符串转换整数 (atoi)', link: '/string/8.md' },
           { text: '345.反转字符串中的元音字母', link: '/string/345.md' },
           { text: '443.压缩字符串', link: '/string/443.md' },
+          { text: '763.划分字母区间', link: '/string/763.md' },
         ]
       },
       {
@@ -339,6 +346,7 @@ export const zh = {
         collapsed: true,
         items: [
           { text: '48.旋转图像', link: '/matrix/48.md' },
+          { text: '54.螺旋矩阵', link: '/matrix/54.md' },
           { text: '73.矩阵置零', link: '/matrix/73.md' },
         ]
       },
