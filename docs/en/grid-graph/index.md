@@ -135,4 +135,4 @@ You enter a 3D maze where you can not only move left and right but also climb up
 
 ## Problems with illustrated explainers
 
-With comic strips and step-by-step animations (the grid is drawn as a table: yellow cells are on the recursion path, orange is the current cell, with the call stack beside it): [200. Number of Islands](./200.md) (the intro to DFS, start here), [695. Max Area of Island](./695.md), [207. Course Schedule](./207.md) (cycle detection with DFS on a directed graph).
+With comic strips and step-by-step animations (the grid is drawn as a table: yellow cells are on the recursion path, orange is the current cell, with the call stack beside it): [200. Number of Islands](./200.md) (the intro to DFS, start here), [695. Max Area of Island](./695.md), [994. Rotting Oranges](./994.md) (multi-source BFS), [207. Course Schedule](./207.md) (cycle detection with DFS on a directed graph).

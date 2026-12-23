@@ -47,6 +47,7 @@ export const zh = {
         items: [
           { text: '1.两数之和', link: '/hash-table/1.md' },
           { text: '49.字母异位词分组', link: '/hash-table/49.md' },
+          { text: '128.最长连续序列', link: '/hash-table/128.md' },
           { text: '205.同构字符串', link: '/hash-table/205.md' },
           { text: '290.单词规律', link: '/hash-table/290.md' },
           { text: '383.赎金信', link: '/hash-table/383.md' },
@@ -65,6 +66,7 @@ export const zh = {
           { text: '3.无重复字符的最长子串', link: '/sliding-window/3.md' },
           { text: '76.最小覆盖子串', link: '/sliding-window/76.md' },
           { text: '209.长度最小的子数组', link: '/sliding-window/209.md' },
+          { text: '239.滑动窗口最大值', link: '/sliding-window/239.md' },
           { text: '567.字符串的排列', link: '/sliding-window/567.md' },
           { text: '643.子数组最大平均数', link: '/sliding-window/643.md' },
           { text: '713.乘积小于 K 的子数组', link: '/sliding-window/713.md' },
@@ -115,6 +117,7 @@ export const zh = {
         collapsed: true,
         items: [
           { text: '什么是二分搜索？', link: '/binary-search/index.md' },
+          { text: '33.搜索旋转排序数组', link: '/binary-search/33.md' },
           { text: '34.在排序数组中查找元素的第一个和最后一个位置', link: '/binary-search/34.md' },
           { text: '35.搜索插入位置', link: '/binary-search/35.md' },
           { text: '162.寻找峰值', link: '/binary-search/162.md' },
@@ -144,6 +147,7 @@ export const zh = {
           { text: '20.有效的括号', link: '/stack/20.md' },
           { text: '71.简化路径', link: '/stack/71.md' },
           { text: '150.逆波兰表达式求值', link: '/stack/150.md' },
+          { text: '155.最小栈', link: '/stack/155.md' },
           { text: '227.基本计算器 II', link: '/stack/227.md' },
           { text: '394.字符串解码', link: '/stack/394.md' },
           { text: '735.小行星碰撞', link: '/stack/735.md' },
@@ -172,6 +176,7 @@ export const zh = {
         items: [
           { text: '什么是链表？', link: '/linked-list/index.md' },
           { text: '2.两数相加', link: '/linked-list/2.md' },
+          { text: '19.删除链表的倒数第 N 个结点', link: '/linked-list/19.md' },
           { text: '21.合并两个有序链表', link: '/linked-list/21.md' },
           { text: '82.删除排序链表中的重复元素 II', link: '/linked-list/82.md' },
           { text: '83.删除排序链表中的重复元素', link: '/linked-list/83.md' },
@@ -222,6 +227,7 @@ export const zh = {
           { text: '450.删除二叉搜索树中的节点', link: '/binary-tree/450.md' },
           { text: '530.二叉搜索树的最小绝对差', link: '/binary-tree/530.md' },
           { text: '538.把二叉搜索树转换为累加树', link: '/binary-tree/538.md' },
+          { text: '543.二叉树的直径', link: '/binary-tree/543.md' },
           { text: '671.二叉树中第二小的节点', link: '/binary-tree/671.md' },
           { text: '700.二叉搜索树中的搜索', link: '/binary-tree/700.md' },
           { text: '814.二叉树剪枝', link: '/binary-tree/814.md' },
@@ -275,6 +281,7 @@ export const zh = {
         text: '数组',
         collapsed: true,
         items: [
+          { text: '55.跳跃游戏', link: '/array/55.md' },
           { text: '56.合并区间', link: '/array/56.md' },
           { text: '121.买卖股票的最佳时机', link: '/array/121.md' },
           { text: '334.递增的三元子序列', link: '/array/334.md' },
@@ -317,6 +324,7 @@ export const zh = {
           { text: '200.岛屿数量', link: '/grid-graph/200.md' },
           { text: '207.课程表', link: '/grid-graph/207.md' },
           { text: '695.岛屿的最大面积', link: '/grid-graph/695.md' },
+          { text: '994.腐烂的橘子', link: '/grid-graph/994.md' },
         ]
       },
       {

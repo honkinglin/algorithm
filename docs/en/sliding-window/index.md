@@ -24,7 +24,7 @@ When you scroll through a feed on your phone:
 
 Just as the window always views exactly 3 posts at a time—sliding one out and sliding one in—the window size remains constant.
 
-**Problems with illustrated explainers (comics and step-by-step animations):** [643. Maximum Average Subarray I](./643.md), [1343. Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold](./1343.md), [1423. Maximum Points You Can Obtain from Cards](./1423.md), [567. Permutation in String](./567.md), [1456. Maximum Number of Vowels in a Substring of Given Length](./1456.md), [2090. K Radius Subarray Averages](./2090.md), [2379. Minimum Recolors to Get K Consecutive Black Blocks](./2379.md), [2841. Maximum Sum of Almost Unique Subarray](./2841.md). Start with [643](./643.md).
+**Problems with illustrated explainers (comics and step-by-step animations):** [643. Maximum Average Subarray I](./643.md), [1343. Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold](./1343.md), [1423. Maximum Points You Can Obtain from Cards](./1423.md), [567. Permutation in String](./567.md), [1456. Maximum Number of Vowels in a Substring of Given Length](./1456.md), [2090. K Radius Subarray Averages](./2090.md), [2379. Minimum Recolors to Get K Consecutive Black Blocks](./2379.md), [2841. Maximum Sum of Almost Unique Subarray](./2841.md), [239. Sliding Window Maximum](./239.md) (monotonic queue). Start with [643](./643.md).
 
 ## 2. Variable-size Sliding Window
 

@@ -47,6 +47,7 @@ export const en = {
         items: [
           { text: '1. Two Sum', link: '/en/hash-table/1.md' },
           { text: '49. Group Anagrams', link: '/en/hash-table/49.md' },
+          { text: '128. Longest Consecutive Sequence', link: '/en/hash-table/128.md' },
           { text: '205. Isomorphic Strings', link: '/en/hash-table/205.md' },
           { text: '290. Word Pattern', link: '/en/hash-table/290.md' },
           { text: '383. Ransom Note', link: '/en/hash-table/383.md' },
@@ -65,6 +66,7 @@ export const en = {
           { text: '3. Longest Substring Without Repeating Characters', link: '/en/sliding-window/3.md' },
           { text: '76. Minimum Window Substring', link: '/en/sliding-window/76.md' },
           { text: '209. Minimum Size Subarray Sum', link: '/en/sliding-window/209.md' },
+          { text: '239. Sliding Window Maximum', link: '/en/sliding-window/239.md' },
           { text: '567. Permutation in String', link: '/en/sliding-window/567.md' },
           { text: '643. Maximum Average Subarray I', link: '/en/sliding-window/643.md' },
           { text: '713. Subarray Product Less Than K', link: '/en/sliding-window/713.md' },
@@ -115,6 +117,7 @@ export const en = {
         collapsed: true,
         items: [
           { text: 'What is Binary Search?', link: '/en/binary-search/index.md' },
+          { text: '33. Search in Rotated Sorted Array', link: '/en/binary-search/33.md' },
           { text: '34. Find First and Last Position of Element in Sorted Array', link: '/en/binary-search/34.md' },
           { text: '35. Search Insert Position', link: '/en/binary-search/35.md' },
           { text: '162. Find Peak Element', link: '/en/binary-search/162.md' },
@@ -144,6 +147,7 @@ export const en = {
           { text: '20. Valid Parentheses', link: '/en/stack/20.md' },
           { text: '71. Simplify Path', link: '/en/stack/71.md' },
           { text: '150. Evaluate Reverse Polish Notation', link: '/en/stack/150.md' },
+          { text: '155. Min Stack', link: '/en/stack/155.md' },
           { text: '227. Basic Calculator II', link: '/en/stack/227.md' },
           { text: '394. Decode String', link: '/en/stack/394.md' },
           { text: '735. Asteroid Collision', link: '/en/stack/735.md' },
@@ -172,6 +176,7 @@ export const en = {
         items: [
           { text: 'What is a Linked List?', link: '/en/linked-list/index.md' },
           { text: '2. Add Two Numbers', link: '/en/linked-list/2.md' },
+          { text: '19. Remove Nth Node From End of List', link: '/en/linked-list/19.md' },
           { text: '21. Merge Two Sorted Lists', link: '/en/linked-list/21.md' },
           { text: '82. Remove Duplicates from Sorted List II', link: '/en/linked-list/82.md' },
           { text: '83. Remove Duplicates from Sorted List', link: '/en/linked-list/83.md' },
@@ -222,6 +227,7 @@ export const en = {
           { text: '450. Delete Node in a BST', link: '/en/binary-tree/450.md' },
           { text: '530. Minimum Absolute Difference in BST', link: '/en/binary-tree/530.md' },
           { text: '538. Convert BST to Greater Tree', link: '/en/binary-tree/538.md' },
+          { text: '543. Diameter of Binary Tree', link: '/en/binary-tree/543.md' },
           { text: '671. Second Minimum Node In a Binary Tree', link: '/en/binary-tree/671.md' },
           { text: '700. Search in a Binary Search Tree', link: '/en/binary-tree/700.md' },
           { text: '814. Binary Tree Pruning', link: '/en/binary-tree/814.md' },
@@ -275,6 +281,7 @@ export const en = {
         text: 'Array',
         collapsed: true,
         items: [
+          { text: '55. Jump Game', link: '/en/array/55.md' },
           { text: '56. Merge Intervals', link: '/en/array/56.md' },
           { text: '121. Best Time to Buy and Sell Stock', link: '/en/array/121.md' },
           { text: '334. Increasing Triplet Subsequence', link: '/en/array/334.md' },
@@ -317,6 +324,7 @@ export const en = {
           { text: '200. Number of Islands', link: '/en/grid-graph/200.md' },
           { text: '207. Course Schedule', link: '/en/grid-graph/207.md' },
           { text: '695. Max Area of Island', link: '/en/grid-graph/695.md' },
+          { text: '994. Rotting Oranges', link: '/en/grid-graph/994.md' },
         ]
       },
       {
