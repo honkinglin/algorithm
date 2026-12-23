@@ -120,6 +120,7 @@ export const zh = {
           { text: '33.搜索旋转排序数组', link: '/binary-search/33.md' },
           { text: '34.在排序数组中查找元素的第一个和最后一个位置', link: '/binary-search/34.md' },
           { text: '35.搜索插入位置', link: '/binary-search/35.md' },
+          { text: '153.寻找旋转排序数组中的最小值', link: '/binary-search/153.md' },
           { text: '162.寻找峰值', link: '/binary-search/162.md' },
           { text: '275.H 指数 II', link: '/binary-search/275.md' },
           { text: '374.猜数字大小', link: '/binary-search/374.md' },
@@ -146,6 +147,7 @@ export const zh = {
           { text: '什么是栈？', link: '/stack/index.md' },
           { text: '20.有效的括号', link: '/stack/20.md' },
           { text: '71.简化路径', link: '/stack/71.md' },
+          { text: '84.柱状图中最大的矩形', link: '/stack/84.md' },
           { text: '150.逆波兰表达式求值', link: '/stack/150.md' },
           { text: '155.最小栈', link: '/stack/155.md' },
           { text: '227.基本计算器 II', link: '/stack/227.md' },
@@ -219,6 +221,7 @@ export const zh = {
           { text: '199.二叉树的右视图', link: '/binary-tree/199.md' },
           { text: '222.完全二叉树的节点个数', link: '/binary-tree/222.md' },
           { text: '226.翻转二叉树', link: '/binary-tree/226.md' },
+          { text: '230.二叉搜索树中第 K 小的元素', link: '/binary-tree/230.md' },
           { text: '235.二叉搜索树的最近公共祖先', link: '/binary-tree/235.md' },
           { text: '236.二叉树的最近公共祖先', link: '/binary-tree/236.md' },
           { text: '257.二叉树的所有路径', link: '/binary-tree/257.md' },
@@ -256,6 +259,7 @@ export const zh = {
           { text: '46.全排列', link: '/backtrack/46.md' },
           { text: '77.组合', link: '/backtrack/77.md' },
           { text: '78.子集', link: '/backtrack/78.md' },
+          { text: '79.单词搜索', link: '/backtrack/79.md' },
           { text: '131.分割回文串', link: '/backtrack/131.md' },
           { text: '216.组合总和 III', link: '/backtrack/216.md' },
         ]
@@ -268,6 +272,7 @@ export const zh = {
           { text: '53.最大子数组和', link: '/dynamic-programming/53.md' },
           { text: '62.不同路径', link: '/dynamic-programming/62.md' },
           { text: '70.爬楼梯', link: '/dynamic-programming/70.md' },
+          { text: '72.编辑距离', link: '/dynamic-programming/72.md' },
           { text: '139.单词拆分', link: '/dynamic-programming/139.md' },
           { text: '198.打家劫舍', link: '/dynamic-programming/198.md' },
           { text: '300.最长递增子序列', link: '/dynamic-programming/300.md' },
@@ -293,6 +298,7 @@ export const zh = {
         collapsed: true,
         items: [
           { text: '什么是字符串?', link: '/string/index.md' },
+          { text: '5.最长回文子串', link: '/string/5.md' },
           { text: '8.字符串转换整数 (atoi)', link: '/string/8.md' },
           { text: '345.反转字符串中的元音字母', link: '/string/345.md' },
           { text: '443.压缩字符串', link: '/string/443.md' },
@@ -303,6 +309,7 @@ export const zh = {
         collapsed: true,
         items: [
           { text: '215.数组中的第K个最大元素', link: '/heap/215.md' },
+          { text: '347.前 K 个高频元素', link: '/heap/347.md' },
           { text: '378.有序矩阵中第 K 小的元素', link: '/heap/378.md' },
           { text: '1046.最后一块石头的重量', link: '/heap/1046.md' },
           { text: '2530.执行 K 次操作后的最大分数', link: '/heap/2530.md' },
@@ -331,6 +338,7 @@ export const zh = {
         text: '矩阵',
         collapsed: true,
         items: [
+          { text: '48.旋转图像', link: '/matrix/48.md' },
           { text: '73.矩阵置零', link: '/matrix/73.md' },
         ]
       },

@@ -120,6 +120,7 @@ export const en = {
           { text: '33. Search in Rotated Sorted Array', link: '/en/binary-search/33.md' },
           { text: '34. Find First and Last Position of Element in Sorted Array', link: '/en/binary-search/34.md' },
           { text: '35. Search Insert Position', link: '/en/binary-search/35.md' },
+          { text: '153. Find Minimum in Rotated Sorted Array', link: '/en/binary-search/153.md' },
           { text: '162. Find Peak Element', link: '/en/binary-search/162.md' },
           { text: '275. H-Index II', link: '/en/binary-search/275.md' },
           { text: '374. Guess Number Higher or Lower', link: '/en/binary-search/374.md' },
@@ -146,6 +147,7 @@ export const en = {
           { text: 'What is a Stack?', link: '/en/stack/index.md' },
           { text: '20. Valid Parentheses', link: '/en/stack/20.md' },
           { text: '71. Simplify Path', link: '/en/stack/71.md' },
+          { text: '84. Largest Rectangle in Histogram', link: '/en/stack/84.md' },
           { text: '150. Evaluate Reverse Polish Notation', link: '/en/stack/150.md' },
           { text: '155. Min Stack', link: '/en/stack/155.md' },
           { text: '227. Basic Calculator II', link: '/en/stack/227.md' },
@@ -219,6 +221,7 @@ export const en = {
           { text: '199. Binary Tree Right Side View', link: '/en/binary-tree/199.md' },
           { text: '222. Count Complete Tree Nodes', link: '/en/binary-tree/222.md' },
           { text: '226. Invert Binary Tree', link: '/en/binary-tree/226.md' },
+          { text: '230. Kth Smallest Element in a BST', link: '/en/binary-tree/230.md' },
           { text: '235. Lowest Common Ancestor of a Binary Search Tree', link: '/en/binary-tree/235.md' },
           { text: '236. Lowest Common Ancestor of a Binary Tree', link: '/en/binary-tree/236.md' },
           { text: '257. Binary Tree Paths', link: '/en/binary-tree/257.md' },
@@ -256,6 +259,7 @@ export const en = {
           { text: '46. Permutations', link: '/en/backtrack/46.md' },
           { text: '77. Combinations', link: '/en/backtrack/77.md' },
           { text: '78. Subsets', link: '/en/backtrack/78.md' },
+          { text: '79. Word Search', link: '/en/backtrack/79.md' },
           { text: '131. Palindrome Partitioning', link: '/en/backtrack/131.md' },
           { text: '216. Combination Sum III', link: '/en/backtrack/216.md' },
         ]
@@ -268,6 +272,7 @@ export const en = {
           { text: '53. Maximum Subarray', link: '/en/dynamic-programming/53.md' },
           { text: '62. Unique Paths', link: '/en/dynamic-programming/62.md' },
           { text: '70. Climbing Stairs', link: '/en/dynamic-programming/70.md' },
+          { text: '72. Edit Distance', link: '/en/dynamic-programming/72.md' },
           { text: '139. Word Break', link: '/en/dynamic-programming/139.md' },
           { text: '198. House Robber', link: '/en/dynamic-programming/198.md' },
           { text: '300. Longest Increasing Subsequence', link: '/en/dynamic-programming/300.md' },
@@ -293,6 +298,7 @@ export const en = {
         collapsed: true,
         items: [
           { text: 'What is a String?', link: '/en/string/index.md' },
+          { text: '5. Longest Palindromic Substring', link: '/en/string/5.md' },
           { text: '8. String to Integer (atoi)', link: '/en/string/8.md' },
           { text: '345. Reverse Vowels of a String', link: '/en/string/345.md' },
           { text: '443. String Compression', link: '/en/string/443.md' },
@@ -303,6 +309,7 @@ export const en = {
         collapsed: true,
         items: [
           { text: '215. Kth Largest Element in an Array', link: '/en/heap/215.md' },
+          { text: '347. Top K Frequent Elements', link: '/en/heap/347.md' },
           { text: '378. Kth Smallest Element in a Sorted Matrix', link: '/en/heap/378.md' },
           { text: '1046. Last Stone Weight', link: '/en/heap/1046.md' },
           { text: '2530. Maximal Score After Applying K Operations', link: '/en/heap/2530.md' },
@@ -331,6 +338,7 @@ export const en = {
         text: 'Matrix',
         collapsed: true,
         items: [
+          { text: '48. Rotate Image', link: '/en/matrix/48.md' },
           { text: '73. Set Matrix Zeroes', link: '/en/matrix/73.md' },
         ]
       },
