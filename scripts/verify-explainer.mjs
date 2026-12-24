@@ -154,7 +154,7 @@ for t in jobs['tests']:
         if jobs.get('forestOut'):
             got = [tree_arr(x) for x in got]
     if jobs.get('inplace') is not None:
-        got = to_arr(args[jobs['inplace']]) if jobs['inplace'] in jobs['listIdx'] else t['args'][jobs['inplace']]
+        got = to_arr(args[jobs['inplace']]) if jobs['inplace'] in jobs['listIdx'] else (tree_arr(args[jobs['inplace']]) if jobs['inplace'] in jobs['treeIdx'] else t['args'][jobs['inplace']])
     if jobs.get('collect'):
         out.append(got)
         continue
@@ -320,7 +320,7 @@ async function check(file) {
         if (spec.listOut) got = toArr(got)
         if (spec.treeOut) got = treeArr(got)
         if (spec.forestOut) got = got.map(treeArr)
-        if (spec.inplace !== undefined) got = listIdx.includes(spec.inplace) ? toArr(callArgs[spec.inplace]) : callArgs[spec.inplace] // 原地修改的题：比较被修改后的参数
+        if (spec.inplace !== undefined) got = listIdx.includes(spec.inplace) ? toArr(callArgs[spec.inplace]) : treeIdx.includes(spec.inplace) ? treeArr(callArgs[spec.inplace]) : callArgs[spec.inplace] // 原地修改的题：比较被修改后的参数
         if (spec.valid ? !spec.valid(t.input, got) : !same(canon(spec, got), canon(spec, t.want))) {
           errors.push(`JS 代码答案错误：参数 ${JSON.stringify(t.args)}，得到 ${JSON.stringify(got)}，应为 ${JSON.stringify(t.want)}`)
           break
