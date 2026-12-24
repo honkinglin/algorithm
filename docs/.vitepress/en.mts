@@ -199,6 +199,7 @@ export const en = {
           { text: 'What is a Queue?', link: '/en/queue/index.md' },
           { text: '225. Implement Stack using Queues', link: '/en/queue/225.md' },
           { text: '232. Implement Queue using Stacks', link: '/en/queue/232.md' },
+          { text: '286. Walls and Gates', link: '/en/queue/286.md' },
           { text: '375. Guess Number Higher or Lower II', link: '/en/queue/375.md' },
           { text: '542. 01 Matrix', link: '/en/queue/542.md' },
           { text: '622. Design Circular Queue', link: '/en/queue/622.md' },

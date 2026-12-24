@@ -199,6 +199,7 @@ export const zh = {
           { text: '什么是队列？', link: '/queue/index.md' },
           { text: '225.用队列实现栈', link: '/queue/225.md' },
           { text: '232.用栈实现队列', link: '/queue/232.md' },
+          { text: '286.墙与门', link: '/queue/286.md' },
           { text: '375.猜数字大小 II', link: '/queue/375.md' },
           { text: '542.01 矩阵', link: '/queue/542.md' },
           { text: '622.设计循环队列', link: '/queue/622.md' },
