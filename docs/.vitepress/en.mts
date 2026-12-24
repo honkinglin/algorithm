@@ -361,10 +361,18 @@ export const en = {
           { text: '312. Burst Balloons', link: '/en/dynamic-programming/312.md' },
           { text: '322. Coin Change', link: '/en/dynamic-programming/322.md' },
           { text: '337. House Robber III', link: '/en/dynamic-programming/337.md' },
+          { text: '357. Count Numbers with Unique Digits', link: '/en/dynamic-programming/357.md' },
           { text: '377. Combination Sum IV', link: '/en/dynamic-programming/377.md' },
           { text: '416. Partition Equal Subset Sum', link: '/en/dynamic-programming/416.md' },
+          { text: '486. Predict the Winner', link: '/en/dynamic-programming/486.md' },
           { text: '494. Target Sum', link: '/en/dynamic-programming/494.md' },
+          { text: '518. Coin Change II', link: '/en/dynamic-programming/518.md' },
+          { text: '691. Stickers to Spell Word', link: '/en/dynamic-programming/691.md' },
+          { text: '714. Best Time to Buy and Sell Stock with Transaction Fee', link: '/en/dynamic-programming/714.md' },
           { text: '746. Min Cost Climbing Stairs', link: '/en/dynamic-programming/746.md' },
+          { text: '847. Shortest Path Visiting All Nodes', link: '/en/dynamic-programming/847.md' },
+          { text: '877. Stone Game', link: '/en/dynamic-programming/877.md' },
+          { text: '887. Super Egg Drop', link: '/en/dynamic-programming/887.md' },
         ]
       },
       {

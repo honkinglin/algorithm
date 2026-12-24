@@ -361,10 +361,18 @@ export const zh = {
           { text: '312.戳气球', link: '/dynamic-programming/312.md' },
           { text: '322.零钱兑换', link: '/dynamic-programming/322.md' },
           { text: '337.打家劫舍 III', link: '/dynamic-programming/337.md' },
+          { text: '357.统计各位数字都不同的数字个数', link: '/dynamic-programming/357.md' },
           { text: '377.组合总和 Ⅳ', link: '/dynamic-programming/377.md' },
           { text: '416.分割等和子集', link: '/dynamic-programming/416.md' },
+          { text: '486.预测赢家', link: '/dynamic-programming/486.md' },
           { text: '494.目标和', link: '/dynamic-programming/494.md' },
+          { text: '518.零钱兑换 II', link: '/dynamic-programming/518.md' },
+          { text: '691.贴纸拼词', link: '/dynamic-programming/691.md' },
+          { text: '714.买卖股票的最佳时机含手续费', link: '/dynamic-programming/714.md' },
           { text: '746.使用最小花费爬楼梯', link: '/dynamic-programming/746.md' },
+          { text: '847.访问所有节点的最短路径', link: '/dynamic-programming/847.md' },
+          { text: '877.石子游戏', link: '/dynamic-programming/877.md' },
+          { text: '887.鸡蛋掉落', link: '/dynamic-programming/887.md' },
         ]
       },
       {
