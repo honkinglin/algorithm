@@ -373,6 +373,10 @@ export const zh = {
           { text: '847.访问所有节点的最短路径', link: '/dynamic-programming/847.md' },
           { text: '877.石子游戏', link: '/dynamic-programming/877.md' },
           { text: '887.鸡蛋掉落', link: '/dynamic-programming/887.md' },
+          { text: '1000.合并石头的最低成本', link: '/dynamic-programming/1000.md' },
+          { text: '1049.最后一块石头的重量 II', link: '/dynamic-programming/1049.md' },
+          { text: '1140.石子游戏 II', link: '/dynamic-programming/1140.md' },
+          { text: '1143.最长公共子序列', link: '/dynamic-programming/1143.md' },
         ]
       },
       {
@@ -436,11 +440,15 @@ export const zh = {
         collapsed: true,
         items: [
           { text: '什么是网格图？', link: '/grid-graph/index.md' },
+          { text: '127.单词接龙', link: '/grid-graph/127.md' },
           { text: '130.被围绕的区域', link: '/grid-graph/130.md' },
           { text: '200.岛屿数量', link: '/grid-graph/200.md' },
           { text: '207.课程表', link: '/grid-graph/207.md' },
           { text: '210.课程表 II', link: '/grid-graph/210.md' },
+          { text: '547.省份数量', link: '/grid-graph/547.md' },
+          { text: '694.不同岛屿的数量', link: '/grid-graph/694.md' },
           { text: '695.岛屿的最大面积', link: '/grid-graph/695.md' },
+          { text: '733.图像渲染', link: '/grid-graph/733.md' },
           { text: '994.腐烂的橘子', link: '/grid-graph/994.md' },
         ]
       },

@@ -373,6 +373,10 @@ export const en = {
           { text: '847. Shortest Path Visiting All Nodes', link: '/en/dynamic-programming/847.md' },
           { text: '877. Stone Game', link: '/en/dynamic-programming/877.md' },
           { text: '887. Super Egg Drop', link: '/en/dynamic-programming/887.md' },
+          { text: '1000. Minimum Cost to Merge Stones', link: '/en/dynamic-programming/1000.md' },
+          { text: '1049. Last Stone Weight II', link: '/en/dynamic-programming/1049.md' },
+          { text: '1140. Stone Game II', link: '/en/dynamic-programming/1140.md' },
+          { text: '1143. Longest Common Subsequence', link: '/en/dynamic-programming/1143.md' },
         ]
       },
       {
@@ -436,11 +440,15 @@ export const en = {
         collapsed: true,
         items: [
           { text: 'What is a Grid Graph?', link: '/en/grid-graph/index.md' },
+          { text: '127. Word Ladder', link: '/en/grid-graph/127.md' },
           { text: '130. Surrounded Regions', link: '/en/grid-graph/130.md' },
           { text: '200. Number of Islands', link: '/en/grid-graph/200.md' },
           { text: '207. Course Schedule', link: '/en/grid-graph/207.md' },
           { text: '210. Course Schedule II', link: '/en/grid-graph/210.md' },
+          { text: '547. Number of Provinces', link: '/en/grid-graph/547.md' },
+          { text: '694. Number of Distinct Islands', link: '/en/grid-graph/694.md' },
           { text: '695. Max Area of Island', link: '/en/grid-graph/695.md' },
+          { text: '733. Flood Fill', link: '/en/grid-graph/733.md' },
           { text: '994. Rotting Oranges', link: '/en/grid-graph/994.md' },
         ]
       },
