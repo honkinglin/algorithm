@@ -100,6 +100,20 @@ def iter_nodes(node):
         yield node
         node = node.next
 jobs = json.load(open(sys.argv[1]))
+def nary(arr):
+    if not arr:
+        return None
+    node_type = lambda v: type('Node', (), {'val': v, 'children': []})()
+    def make(v):
+        n = node_type(v); n.children = []; return n
+    root = make(arr[0]); q = [root]; i = 2; h = 0
+    while h < len(q) and i < len(arr):
+        node = q[h]; h += 1
+        while i < len(arr) and arr[i] is not None:
+            c = make(arr[i]); i += 1; node.children.append(c); q.append(c)
+        i += 1
+    return root
+
 ns = dict(globals())
 exec(jobs['code'], ns)
 cls = jobs.get('cls')
@@ -280,6 +294,17 @@ async function check(file) {
         while (q.length) { const n = q.shift(); if (!n) { out.push(null); continue } out.push(n.val); q.push(n.left, n.right) }
         while (out.length && out[out.length - 1] === null) out.pop()
         return out
+      }
+      // N 叉树（589 / 590）：按力扣的层序格式建树，检查文件里用 jsFn / pyFn 调 nary(数组)
+      globalThis.nary = (arr) => {
+        if (!arr.length) return null
+        const root = { val: arr[0], children: [] }; const q = [root]; let i = 2
+        while (q.length && i < arr.length) {
+          const node = q.shift()
+          while (i < arr.length && arr[i] !== null) { const c = { val: arr[i++], children: [] }; node.children.push(c); q.push(c) }
+          i++
+        }
+        return root
       }
       const listsIdx = (spec.listArrays ?? []).map((k) => spec.args.indexOf(k))
       globalThis.Node = class Node { constructor(val = 0, next = null, random = null) { this.val = val; this.next = next; this.random = random } }
