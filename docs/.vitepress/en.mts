@@ -440,6 +440,7 @@ export const en = {
         collapsed: true,
         items: [
           { text: 'What is a Grid Graph?', link: '/en/grid-graph/index.md' },
+          { text: '126. Word Ladder II', link: '/en/grid-graph/126.md' },
           { text: '127. Word Ladder', link: '/en/grid-graph/127.md' },
           { text: '130. Surrounded Regions', link: '/en/grid-graph/130.md' },
           { text: '200. Number of Islands', link: '/en/grid-graph/200.md' },
@@ -449,7 +450,14 @@ export const en = {
           { text: '694. Number of Distinct Islands', link: '/en/grid-graph/694.md' },
           { text: '695. Max Area of Island', link: '/en/grid-graph/695.md' },
           { text: '733. Flood Fill', link: '/en/grid-graph/733.md' },
+          { text: '752. Open the Lock', link: '/en/grid-graph/752.md' },
+          { text: '787. Cheapest Flights Within K Stops', link: '/en/grid-graph/787.md' },
           { text: '994. Rotting Oranges', link: '/en/grid-graph/994.md' },
+          { text: '1091. Shortest Path in Binary Matrix', link: '/en/grid-graph/1091.md' },
+          { text: '1162. As Far from Land as Possible', link: '/en/grid-graph/1162.md' },
+          { text: '1254. Number of Closed Islands', link: '/en/grid-graph/1254.md' },
+          { text: '1514. Path with Maximum Probability', link: '/en/grid-graph/1514.md' },
+          { text: '1631. Path With Minimum Effort', link: '/en/grid-graph/1631.md' },
         ]
       },
       {

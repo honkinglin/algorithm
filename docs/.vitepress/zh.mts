@@ -440,6 +440,7 @@ export const zh = {
         collapsed: true,
         items: [
           { text: '什么是网格图？', link: '/grid-graph/index.md' },
+          { text: '126.单词接龙 II', link: '/grid-graph/126.md' },
           { text: '127.单词接龙', link: '/grid-graph/127.md' },
           { text: '130.被围绕的区域', link: '/grid-graph/130.md' },
           { text: '200.岛屿数量', link: '/grid-graph/200.md' },
@@ -449,7 +450,14 @@ export const zh = {
           { text: '694.不同岛屿的数量', link: '/grid-graph/694.md' },
           { text: '695.岛屿的最大面积', link: '/grid-graph/695.md' },
           { text: '733.图像渲染', link: '/grid-graph/733.md' },
+          { text: '752.打开转盘锁', link: '/grid-graph/752.md' },
+          { text: '787.K 站中转内最便宜的航班', link: '/grid-graph/787.md' },
           { text: '994.腐烂的橘子', link: '/grid-graph/994.md' },
+          { text: '1091.二进制矩阵中的最短路径', link: '/grid-graph/1091.md' },
+          { text: '1162.地图分析', link: '/grid-graph/1162.md' },
+          { text: '1254.统计封闭岛屿的数目', link: '/grid-graph/1254.md' },
+          { text: '1514.概率最大的路径', link: '/grid-graph/1514.md' },
+          { text: '1631.最小体力消耗路径', link: '/grid-graph/1631.md' },
         ]
       },
       {
