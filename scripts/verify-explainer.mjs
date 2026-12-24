@@ -37,6 +37,25 @@ def to_arr(node):
         out.append(node.val)
         node = node.next
     return out
+class Node:
+    def __init__(self, x=0, next=None, random=None):
+        self.val = int(x)
+        self.next = next
+        self.random = random
+def to_random(pairs):
+    nodes = [Node(v) for v, _ in pairs]
+    for i, (_, r) in enumerate(pairs):
+        nodes[i].next = nodes[i + 1] if i + 1 < len(nodes) else None
+        nodes[i].random = None if r is None else nodes[r]
+    return nodes
+def random_arr(head, old):
+    nodes = []
+    while head and len(nodes) <= len(old):
+        nodes.append(head)
+        head = head.next
+    if any(n is o for n in nodes for o in old):
+        return 'not a deep copy'
+    return [[n.val, None if n.random is None else (nodes.index(n.random) if n.random in nodes else 'outside')] for n in nodes]
 class TreeNode:
     def __init__(self, val=0, left=None, right=None):
         self.val = val
@@ -92,6 +111,19 @@ for t in jobs['tests']:
         got = [getattr(obj, q[0])(*q[1:]) for q in t['args'][cls['init']]] if cls.get('ops') else [getattr(obj, cls['method'])(*q) for q in t['args'][cls['init']]]
     else:
         args = [to_list(a) if i in jobs['listIdx'] else (to_tree(a) if i in jobs['treeIdx'] else a) for i, a in enumerate(t['args'])]
+        for i in jobs['listsIdx']:
+            args[i] = [to_list(a) for a in t['args'][i]]
+        if jobs.get('random'):
+            old = to_random(t['args'][0])
+            args = [old[0] if old else None]
+        if jobs.get('intersect'):
+            only_a, only_b, common = t['args']
+            tail = to_list(common)
+            def prepend(vals, rest):
+                for v in reversed(vals):
+                    rest = ListNode(v, rest)
+                return rest
+            args = [prepend(only_a, tail), prepend(only_b, tail)]
         if jobs.get('nodeIdx'):
             def find_node(n, v):
                 if n is None:
@@ -111,6 +143,8 @@ for t in jobs['tests']:
                 nodes[-1].next = nodes[pos]
             args = [head]
         got = fn(*args)
+        if jobs.get('random'):
+            got = random_arr(got, old)
         if jobs.get('nodeOut'):
             got = None if got is None else got.val
         if jobs['listOut']:
@@ -144,6 +178,9 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 // 返回值是「一片森林」（树的列表，如 1110）：spec.forestOut = true，每棵树转成层序数组；顺序不重要时再加 unordered
 // 环形链表题（如 141）：spec.cycle = true，参数是 (head, pos)，会把尾节点接回下标 pos 的节点，只把 head 传给函数
 // 链表题：spec.list = 哪些参数是链表（写参数名，数组形式的输入会被转成 ListNode），spec.listOut = true 表示返回值也是链表（会转回数组再比较）
+// 链表的数组（如 23）：spec.listArrays = 参数名列表
+// 带 random 指针的链表（如 138）：spec.random = true，参数是 [[val, random 下标或 null]]，返回值会检查是不是深拷贝
+// 相交链表（如 160）：spec.intersect = true，参数是 (A 独有, B 独有, 公共段)
 // 题目给了 guess(num) 接口（如 374）：spec.guess = true，输入里要有 pick；校验器会替两种语言注入 guess
 // 答案是数组、且题目不要求顺序时，spec.unordered = true：先排序再比较
 const canon = (spec, v) => (spec.unordered && Array.isArray(v) ? [...v].sort((x, y) => (JSON.stringify(x) < JSON.stringify(y) ? -1 : 1)) : v)
@@ -234,6 +271,14 @@ async function check(file) {
         while (out.length && out[out.length - 1] === null) out.pop()
         return out
       }
+      const listsIdx = (spec.listArrays ?? []).map((k) => spec.args.indexOf(k))
+      globalThis.Node = class Node { constructor(val = 0, next = null, random = null) { this.val = val; this.next = next; this.random = random } }
+      const randomArr = (head, old) => {
+        const nodes = []
+        while (head && nodes.length <= old.length) { nodes.push(head); head = head.next }
+        if (nodes.some((n) => old.includes(n))) return 'not a deep copy'
+        return nodes.map((n) => [n.val, n.random === null ? null : nodes.includes(n.random) ? nodes.indexOf(n.random) : 'outside'])
+      }
       const treeIdx = (spec.tree ?? []).map((k) => spec.args.indexOf(k))
       const fn = new Function(js + `\nreturn ${spec.jsFn ?? spec.fn};`)()
       for (const t of tests) {
@@ -255,7 +300,21 @@ async function check(file) {
           }
           callArgs.length = 1
         }
+        for (const k of listsIdx) callArgs[k] = callArgs[k].map(toList)
+        let old = []
+        if (spec.random) {
+          old = callArgs[0].map(([v]) => new Node(v))
+          callArgs[0].forEach(([, r], i) => { old[i].next = old[i + 1] ?? null; old[i].random = r === null ? null : old[r] })
+          callArgs[0] = old[0] ?? null
+        }
+        if (spec.intersect) {
+          const [onlyA, onlyB, common] = callArgs
+          const tail = toList(common)
+          const prepend = (vals, rest) => vals.reduceRight((next, v) => new ListNode(v, next), rest)
+          callArgs.splice(0, 3, prepend(onlyA, tail), prepend(onlyB, tail))
+        }
         let got = fn(...callArgs)
+        if (spec.random) got = randomArr(got, old)
         if (spec.nodeOut) got = got === null ? null : got.val
         if (spec.listOut) got = toArr(got)
         if (spec.treeOut) got = treeArr(got)
@@ -276,7 +335,7 @@ async function check(file) {
   if (!py) errors.push('「代码实现」里没有 python 代码块')
   else {
     const tmp = path.join(os.tmpdir(), `verify-${process.pid}-${path.basename(file)}.json`)
-    fs.writeFileSync(tmp, JSON.stringify({ code: py, fn: spec.fn, unordered: !!spec.unordered, inplace: spec.inplace ?? null, listIdx: (spec.list ?? []).map((k) => spec.args.indexOf(k)), listOut: !!spec.listOut, treeIdx: (spec.tree ?? []).map((k) => spec.args.indexOf(k)), treeOut: !!spec.treeOut, forestOut: !!spec.forestOut, nodeIdx: (spec.nodeArgs ?? []).map((k) => spec.args.indexOf(k)), nodeOut: !!spec.nodeOut, cls: spec.cls ?? null, cycle: !!spec.cycle, guess: !!spec.guess, collect: !!spec.valid, tests: tests.map(({ args, want, input }) => ({ args, want, pick: input.pick ?? null })) }))
+    fs.writeFileSync(tmp, JSON.stringify({ code: py, fn: spec.fn, unordered: !!spec.unordered, inplace: spec.inplace ?? null, listIdx: (spec.list ?? []).map((k) => spec.args.indexOf(k)), listOut: !!spec.listOut, treeIdx: (spec.tree ?? []).map((k) => spec.args.indexOf(k)), treeOut: !!spec.treeOut, forestOut: !!spec.forestOut, nodeIdx: (spec.nodeArgs ?? []).map((k) => spec.args.indexOf(k)), nodeOut: !!spec.nodeOut, cls: spec.cls ?? null, listsIdx: (spec.listArrays ?? []).map((k) => spec.args.indexOf(k)), random: !!spec.random, intersect: !!spec.intersect, cycle: !!spec.cycle, guess: !!spec.guess, collect: !!spec.valid, tests: tests.map(({ args, want, input }) => ({ args, want, pick: input.pick ?? null })) }))
     const r = spawnSync('python3', ['-c', PY_HARNESS, tmp], { encoding: 'utf8' })
     fs.rmSync(tmp, { force: true })
     if (r.status !== 0) errors.push(`Python 代码出错：${(r.stdout + r.stderr).trim().split('\n').slice(-3).join(' | ')}`)
