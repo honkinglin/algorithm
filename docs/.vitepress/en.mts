@@ -197,9 +197,17 @@ export const en = {
         collapsed: true,
         items: [
           { text: 'What is a Queue?', link: '/en/queue/index.md' },
+          { text: '225. Implement Stack using Queues', link: '/en/queue/225.md' },
           { text: '232. Implement Queue using Stacks', link: '/en/queue/232.md' },
+          { text: '622. Design Circular Queue', link: '/en/queue/622.md' },
+          { text: '641. Design Circular Deque', link: '/en/queue/641.md' },
+          { text: '649. Dota2 Senate', link: '/en/queue/649.md' },
           { text: '933. Number of Recent Calls', link: '/en/queue/933.md' },
           { text: '950. Reveal Cards In Increasing Order', link: '/en/queue/950.md' },
+          { text: '1670. Design Front Middle Back Queue', link: '/en/queue/1670.md' },
+          { text: '1926. Nearest Exit from Entrance in Maze', link: '/en/queue/1926.md' },
+          { text: '2336. Smallest Number in Infinite Set', link: '/en/queue/2336.md' },
+          { text: '2810. Faulty Keyboard', link: '/en/queue/2810.md' },
         ]
       },
       {

@@ -197,9 +197,17 @@ export const zh = {
         collapsed: true,
         items: [
           { text: '什么是队列？', link: '/queue/index.md' },
+          { text: '225.用队列实现栈', link: '/queue/225.md' },
           { text: '232.用栈实现队列', link: '/queue/232.md' },
+          { text: '622.设计循环队列', link: '/queue/622.md' },
+          { text: '641.设计循环双端队列', link: '/queue/641.md' },
+          { text: '649.Dota2 参议院', link: '/queue/649.md' },
           { text: '933.最近的请求次数', link: '/queue/933.md' },
           { text: '950.按递增顺序显示卡牌', link: '/queue/950.md' },
+          { text: '1670.设计前中后队列', link: '/queue/1670.md' },
+          { text: '1926.迷宫中离入口最近的出口', link: '/queue/1926.md' },
+          { text: '2336.无限集中的最小数字', link: '/queue/2336.md' },
+          { text: '2810.故障键盘', link: '/queue/2810.md' },
         ]
       },
       {

@@ -177,4 +177,4 @@ You use a system to record the enqueue time, whether they have priority, whether
 
 ## Problems with illustrated explainers
 
-With comic strips and step-by-step animations (a horizontal line is drawn on the right, the front of the queue on the left): [933. Number of Recent Calls](./933.md) (the intro to queues, start here), [950. Reveal Cards In Increasing Order](./950.md), [232. Implement Queue using Stacks](./232.md).
+With comic strips and step-by-step animations (a horizontal line is drawn on the right, the front of the queue on the left): [933. Number of Recent Calls](./933.md) (the intro to queues, start here), [950. Reveal Cards In Increasing Order](./950.md), [232. Implement Queue using Stacks](./232.md), [225. Implement Stack using Queues](./225.md), [622. Design Circular Queue](./622.md), [641. Design Circular Deque](./641.md), [649. Dota2 Senate](./649.md), [1670. Design Front Middle Back Queue](./1670.md), [2336. Smallest Number in Infinite Set](./2336.md), [2810. Faulty Keyboard](./2810.md), [1926. Nearest Exit from Entrance in Maze](./1926.md).
