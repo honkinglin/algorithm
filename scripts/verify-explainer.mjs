@@ -101,7 +101,7 @@ exec(jobs['code'], ns)
 cls = jobs.get('cls')
 def make_guess(pk):
     return lambda num: (num < pk) - (num > pk)
-fn = None if cls else getattr(ns['Solution'](), jobs['fn'])
+fn = None if cls else (getattr(ns['Solution'](), jobs['fn']) if not jobs.get('codec') else (lambda root: ns['Codec']().deserialize(ns['Codec']().serialize(root))))
 out = []
 for t in jobs['tests']:
     if jobs.get('guess'):
@@ -181,6 +181,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 // 链表的数组（如 23）：spec.listArrays = 参数名列表
 // 带 random 指针的链表（如 138）：spec.random = true，参数是 [[val, random 下标或 null]]，返回值会检查是不是深拷贝
 // 相交链表（如 160）：spec.intersect = true，参数是 (A 独有, B 独有, 公共段)
+// 序列化题（如 297）：spec.codec = true，检查 deserialize(serialize(树)) 是否等于原树；JS 侧用 jsFn 包装
 // 题目给了 guess(num) 接口（如 374）：spec.guess = true，输入里要有 pick；校验器会替两种语言注入 guess
 // 答案是数组、且题目不要求顺序时，spec.unordered = true：先排序再比较
 const canon = (spec, v) => (spec.unordered && Array.isArray(v) ? [...v].sort((x, y) => (JSON.stringify(x) < JSON.stringify(y) ? -1 : 1)) : v)
@@ -335,7 +336,7 @@ async function check(file) {
   if (!py) errors.push('「代码实现」里没有 python 代码块')
   else {
     const tmp = path.join(os.tmpdir(), `verify-${process.pid}-${path.basename(file)}.json`)
-    fs.writeFileSync(tmp, JSON.stringify({ code: py, fn: spec.fn, unordered: !!spec.unordered, inplace: spec.inplace ?? null, listIdx: (spec.list ?? []).map((k) => spec.args.indexOf(k)), listOut: !!spec.listOut, treeIdx: (spec.tree ?? []).map((k) => spec.args.indexOf(k)), treeOut: !!spec.treeOut, forestOut: !!spec.forestOut, nodeIdx: (spec.nodeArgs ?? []).map((k) => spec.args.indexOf(k)), nodeOut: !!spec.nodeOut, cls: spec.cls ?? null, listsIdx: (spec.listArrays ?? []).map((k) => spec.args.indexOf(k)), random: !!spec.random, intersect: !!spec.intersect, cycle: !!spec.cycle, guess: !!spec.guess, collect: !!spec.valid, tests: tests.map(({ args, want, input }) => ({ args, want, pick: input.pick ?? null })) }))
+    fs.writeFileSync(tmp, JSON.stringify({ code: py, fn: spec.fn, unordered: !!spec.unordered, inplace: spec.inplace ?? null, listIdx: (spec.list ?? []).map((k) => spec.args.indexOf(k)), listOut: !!spec.listOut, treeIdx: (spec.tree ?? []).map((k) => spec.args.indexOf(k)), treeOut: !!spec.treeOut, forestOut: !!spec.forestOut, nodeIdx: (spec.nodeArgs ?? []).map((k) => spec.args.indexOf(k)), nodeOut: !!spec.nodeOut, cls: spec.cls ?? null, codec: !!spec.codec, listsIdx: (spec.listArrays ?? []).map((k) => spec.args.indexOf(k)), random: !!spec.random, intersect: !!spec.intersect, cycle: !!spec.cycle, guess: !!spec.guess, collect: !!spec.valid, tests: tests.map(({ args, want, input }) => ({ args, want, pick: input.pick ?? null })) }))
     const r = spawnSync('python3', ['-c', PY_HARNESS, tmp], { encoding: 'utf8' })
     fs.rmSync(tmp, { force: true })
     if (r.status !== 0) errors.push(`Python 代码出错：${(r.stdout + r.stderr).trim().split('\n').slice(-3).join(' | ')}`)

@@ -52,6 +52,7 @@ export const en = {
           { text: '49. Group Anagrams', link: '/en/hash-table/49.md' },
           { text: '128. Longest Consecutive Sequence', link: '/en/hash-table/128.md' },
           { text: '205. Isomorphic Strings', link: '/en/hash-table/205.md' },
+          { text: '242. Valid Anagram', link: '/en/hash-table/242.md' },
           { text: '290. Word Pattern', link: '/en/hash-table/290.md' },
           { text: '383. Ransom Note', link: '/en/hash-table/383.md' },
           { text: '1010. Pairs of Songs With Total Durations Divisible by 60', link: '/en/hash-table/1010.md' },
@@ -176,6 +177,7 @@ export const en = {
         collapsed: true,
         items: [
           { text: 'What is a Queue?', link: '/en/queue/index.md' },
+          { text: '232. Implement Queue using Stacks', link: '/en/queue/232.md' },
           { text: '933. Number of Recent Calls', link: '/en/queue/933.md' },
           { text: '950. Reveal Cards In Increasing Order', link: '/en/queue/950.md' },
         ]
@@ -243,6 +245,7 @@ export const en = {
           { text: '235. Lowest Common Ancestor of a Binary Search Tree', link: '/en/binary-tree/235.md' },
           { text: '236. Lowest Common Ancestor of a Binary Tree', link: '/en/binary-tree/236.md' },
           { text: '257. Binary Tree Paths', link: '/en/binary-tree/257.md' },
+          { text: '297. Serialize and Deserialize Binary Tree', link: '/en/binary-tree/297.md' },
           { text: '404. Sum of Left Leaves', link: '/en/binary-tree/404.md' },
           { text: '437. Path Sum III', link: '/en/binary-tree/437.md' },
           { text: '450. Delete Node in a BST', link: '/en/binary-tree/450.md' },
@@ -274,6 +277,7 @@ export const en = {
           { text: '17. Letter Combinations of a Phone Number', link: '/en/backtrack/17.md' },
           { text: '22. Generate Parentheses', link: '/en/backtrack/22.md' },
           { text: '39. Combination Sum', link: '/en/backtrack/39.md' },
+          { text: '40. Combination Sum II', link: '/en/backtrack/40.md' },
           { text: '46. Permutations', link: '/en/backtrack/46.md' },
           { text: '51. N-Queens', link: '/en/backtrack/51.md' },
           { text: '77. Combinations', link: '/en/backtrack/77.md' },
@@ -298,6 +302,7 @@ export const en = {
           { text: '139. Word Break', link: '/en/dynamic-programming/139.md' },
           { text: '152. Maximum Product Subarray', link: '/en/dynamic-programming/152.md' },
           { text: '198. House Robber', link: '/en/dynamic-programming/198.md' },
+          { text: '213. House Robber II', link: '/en/dynamic-programming/213.md' },
           { text: '221. Maximal Square', link: '/en/dynamic-programming/221.md' },
           { text: '279. Perfect Squares', link: '/en/dynamic-programming/279.md' },
           { text: '300. Longest Increasing Subsequence', link: '/en/dynamic-programming/300.md' },
@@ -318,6 +323,7 @@ export const en = {
           { text: '45. Jump Game II', link: '/en/array/45.md' },
           { text: '55. Jump Game', link: '/en/array/55.md' },
           { text: '56. Merge Intervals', link: '/en/array/56.md' },
+          { text: '57. Insert Interval', link: '/en/array/57.md' },
           { text: '121. Best Time to Buy and Sell Stock', link: '/en/array/121.md' },
           { text: '122. Best Time to Buy and Sell Stock II', link: '/en/array/122.md' },
           { text: '134. Gas Station', link: '/en/array/134.md' },
@@ -369,6 +375,7 @@ export const en = {
           { text: 'What is a Grid Graph?', link: '/en/grid-graph/index.md' },
           { text: '200. Number of Islands', link: '/en/grid-graph/200.md' },
           { text: '207. Course Schedule', link: '/en/grid-graph/207.md' },
+          { text: '210. Course Schedule II', link: '/en/grid-graph/210.md' },
           { text: '695. Max Area of Island', link: '/en/grid-graph/695.md' },
           { text: '994. Rotting Oranges', link: '/en/grid-graph/994.md' },
         ]
@@ -377,6 +384,7 @@ export const en = {
         text: 'Matrix',
         collapsed: true,
         items: [
+          { text: '36. Valid Sudoku', link: '/en/matrix/36.md' },
           { text: '48. Rotate Image', link: '/en/matrix/48.md' },
           { text: '54. Spiral Matrix', link: '/en/matrix/54.md' },
           { text: '73. Set Matrix Zeroes', link: '/en/matrix/73.md' },

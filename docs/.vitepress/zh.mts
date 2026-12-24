@@ -52,6 +52,7 @@ export const zh = {
           { text: '49.字母异位词分组', link: '/hash-table/49.md' },
           { text: '128.最长连续序列', link: '/hash-table/128.md' },
           { text: '205.同构字符串', link: '/hash-table/205.md' },
+          { text: '242.有效的字母异位词', link: '/hash-table/242.md' },
           { text: '290.单词规律', link: '/hash-table/290.md' },
           { text: '383.赎金信', link: '/hash-table/383.md' },
           { text: '1010.总持续时间可被 60 整除的歌曲', link: '/hash-table/1010.md' },
@@ -176,6 +177,7 @@ export const zh = {
         collapsed: true,
         items: [
           { text: '什么是队列？', link: '/queue/index.md' },
+          { text: '232.用栈实现队列', link: '/queue/232.md' },
           { text: '933.最近的请求次数', link: '/queue/933.md' },
           { text: '950.按递增顺序显示卡牌', link: '/queue/950.md' },
         ]
@@ -243,6 +245,7 @@ export const zh = {
           { text: '235.二叉搜索树的最近公共祖先', link: '/binary-tree/235.md' },
           { text: '236.二叉树的最近公共祖先', link: '/binary-tree/236.md' },
           { text: '257.二叉树的所有路径', link: '/binary-tree/257.md' },
+          { text: '297.二叉树的序列化与反序列化', link: '/binary-tree/297.md' },
           { text: '404.左叶子之和', link: '/binary-tree/404.md' },
           { text: '437.路径总和 III', link: '/binary-tree/437.md' },
           { text: '450.删除二叉搜索树中的节点', link: '/binary-tree/450.md' },
@@ -274,6 +277,7 @@ export const zh = {
           { text: '17.电话号码的字母组合', link: '/backtrack/17.md' },
           { text: '22.括号生成', link: '/backtrack/22.md' },
           { text: '39.组合总和', link: '/backtrack/39.md' },
+          { text: '40.组合总和 II', link: '/backtrack/40.md' },
           { text: '46.全排列', link: '/backtrack/46.md' },
           { text: '51.N 皇后', link: '/backtrack/51.md' },
           { text: '77.组合', link: '/backtrack/77.md' },
@@ -298,6 +302,7 @@ export const zh = {
           { text: '139.单词拆分', link: '/dynamic-programming/139.md' },
           { text: '152.乘积最大子数组', link: '/dynamic-programming/152.md' },
           { text: '198.打家劫舍', link: '/dynamic-programming/198.md' },
+          { text: '213.打家劫舍 II', link: '/dynamic-programming/213.md' },
           { text: '221.最大正方形', link: '/dynamic-programming/221.md' },
           { text: '279.完全平方数', link: '/dynamic-programming/279.md' },
           { text: '300.最长递增子序列', link: '/dynamic-programming/300.md' },
@@ -318,6 +323,7 @@ export const zh = {
           { text: '45.跳跃游戏 II', link: '/array/45.md' },
           { text: '55.跳跃游戏', link: '/array/55.md' },
           { text: '56.合并区间', link: '/array/56.md' },
+          { text: '57.插入区间', link: '/array/57.md' },
           { text: '121.买卖股票的最佳时机', link: '/array/121.md' },
           { text: '122.买卖股票的最佳时机 II', link: '/array/122.md' },
           { text: '134.加油站', link: '/array/134.md' },
@@ -369,6 +375,7 @@ export const zh = {
           { text: '什么是网格图？', link: '/grid-graph/index.md' },
           { text: '200.岛屿数量', link: '/grid-graph/200.md' },
           { text: '207.课程表', link: '/grid-graph/207.md' },
+          { text: '210.课程表 II', link: '/grid-graph/210.md' },
           { text: '695.岛屿的最大面积', link: '/grid-graph/695.md' },
           { text: '994.腐烂的橘子', link: '/grid-graph/994.md' },
         ]
@@ -377,6 +384,7 @@ export const zh = {
         text: '矩阵',
         collapsed: true,
         items: [
+          { text: '36.有效的数独', link: '/matrix/36.md' },
           { text: '48.旋转图像', link: '/matrix/48.md' },
           { text: '54.螺旋矩阵', link: '/matrix/54.md' },
           { text: '73.矩阵置零', link: '/matrix/73.md' },

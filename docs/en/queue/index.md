@@ -177,4 +177,4 @@ You use a system to record the enqueue time, whether they have priority, whether
 
 ## Problems with illustrated explainers
 
-With comic strips and step-by-step animations (a horizontal line is drawn on the right, the front of the queue on the left): [933. Number of Recent Calls](./933.md) (the intro to queues, start here), [950. Reveal Cards In Increasing Order](./950.md).
+With comic strips and step-by-step animations (a horizontal line is drawn on the right, the front of the queue on the left): [933. Number of Recent Calls](./933.md) (the intro to queues, start here), [950. Reveal Cards In Increasing Order](./950.md), [232. Implement Queue using Stacks](./232.md).
