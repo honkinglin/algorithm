@@ -122,7 +122,14 @@ export const en = {
         collapsed: true,
         items: [
           { text: 'What is Difference Array?', link: '/en/difference-array/index.md' },
+          { text: '732. My Calendar III', link: '/en/difference-array/732.md' },
+          { text: '850. Rectangle Area II', link: '/en/difference-array/850.md' },
           { text: '1094. Car Pooling', link: '/en/difference-array/1094.md' },
+          { text: '1109. Corporate Flight Bookings', link: '/en/difference-array/1109.md' },
+          { text: '1854. Maximum Population Year', link: '/en/difference-array/1854.md' },
+          { text: '2132. Stamping the Grid', link: '/en/difference-array/2132.md' },
+          { text: '2251. Number of Flowers in Full Bloom', link: '/en/difference-array/2251.md' },
+          { text: '2536. Increment Submatrices by One', link: '/en/difference-array/2536.md' },
           { text: '2848. Points That Intersect With Cars', link: '/en/difference-array/2848.md' },
         ]
       },
@@ -327,6 +334,7 @@ export const en = {
           { text: '1161. Maximum Level Sum of a Binary Tree', link: '/en/binary-tree/1161.md' },
           { text: '1315. Sum of Nodes with Even-Valued Grandparent', link: '/en/binary-tree/1315.md' },
           { text: '1325. Delete Leaves With a Given Value', link: '/en/binary-tree/1325.md' },
+          { text: '1367. Linked List in Binary Tree', link: '/en/binary-tree/1367.md' },
           { text: '1379. Find a Corresponding Node of a Binary Tree in a Clone of That Tree', link: '/en/binary-tree/1379.md' },
           { text: '1448. Count Good Nodes in Binary Tree', link: '/en/binary-tree/1448.md' },
           { text: '1457. Pseudo-Palindromic Paths in a Binary Tree', link: '/en/binary-tree/1457.md' },

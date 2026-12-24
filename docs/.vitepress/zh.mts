@@ -122,7 +122,14 @@ export const zh = {
         collapsed: true,
         items: [
           { text: '什么是差分？', link: '/difference-array/index.md' },
+          { text: '732.我的日程安排表 III', link: '/difference-array/732.md' },
+          { text: '850.矩形面积 II', link: '/difference-array/850.md' },
           { text: '1094.拼车', link: '/difference-array/1094.md' },
+          { text: '1109.航班预订统计', link: '/difference-array/1109.md' },
+          { text: '1854.人口最多的年份', link: '/difference-array/1854.md' },
+          { text: '2132.用邮票贴满网格图', link: '/difference-array/2132.md' },
+          { text: '2251.花期内花的数目', link: '/difference-array/2251.md' },
+          { text: '2536.子矩阵元素加 1', link: '/difference-array/2536.md' },
           { text: '2848.与车相交的点', link: '/difference-array/2848.md' },
         ]
       },
@@ -327,6 +334,7 @@ export const zh = {
           { text: '1161.最大层内元素和', link: '/binary-tree/1161.md' },
           { text: '1315.祖父节点值为偶数的节点和', link: '/binary-tree/1315.md' },
           { text: '1325.删除给定值的叶子节点', link: '/binary-tree/1325.md' },
+          { text: '1367.二叉树中的链表', link: '/binary-tree/1367.md' },
           { text: '1379.找出克隆二叉树中的相同节点', link: '/binary-tree/1379.md' },
           { text: '1448.统计二叉树中好节点的数目', link: '/binary-tree/1448.md' },
           { text: '1457.二叉树中的伪回文路径', link: '/binary-tree/1457.md' },

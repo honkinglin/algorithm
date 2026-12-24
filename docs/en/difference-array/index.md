@@ -135,4 +135,4 @@ Finally, by computing the prefix sum along the timeline, you easily obtain the y
 
 ## Problems with illustrated explainers
 
-With comic strips and step-by-step animations: [1094. Car Pooling](./1094.md) (the intro to difference arrays, start here), [2848. Points That Intersect With Cars](./2848.md).
+With comic strips and step-by-step animations: [1094. Car Pooling](./1094.md) (the intro to difference arrays, start here), [2848. Points That Intersect With Cars](./2848.md), [732. My Calendar III](./732.md), [850. Rectangle Area II](./850.md), [1109. Corporate Flight Bookings](./1109.md), [1854. Maximum Population Year](./1854.md), [2132. Stamping the Grid](./2132.md), [2251. Number of Flowers in Full Bloom](./2251.md), [2536. Increment Submatrices by One](./2536.md).
