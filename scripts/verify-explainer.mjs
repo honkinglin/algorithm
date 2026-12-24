@@ -210,6 +210,8 @@ async function check(file) {
 
   // 1. 页面结构
   for (const h of REQUIRED) if (!md.includes(h)) errors.push(`页面缺少小节「${h}」`)
+  // 代码块之外不应出现字面的 \n（生成页面时转义写错会直接显示在网页上）
+  if (/\\n(\d+\. |- )/.test(md.replace(/^```[\s\S]*?^```/gm, ''))) errors.push('正文里有没换行的字面 \\n')
   if (!md.includes(`tracers/${spec.tracer}.js`)) errors.push(`页面没有引入 tracers/${spec.tracer}.js`)
   if (!md.includes('<ComicStrip>')) errors.push('页面没有漫画 <ComicStrip>')
   if (!md.includes('<AlgoPlayer')) errors.push('页面没有播放器 <AlgoPlayer>')
