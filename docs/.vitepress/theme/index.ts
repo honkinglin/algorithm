@@ -10,7 +10,6 @@ import StackStage from './components/StackStage.vue'
 import Buddy from './components/Buddy.vue'
 import ComicStrip from './components/ComicStrip.vue'
 import ComicPanel from './components/ComicPanel.vue'
-import { inject } from '@vercel/analytics'
 
 export default {
   extends: DefaultTheme,
@@ -31,7 +30,5 @@ export default {
     app.component('Buddy', Buddy)
     app.component('ComicStrip', ComicStrip)
     app.component('ComicPanel', ComicPanel)
-    // Initialize Vercel Analytics
-    inject()
   }
 }
