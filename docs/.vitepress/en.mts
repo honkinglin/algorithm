@@ -182,6 +182,7 @@ export const en = {
           { text: '155. Min Stack', link: '/en/stack/155.md' },
           { text: '224. Basic Calculator', link: '/en/stack/224.md' },
           { text: '227. Basic Calculator II', link: '/en/stack/227.md' },
+          { text: '316. Remove Duplicate Letters', link: '/en/stack/316.md' },
           { text: '394. Decode String', link: '/en/stack/394.md' },
           { text: '402. Remove K Digits', link: '/en/stack/402.md' },
           { text: '496. Next Greater Element I', link: '/en/stack/496.md' },
@@ -348,6 +349,7 @@ export const en = {
           { text: 'What is Backtracking?', link: '/en/backtrack/index.md' },
           { text: '17. Letter Combinations of a Phone Number', link: '/en/backtrack/17.md' },
           { text: '22. Generate Parentheses', link: '/en/backtrack/22.md' },
+          { text: '37. Sudoku Solver', link: '/en/backtrack/37.md' },
           { text: '39. Combination Sum', link: '/en/backtrack/39.md' },
           { text: '40. Combination Sum II', link: '/en/backtrack/40.md' },
           { text: '46. Permutations', link: '/en/backtrack/46.md' },
@@ -375,6 +377,7 @@ export const en = {
           { text: '72. Edit Distance', link: '/en/dynamic-programming/72.md' },
           { text: '91. Decode Ways', link: '/en/dynamic-programming/91.md' },
           { text: '97. Interleaving String', link: '/en/dynamic-programming/97.md' },
+          { text: '115. Distinct Subsequences', link: '/en/dynamic-programming/115.md' },
           { text: '118. Pascal’s Triangle', link: '/en/dynamic-programming/118.md' },
           { text: '139. Word Break', link: '/en/dynamic-programming/139.md' },
           { text: '152. Maximum Product Subarray', link: '/en/dynamic-programming/152.md' },
@@ -428,6 +431,7 @@ export const en = {
           { text: '268. Missing Number', link: '/en/array/268.md' },
           { text: '334. Increasing Triplet Subsequence', link: '/en/array/334.md' },
           { text: '448. Find All Numbers Disappeared in an Array', link: '/en/array/448.md' },
+          { text: '452. Minimum Number of Arrows to Burst Balloons', link: '/en/array/452.md' },
           { text: '605. Can Place Flowers', link: '/en/array/605.md' },
         ]
       },
@@ -439,6 +443,7 @@ export const en = {
           { text: '5. Longest Palindromic Substring', link: '/en/string/5.md' },
           { text: '8. String to Integer (atoi)', link: '/en/string/8.md' },
           { text: '10. Regular Expression Matching', link: '/en/string/10.md' },
+          { text: '14. Longest Common Prefix', link: '/en/string/14.md' },
           { text: '28. Find the Index of the First Occurrence in a String', link: '/en/string/28.md' },
           { text: '44. Wildcard Matching', link: '/en/string/44.md' },
           { text: '65. Valid Number', link: '/en/string/65.md' },
@@ -463,6 +468,7 @@ export const en = {
           { text: '215. Kth Largest Element in an Array', link: '/en/heap/215.md' },
           { text: '295. Find Median from Data Stream', link: '/en/heap/295.md' },
           { text: '347. Top K Frequent Elements', link: '/en/heap/347.md' },
+          { text: '373. Find K Pairs with Smallest Sums', link: '/en/heap/373.md' },
           { text: '378. Kth Smallest Element in a Sorted Matrix', link: '/en/heap/378.md' },
           { text: '621. Task Scheduler', link: '/en/heap/621.md' },
           { text: '1046. Last Stone Weight', link: '/en/heap/1046.md' },
@@ -474,6 +480,7 @@ export const en = {
         collapsed: true,
         items: [
           { text: '208. Implement Trie (Prefix Tree)', link: '/en/trie/208.md' },
+          { text: '211. Design Add and Search Words Data Structure', link: '/en/trie/211.md' },
           { text: '1268. Search Suggestions System', link: '/en/trie/1268.md' },
         ]
       },
@@ -513,6 +520,7 @@ export const en = {
           { text: '48. Rotate Image', link: '/en/matrix/48.md' },
           { text: '54. Spiral Matrix', link: '/en/matrix/54.md' },
           { text: '73. Set Matrix Zeroes', link: '/en/matrix/73.md' },
+          { text: '289. Game of Life', link: '/en/matrix/289.md' },
         ]
       },
 ]

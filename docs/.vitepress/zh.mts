@@ -182,6 +182,7 @@ export const zh = {
           { text: '155.最小栈', link: '/stack/155.md' },
           { text: '224.基本计算器', link: '/stack/224.md' },
           { text: '227.基本计算器 II', link: '/stack/227.md' },
+          { text: '316.去除重复字母', link: '/stack/316.md' },
           { text: '394.字符串解码', link: '/stack/394.md' },
           { text: '402.移掉 K 位数字', link: '/stack/402.md' },
           { text: '496.下一个更大元素 I', link: '/stack/496.md' },
@@ -348,6 +349,7 @@ export const zh = {
           { text: '什么是回溯？', link: '/backtrack/index.md' },
           { text: '17.电话号码的字母组合', link: '/backtrack/17.md' },
           { text: '22.括号生成', link: '/backtrack/22.md' },
+          { text: '37.解数独', link: '/backtrack/37.md' },
           { text: '39.组合总和', link: '/backtrack/39.md' },
           { text: '40.组合总和 II', link: '/backtrack/40.md' },
           { text: '46.全排列', link: '/backtrack/46.md' },
@@ -375,6 +377,7 @@ export const zh = {
           { text: '72.编辑距离', link: '/dynamic-programming/72.md' },
           { text: '91.解码方法', link: '/dynamic-programming/91.md' },
           { text: '97.交错字符串', link: '/dynamic-programming/97.md' },
+          { text: '115.不同的子序列', link: '/dynamic-programming/115.md' },
           { text: '118.杨辉三角', link: '/dynamic-programming/118.md' },
           { text: '139.单词拆分', link: '/dynamic-programming/139.md' },
           { text: '152.乘积最大子数组', link: '/dynamic-programming/152.md' },
@@ -428,6 +431,7 @@ export const zh = {
           { text: '268.丢失的数字', link: '/array/268.md' },
           { text: '334.递增的三元子序列', link: '/array/334.md' },
           { text: '448.找到所有数组中消失的数字', link: '/array/448.md' },
+          { text: '452.用最少数量的箭引爆气球', link: '/array/452.md' },
           { text: '605.种花问题', link: '/array/605.md' },
         ]
       },
@@ -439,6 +443,7 @@ export const zh = {
           { text: '5.最长回文子串', link: '/string/5.md' },
           { text: '8.字符串转换整数 (atoi)', link: '/string/8.md' },
           { text: '10.正则表达式匹配', link: '/string/10.md' },
+          { text: '14.最长公共前缀', link: '/string/14.md' },
           { text: '28.找出字符串中第一个匹配项的下标', link: '/string/28.md' },
           { text: '44.通配符匹配', link: '/string/44.md' },
           { text: '65.有效数字', link: '/string/65.md' },
@@ -463,6 +468,7 @@ export const zh = {
           { text: '215.数组中的第K个最大元素', link: '/heap/215.md' },
           { text: '295.数据流的中位数', link: '/heap/295.md' },
           { text: '347.前 K 个高频元素', link: '/heap/347.md' },
+          { text: '373.查找和最小的 K 对数字', link: '/heap/373.md' },
           { text: '378.有序矩阵中第 K 小的元素', link: '/heap/378.md' },
           { text: '621.任务调度器', link: '/heap/621.md' },
           { text: '1046.最后一块石头的重量', link: '/heap/1046.md' },
@@ -474,6 +480,7 @@ export const zh = {
         collapsed: true,
         items: [
           { text: '208.实现 Trie (前缀树)', link: '/trie/208.md' },
+          { text: '211.添加与搜索单词', link: '/trie/211.md' },
           { text: '1268.搜索推荐系统', link: '/trie/1268.md' },
         ]
       },
@@ -513,6 +520,7 @@ export const zh = {
           { text: '48.旋转图像', link: '/matrix/48.md' },
           { text: '54.螺旋矩阵', link: '/matrix/54.md' },
           { text: '73.矩阵置零', link: '/matrix/73.md' },
+          { text: '289.生命游戏', link: '/matrix/289.md' },
         ]
       },
 ]
