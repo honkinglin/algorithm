@@ -44,6 +44,8 @@ jobs:
         run: npm ci # 或 pnpm install / yarn install / bun install
       - name: Build with VitePress
         run: npm run docs:build # 或 pnpm docs:build / yarn docs:build / bun run docs:build
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096 # 页面多，默认约 2GB 的堆上限会让构建内存溢出
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
