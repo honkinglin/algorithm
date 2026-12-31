@@ -119,7 +119,32 @@ exec(jobs['code'], ns)
 cls = jobs.get('cls')
 def make_guess(pk):
     return lambda num: (num < pk) - (num > pk)
-fn = None if cls else (getattr(ns['Solution'](), jobs['fn']) if not jobs.get('codec') else (lambda root: ns['Codec']().deserialize(ns['Codec']().serialize(root))))
+fn = None if cls or jobs.get('pyFn') else (getattr(ns['Solution'](), jobs['fn']) if not jobs.get('codec') else (lambda root: ns['Codec']().deserialize(ns['Codec']().serialize(root))))
+class GraphNode:
+    def __init__(self, val=0, neighbors=None):
+        self.val = val
+        self.neighbors = [] if neighbors is None else neighbors
+def to_graph(adj):
+    nodes = [GraphNode(i + 1) for i in range(len(adj))]
+    for n, vs in zip(nodes, adj):
+        n.neighbors = [nodes[v - 1] for v in vs]
+    return nodes
+def graph_arr(start, old):
+    seen = {}
+    todo = [start] if start else []
+    while todo:
+        n = todo.pop()
+        if n.val in seen:
+            if seen[n.val] is not n:
+                return 'duplicated node'
+            continue
+        seen[n.val] = n
+        todo.extend(n.neighbors)
+    if any(n is o for n in seen.values() for o in old):
+        return 'not a deep copy'
+    return [[m.val for m in seen[v].neighbors] for v in sorted(seen)]
+if jobs.get('graph'):
+    ns['Node'] = GraphNode
 if jobs.get('pyFn'):
     fn = eval(jobs['pyFn'], ns)
 out = []
@@ -162,7 +187,12 @@ for t in jobs['tests']:
                     nodes.append(nodes[-1].next)
                 nodes[-1].next = nodes[pos]
             args = [head]
+        if jobs.get('graph'):
+            old = to_graph(t['args'][0])
+            args = [old[0] if old else None]
         got = fn(*args)
+        if jobs.get('graph'):
+            got = graph_arr(got, old)
         if jobs.get('random'):
             got = random_arr(got, old)
         if jobs.get('nodeOut'):
@@ -204,6 +234,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 // 序列化题（如 297）：spec.codec = true，检查 deserialize(serialize(树)) 是否等于原树；JS 侧用 jsFn 包装
 // 函数签名特殊的题（如 237 只给要删的节点、725 返回链表数组）：spec.pyFn = 一段 Python lambda，替代 Solution().fn；JS 侧用 jsFn
 // 题目给了 guess(num) 接口（如 374）：spec.guess = true，输入里要有 pick；校验器会替两种语言注入 guess
+// 无向图题（如 133 克隆图）：spec.graph = true，参数是 1 起始的邻接表，返回值会检查是不是深拷贝
 // 答案是数组、且题目不要求顺序时，spec.unordered = true：先排序再比较
 const canon = (spec, v) => (spec.unordered && Array.isArray(v) ? [...v].sort((x, y) => (JSON.stringify(x) < JSON.stringify(y) ? -1 : 1)) : v)
 const fmt = (spec, v) => (v !== null && typeof v === 'object' ? JSON.stringify(canon(spec, v)) : String(v))
@@ -315,6 +346,15 @@ async function check(file) {
         return nodes.map((n) => [n.val, n.random === null ? null : nodes.includes(n.random) ? nodes.indexOf(n.random) : 'outside'])
       }
       const treeIdx = (spec.tree ?? []).map((k) => spec.args.indexOf(k))
+      class GraphNode { constructor(val = 0, neighbors = []) { this.val = val; this.neighbors = neighbors } }
+      if (spec.graph) globalThis.Node = GraphNode
+      const toGraph = (adj) => { const ns = adj.map((_, i) => new GraphNode(i + 1)); adj.forEach((vs, i) => { ns[i].neighbors = vs.map((v) => ns[v - 1]) }); return ns }
+      const graphArr = (start, old) => {
+        const seen = new Map(); const todo = start ? [start] : []
+        while (todo.length) { const n = todo.pop(); if (seen.has(n.val)) { if (seen.get(n.val) !== n) return 'duplicated node'; continue } seen.set(n.val, n); todo.push(...n.neighbors) }
+        if ([...seen.values()].some((n) => old.includes(n))) return 'not a deep copy'
+        return [...seen.keys()].sort((a, b) => a - b).map((v) => seen.get(v).neighbors.map((m) => m.val))
+      }
       const fn = new Function(js + `\nreturn ${spec.jsFn ?? spec.fn};`)()
       for (const t of tests) {
         const callArgs = structuredClone(t.args)
@@ -348,7 +388,9 @@ async function check(file) {
           const prepend = (vals, rest) => vals.reduceRight((next, v) => new ListNode(v, next), rest)
           callArgs.splice(0, 3, prepend(onlyA, tail), prepend(onlyB, tail))
         }
+        if (spec.graph) { old = toGraph(t.args[0]); callArgs[0] = old[0] ?? null }
         let got = fn(...callArgs)
+        if (spec.graph) got = graphArr(got, old)
         if (spec.random) got = randomArr(got, old)
         if (spec.nodeOut) got = got === null ? null : got.val
         if (spec.listOut) got = toArr(got)
@@ -370,7 +412,7 @@ async function check(file) {
   if (!py) errors.push('「代码实现」里没有 python 代码块')
   else {
     const tmp = path.join(os.tmpdir(), `verify-${process.pid}-${path.basename(file)}.json`)
-    fs.writeFileSync(tmp, JSON.stringify({ code: py, fn: spec.fn, unordered: !!spec.unordered, inplace: spec.inplace ?? null, listIdx: (spec.list ?? []).map((k) => spec.args.indexOf(k)), listOut: !!spec.listOut, treeIdx: (spec.tree ?? []).map((k) => spec.args.indexOf(k)), treeOut: !!spec.treeOut, forestOut: !!spec.forestOut, nodeIdx: (spec.nodeArgs ?? []).map((k) => spec.args.indexOf(k)), nodeOut: !!spec.nodeOut, cls: spec.cls ?? null, pyFn: spec.pyFn ?? null, codec: !!spec.codec, listsIdx: (spec.listArrays ?? []).map((k) => spec.args.indexOf(k)), random: !!spec.random, intersect: !!spec.intersect, cycle: !!spec.cycle, guess: !!spec.guess, collect: !!spec.valid, tests: tests.map(({ args, want, input }) => ({ args, want, pick: input.pick ?? null })) }))
+    fs.writeFileSync(tmp, JSON.stringify({ code: py, fn: spec.fn, unordered: !!spec.unordered, inplace: spec.inplace ?? null, listIdx: (spec.list ?? []).map((k) => spec.args.indexOf(k)), listOut: !!spec.listOut, treeIdx: (spec.tree ?? []).map((k) => spec.args.indexOf(k)), treeOut: !!spec.treeOut, forestOut: !!spec.forestOut, nodeIdx: (spec.nodeArgs ?? []).map((k) => spec.args.indexOf(k)), nodeOut: !!spec.nodeOut, cls: spec.cls ?? null, pyFn: spec.pyFn ?? null, codec: !!spec.codec, listsIdx: (spec.listArrays ?? []).map((k) => spec.args.indexOf(k)), random: !!spec.random, graph: !!spec.graph, intersect: !!spec.intersect, cycle: !!spec.cycle, guess: !!spec.guess, collect: !!spec.valid, tests: tests.map(({ args, want, input }) => ({ args, want, pick: input.pick ?? null })) }))
     const r = spawnSync('python3', ['-c', PY_HARNESS, tmp], { encoding: 'utf8' })
     fs.rmSync(tmp, { force: true })
     if (r.status !== 0) errors.push(`Python 代码出错：${(r.stdout + r.stderr).trim().split('\n').slice(-3).join(' | ')}`)
